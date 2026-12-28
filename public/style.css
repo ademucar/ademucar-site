@@ -139,12 +139,11 @@ body, html {
 }
 
 /* Üstüne gelince mavi dolgu + kırmızı ikinci baskı */
-.nav-menu a:hover,
-.dropbtn:hover {
+@media (hover: hover) { .nav-menu a:hover, .dropbtn:hover {
     color: var(--dolgu-metin);
     background: var(--vurgu-koyu);
     border-color: var(--vurgu-koyu);
-}
+} }
 
 /* --- Açılır menü --- */
 .dropdown {
@@ -208,13 +207,13 @@ body, html {
     transition: color .15s, background .15s, padding-left .15s;
 }
 
-.dropdown-content a:hover {
+@media (hover: hover) { .dropdown-content a:hover {
     background-color: var(--vurgu-koyu);
     color: var(--dolgu-metin);
     padding-left: 18px;
     box-shadow: none;
     transform: none;
-}
+} }
 
 .dropdown-content a i {
     color: var(--vurgu);
@@ -222,11 +221,11 @@ body, html {
     margin-right: 8px;
     transition: color .15s;
 }
-.dropdown-content a:hover i { color: var(--dolgu-metin); }
+@media (hover: hover) { .dropdown-content a:hover i { color: var(--dolgu-metin); } }
 
 .dropdown-content a:last-child { border-bottom: none; }
 
-.dropdown:hover .dropdown-content { display: block; }
+@media (hover: hover) { .dropdown:hover .dropdown-content { display: block; } }
 
 /* --- Sosyal ikonlar ve tema düğmesi --- */
 .social-icons {
@@ -241,10 +240,10 @@ body, html {
     transition: color .15s, transform .15s;
 }
 
-.social-icons a:hover {
+@media (hover: hover) { .social-icons a:hover {
     color: var(--ikinci);
     transform: translateY(-2px);
-}
+} }
 
 /* Medium'un "M" harfi: hizalama 'top' ile — 'transform' hover'ı ezmesin */
 .social-icons a.medium-link {
@@ -446,8 +445,6 @@ body, html {
 }
 
 /* Basılınca kart yerine oturur, ikinci baskı belirginleşir */
-.project-card:hover {
-}
 
 .project-header {
     display: flex;
@@ -469,7 +466,7 @@ body, html {
     transition: color .15s;
 }
 
-.github-link:hover { color: var(--ikinci); }
+@media (hover: hover) { .github-link:hover { color: var(--ikinci); } }
 
 .project-title {
     font-size: 1.02rem;
@@ -654,8 +651,10 @@ body, html {
 /* Ana eylem düğmeleri tek tip */
 .pencerede :is(.difficulty-btn, .start-btn, .btn-restart, .btn-calc, .btn-guess, .gonder-btn, .btn-download) { font-weight: 700; }
 .pencerede .difficulty-btn { background: transparent; color: var(--murekkep); border: 1px solid var(--cizgi-guclu); font-size: 1.05rem; font-weight: 600; padding: 15px 24px; transition: background .18s, border-color .18s; }
-.pencerede .difficulty-btn:hover:not(:disabled) { background: var(--secili); color: var(--murekkep); border-color: var(--murekkep-silik); transform: none; }
-.pencerede :is(button, a):hover { transform: none; }
+@media (hover: hover) {
+    .pencerede .difficulty-btn:hover:not(:disabled) { background: var(--secili); color: var(--murekkep); border-color: var(--murekkep-silik); transform: none; }
+    .pencerede :is(button, a):hover { transform: none; }
+}
 .pencerede :is(button, input, select, textarea, div):not(.flag-container) { box-shadow: none; }
 
 /* Başlangıç ekranları pencerenin ortasında dursun */

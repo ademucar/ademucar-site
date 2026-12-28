@@ -22,11 +22,11 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#0b1020" />
-    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="style.css?v=15">
     <script src="pencere.js?v=1"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="oyun.css?v=4">
+    <link rel="stylesheet" href="oyun.css?v=5">
     <style>
         .oyun { --pay: 272px; }
         #score-panel { display: none; }
@@ -43,7 +43,7 @@
         .pencerede .oyun .anahtar i { width: 17px; height: 17px; border-radius: 5px; }
         .secenekler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
         .pencerede .oyun .difficulty-btn { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 18px 6px 15px; color: #fff; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .18); border-radius: 14px !important; cursor: pointer; transition: background .15s, border-color .15s; }
-        .pencerede .oyun .difficulty-btn:hover { background: rgba(var(--o), .22); border-color: rgb(var(--o)); }
+        @media (hover: hover) { .pencerede .oyun .difficulty-btn:hover { background: rgba(var(--o), .22); border-color: rgb(var(--o)); } }
         .difficulty-btn b { font-size: 1.2rem; font-weight: 700; } .difficulty-btn small { font-size: .84rem; font-weight: 500; color: var(--murekkep-orta); }
         .difficulty-btn em { display: flex; gap: 3px; margin-bottom: 6px; } .pencerede .oyun .difficulty-btn em i { width: clamp(9px, 3vw, 14px); aspect-ratio: 1; border-radius: 3px; background: rgb(var(--o)); }
         /* Tahta */

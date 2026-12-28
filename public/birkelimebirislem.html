@@ -22,11 +22,11 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#0b1020" />
-    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="style.css?v=15">
     <script src="pencere.js?v=1"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="oyun.css?v=4">
+    <link rel="stylesheet" href="oyun.css?v=5">
     <style>
         #score-panel { display: none; }
         .pencerede #start-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; width: 100%; max-width: 560px; min-height: 0; }
@@ -35,10 +35,10 @@
         .turlar { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
         .pencerede .oyun .tur { --t: 255, 178, 31; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 14px 20px; color: #fff; background: linear-gradient(170deg, rgba(var(--t), .36), rgba(var(--t), .10)); border: 1px solid rgba(var(--t), .75); border-radius: 18px !important; cursor: pointer; transition: background .2s; }
         .pencerede .oyun .tur.islem { --t: 64, 160, 255; }
-        .pencerede .oyun .tur:hover:not(:disabled) { background: linear-gradient(170deg, rgba(var(--t), .58), rgba(var(--t), .24)); } .tur:disabled { opacity: .5; cursor: progress; }
+        @media (hover: hover) { .pencerede .oyun .tur:hover:not(:disabled) { background: linear-gradient(170deg, rgba(var(--t), .58), rgba(var(--t), .24)); } } .tur:disabled { opacity: .5; cursor: progress; }
         .tur b { margin-top: 10px; font-size: 1.32rem; font-weight: 700; } .tur small { font-size: .95rem; line-height: 1.4; font-weight: 400; color: rgba(255, 255, 255, .88); }
         .tur em { display: flex; gap: 5px; font-style: normal; } .pencerede .oyun .tur em i { display: grid; place-items: center; min-width: 38px; height: 44px; padding: 0 6px; font: 700 1.3rem var(--yazi); color: #1c1200; background: linear-gradient(#fff, #ffe2a6); border-radius: 8px; transition: transform .3s cubic-bezier(.3, .8, .3, 1.4); }
-        .pencerede .oyun .tur.islem em i { color: #04183a; background: linear-gradient(#fff, #bcdcff); } .tur em i:nth-child(odd) { transform: rotate(-5deg); } .tur em i:nth-child(even) { transform: rotate(4deg) translateY(-4px); } .tur:hover em i { transform: none; }
+        .pencerede .oyun .tur.islem em i { color: #04183a; background: linear-gradient(#fff, #bcdcff); } .tur em i:nth-child(odd) { transform: rotate(-5deg); } .tur em i:nth-child(even) { transform: rotate(4deg) translateY(-4px); } @media (hover: hover) { .tur:hover em i { transform: none; } }
 
         .oyun-ekran { display: none; flex-direction: column; align-items: center; gap: 13px; width: 100%; max-width: 600px; } .oyun-ekran.acik { display: flex; }
         .ust { display: flex; align-items: center; justify-content: center; gap: 22px; }

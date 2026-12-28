@@ -21,7 +21,7 @@
 .oyun .skor .artti b { animation: artti .3s; }
 @keyframes artti { 40% { transform: scale(1.28); } }
 .oyun .ses { flex: none; width: 46px; display: grid; place-items: center; color: var(--murekkep-orta); cursor: pointer; }
-.oyun .ses:hover { color: #fff; }
+@media (hover: hover) { .oyun .ses:hover { color: #fff; } }
 .oyun .ses svg { width: 22px; height: 22px; }
 
 /* Oyun alanı ve üstündeki perde */
@@ -41,10 +41,10 @@
 
 /* Düğmeler */
 .pencerede .oyun .oyna { min-height: 48px; margin-top: 6px; padding: 0 28px; font: 700 1.05rem var(--yazi); color: #04101c; background: rgb(var(--o)); border: 0; border-radius: 12px !important; cursor: pointer; transition: filter .15s, transform .1s; }
-.oyun .oyna:hover { filter: brightness(1.14); }
+@media (hover: hover) { .oyun .oyna:hover { filter: brightness(1.14); } }
 .pencerede .oyun .oyna:active { transform: scale(.96); }
 .pencerede .oyun .ikincil { min-height: 42px; padding: 0 18px; font: 600 .95rem var(--yazi); color: #fff; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .20); border-radius: 10px !important; cursor: pointer; transition: background .15s; }
-.pencerede .oyun .ikincil:hover:not(:disabled) { background: rgba(255, 255, 255, .17); }
+@media (hover: hover) { .pencerede .oyun .ikincil:hover:not(:disabled) { background: rgba(255, 255, 255, .17); } }
 .oyun :is(.oyna, .ikincil):disabled { opacity: .4; cursor: not-allowed; }
 .oyun :is(button, input, [tabindex]):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 

@@ -22,12 +22,12 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#0b1020" />
-    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="style.css?v=15">
     <script src="pencere.js?v=1"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="oyun.css?v=4">
+    <link rel="stylesheet" href="oyun.css?v=5">
     <style>
         .pencerede .oyun .flag-container { --r: 1.5; position: relative; width: min(100%, 350px, calc(35vh * var(--r))); aspect-ratio: var(--r); overflow: hidden; border-radius: 12px !important; box-shadow: 0 0 0 2px rgba(255, 255, 255, .80); }
         .flag-bg, .flag-grid { position: absolute; inset: 0; } .flag-bg { background-size: 100% 100%; }
@@ -42,7 +42,8 @@
         .neon-input::placeholder { color: rgba(255, 255, 255, .55); opacity: 1; } .pencerede .oyun .neon-input:focus { border-color: rgb(var(--o)); }
         .pencerede .oyun .btn-guess { margin: 0; padding: 0 18px; white-space: nowrap; }
         .pencerede .oyun .autocomplete-list { display: none; position: absolute; top: 54px; left: 0; right: 0; max-height: 226px; overflow-y: auto; text-align: left; background: #121a33; border: 1px solid rgba(255, 255, 255, .28); border-radius: 12px !important; }
-        .autocomplete-item { display: flex; align-items: center; gap: 11px; padding: 10px 14px; font-size: .98rem; color: #fff; cursor: pointer; } .autocomplete-item + .autocomplete-item { border-top: 1px solid rgba(255, 255, 255, .09); } :is(.autocomplete-item:hover, .autocomplete-item.secili) { background: rgba(var(--o), .26); }
+        .autocomplete-item { display: flex; align-items: center; gap: 11px; padding: 10px 14px; font-size: .98rem; color: #fff; cursor: pointer; } .autocomplete-item + .autocomplete-item { border-top: 1px solid rgba(255, 255, 255, .09); } .autocomplete-item.secili { background: rgba(var(--o), .26); }
+ @media (hover: hover) { :is(.autocomplete-item:hover, .autocomplete-item.secili) { background: rgba(var(--o), .26); } }
         .autocomplete-item img, .result-row img { width: 28px; height: 19px; object-fit: cover; border-radius: 3px; flex: none; }
         .results-container { display: grid; gap: 6px; width: 100%; max-width: 430px; }
         .pencerede .oyun .result-row { position: relative; display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 11px; overflow: hidden; font-size: .93rem; text-align: left; color: #fff; background: rgba(6, 9, 20, .55); border: 1px solid rgba(255, 255, 255, .13); border-radius: 9px !important; }

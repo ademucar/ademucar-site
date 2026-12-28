@@ -40,8 +40,10 @@ body.masaustu :focus-visible { outline: 2px solid var(--vurgu); outline-offset: 
 /* Proje penceresindeki bağlantılar: masaüstü simgeleriyle aynı dilde */
 .logo-dugme { position: relative; display: block; width: 50px; height: 50px; border-radius: 15px; transition: transform .25s var(--akis); -webkit-tap-highlight-color: transparent; }
 .logo-dugme .simge-ciz { filter: brightness(1.12); transition: filter .2s; }
-.logo-dugme:hover { transform: translateY(-3px) scale(1.06); }
-.logo-dugme:hover .simge-ciz { filter: brightness(1.35); }
+@media (hover: hover) {
+    .logo-dugme:hover { transform: translateY(-3px) scale(1.06); }
+    .logo-dugme:hover .simge-ciz { filter: brightness(1.35); }
+}
 .logo-dugme:active { transform: scale(.94); }
 .o-kure { transform-box: view-box; transform-origin: 32px 32px; }
 /* ---------- Simgeler (çizimler simge.js'te) ----------
@@ -69,7 +71,7 @@ body.masaustu .simge:focus-visible { outline-offset: -2px; }
 .karo { display: block; width: var(--s); height: var(--s); }
 .simge-ciz { display: block; width: 100%; height: 100%; overflow: visible; font-family: var(--yazi); }
 .karo .simge-ciz { transform: perspective(260px) rotateX(calc(var(--my, 0) * -7deg)) rotateY(calc(var(--mx, 0) * 7deg)); transition: transform .3s var(--akis); }
-.simge:is(:hover, :focus-visible) .simge-ciz { transform: perspective(260px) rotateX(calc(var(--my, 0) * -7deg)) rotateY(calc(var(--mx, 0) * 7deg)) scale(1.06); transition-duration: .16s; }
+@media (hover: hover) { .simge:is(:hover, :focus-visible) .simge-ciz { transform: perspective(260px) rotateX(calc(var(--my, 0) * -7deg)) rotateY(calc(var(--mx, 0) * 7deg)) scale(1.06); transition-duration: .16s; } }
 .simge:active .simge-ciz { transform: scale(.95); }
 
 /* Katmanlar ve üstüne gelince oynayan parçalar: tek ve kısa bir hareket, sürekli dönen bir şey yok */
@@ -81,20 +83,26 @@ body.masaustu .simge:focus-visible { outline-offset: -2px; }
 .o-cevir, .o-dus { transform-origin: 32px 32px; }
 .o-don { transform-origin: 32px 35px; }
 .o-kanat { transform-origin: 27px 28px; }
-.simge:is(:hover, :focus-visible, .acik) .o-kapak { transform: skewX(-9deg) scaleY(.80); }
-.simge:is(:hover, :focus-visible, .acik) .o-c1 { transform: translate(-1px, -4px) rotate(-3deg); }
-.simge:is(:hover, :focus-visible, .acik) .o-c2 { transform: translate(1px, -5px) rotate(3deg); }
-.simge:is(:hover, :focus-visible) .o-salla { transform: rotate(4deg); }
-.simge:is(:hover, :focus-visible) .o-kalk { transform: translateY(-2.5px); }
-.simge:is(:hover, :focus-visible) .o-sol { transform: translateX(-1.5px); }
-.simge:is(:hover, :focus-visible) .o-sag { transform: translateX(1.5px); }
-.simge:is(:hover, :focus-visible) .o-ab { transform: translateY(1px); }
-.simge:is(:hover, :focus-visible) .o-mektup { transform: translateY(-7px); }
-.simge:is(:hover, :focus-visible) .o-cevir { transform: rotate(180deg); }
-.simge:is(:hover, :focus-visible) .o-don { transform: rotate(135deg); }
-.simge:is(:hover, :focus-visible) .o-ucus { transform: translate(3px, -2px) rotate(-5deg); }
-.simge:is(:hover, :focus-visible) .o-kanat { transform: scaleY(.55); }
-.simge:is(:hover, :focus-visible) .o-dus { transform: translateY(8px); }
+.simge.acik .o-kapak { transform: skewX(-9deg) scaleY(.80); }
+.simge.acik .o-c1 { transform: translate(-1px, -4px) rotate(-3deg); }
+.simge.acik .o-c2 { transform: translate(1px, -5px) rotate(3deg); }
+/* Fare efektleri dokunmatikte yok: parmak kalktıktan sonra takılı kalıyorlar */
+@media (hover: hover) {
+    .simge:is(:hover, :focus-visible) .o-kapak { transform: skewX(-9deg) scaleY(.80); }
+    .simge:is(:hover, :focus-visible) .o-c1 { transform: translate(-1px, -4px) rotate(-3deg); }
+    .simge:is(:hover, :focus-visible) .o-c2 { transform: translate(1px, -5px) rotate(3deg); }
+    .simge:is(:hover, :focus-visible) .o-salla { transform: rotate(4deg); }
+    .simge:is(:hover, :focus-visible) .o-kalk { transform: translateY(-2.5px); }
+    .simge:is(:hover, :focus-visible) .o-sol { transform: translateX(-1.5px); }
+    .simge:is(:hover, :focus-visible) .o-sag { transform: translateX(1.5px); }
+    .simge:is(:hover, :focus-visible) .o-ab { transform: translateY(1px); }
+    .simge:is(:hover, :focus-visible) .o-mektup { transform: translateY(-7px); }
+    .simge:is(:hover, :focus-visible) .o-cevir { transform: rotate(180deg); }
+    .simge:is(:hover, :focus-visible) .o-don { transform: rotate(135deg); }
+    .simge:is(:hover, :focus-visible) .o-ucus { transform: translate(3px, -2px) rotate(-5deg); }
+    .simge:is(:hover, :focus-visible) .o-kanat { transform: scaleY(.55); }
+    .simge:is(:hover, :focus-visible) .o-dus { transform: translateY(8px); }
+}
 
 /* Açılıştaki şeritler (masaustu.js, lamba) */
 .lamba { position: fixed; inset: 0; z-index: 18; pointer-events: none; overflow: hidden; }
@@ -139,14 +147,14 @@ body.masaustu .simge:focus-visible { outline-offset: -2px; }
 .pencere.aktif .pencere-baslik > svg, .pencere.aktif .pencere-baslik > img { opacity: 1; }
 .pencere-baslik .yazi { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pencere-tuslar { flex: none; align-self: stretch; display: flex; }
-.pencere-tuslar button { width: 46px; display: grid; place-items: center; background: transparent; border: 0; color: inherit; cursor: pointer; transition: background .15s, color .15s; }
+.pencere-tuslar button { width: 46px; display: grid; place-items: center; background: transparent; border: 0; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s, color .15s; }
 .pencere-tuslar button:last-child { border-top-right-radius: 13px; }
 .pencere-tuslar svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
 .pencere-tuslar .e, .pencere.yasli .pencere-tuslar .b { display: none; }
 .pencere.yasli .pencere-tuslar .e { display: block; }
-.pencere-tuslar button:hover { background: rgba(165, 190, 255, .16); color: var(--murekkep); }
+@media (hover: hover) { .pencere-tuslar button:hover { background: rgba(165, 190, 255, .16); color: var(--murekkep); } }
 .pencere-tuslar button:active { background: rgba(165, 190, 255, .26); }
-.pencere-tuslar .kapat:hover { background: #e23b45; color: #fff; }
+@media (hover: hover) { .pencere-tuslar .kapat:hover { background: #e23b45; color: #fff; } }
 .pencere-tuslar .kapat:active { background: #b92d36; }
 body.masaustu .pencere-tuslar button:focus-visible { outline-offset: -3px; }
 
@@ -206,12 +214,13 @@ body.masaustu .pencere-tuslar button:focus-visible { outline-offset: -3px; }
 }
 #baslatDugme { flex: none; display: flex; align-items: center; gap: 9px; padding: 0 11px; background: transparent; border: 0; border-radius: 7px; margin: 3px 0; color: var(--murekkep); font-size: .88rem; font-weight: 700; cursor: pointer; transition: background .18s; }
 .marka { width: 21px; height: 21px; }
-#baslatDugme:hover, #baslatDugme[aria-expanded="true"] { background: rgba(165, 190, 255, .2); }
+#baslatDugme[aria-expanded="true"] { background: rgba(165, 190, 255, .2); }
+@media (hover: hover) { #baslatDugme:hover { background: rgba(165, 190, 255, .2); } }
 .onde-ad { align-self: center; padding: 0 10px; font-weight: 500; color: var(--murekkep-orta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tepsi { flex: none; display: flex; align-items: center; gap: 2px; margin-left: auto; }
 .tepsi a { width: 32px; height: 26px; display: grid; place-items: center; border-radius: 7px; color: var(--murekkep); font-size: .82rem; text-decoration: none; transition: background .18s; }
 .tepsi .m { font-weight: 700; font-size: .98rem; }
-.tepsi a:hover { background: rgba(165, 190, 255, .2); }
+@media (hover: hover) { .tepsi a:hover { background: rgba(165, 190, 255, .2); } }
 #saat { margin: 0 8px 0 10px; display: flex; flex-direction: row-reverse; align-items: baseline; gap: 9px; font-weight: 500; color: var(--murekkep); font-variant-numeric: tabular-nums; white-space: nowrap; }
 #saat b { font-weight: 600; }
 body.masaustu .menu-cubugu :is(a, button):focus-visible { outline-offset: -2px; }
@@ -271,7 +280,8 @@ body.masaustu #ara:focus { outline: none; border-color: var(--vurgu); }
 .baslat-gruplar { display: grid; grid-template-columns: 1fr 1.35fr 1.15fr 1.25fr; gap: 18px; margin-top: 18px; }
 .baslat-gruplar h2 { font-size: .84rem; font-weight: 600; color: var(--murekkep-silik); padding: 0 8px 8px; }
 .baslat-gruplar a { display: flex; align-items: center; gap: 11px; min-height: 36px; padding: 5px 8px; font-size: .9rem; font-weight: 500; line-height: 1.25; color: var(--murekkep); text-decoration: none; border-radius: 9px; }
-.baslat-gruplar a:hover, .baslat-gruplar a:focus-visible, .baslat-gruplar a.secili { background: var(--secili); }
+.baslat-gruplar a:focus-visible, .baslat-gruplar a.secili { background: var(--secili); }
+@media (hover: hover) { .baslat-gruplar a:hover { background: var(--secili); } }
 body.masaustu .baslat-gruplar a:focus-visible { outline-offset: -2px; }
 .baslat-gruplar a > svg { flex: none; width: 24px; height: 24px; }
 #sonucYok { padding: 18px 8px 6px; font-size: .92rem; color: var(--murekkep-orta); }
@@ -281,7 +291,8 @@ body.masaustu .baslat-gruplar a:focus-visible { outline-offset: -2px; }
 #sagTik { position: absolute; min-width: 214px; padding: 5px; background: #1a2447; border: 1px solid var(--cam-kenar); border-radius: 11px; z-index: 30; }
 #sagTik[hidden] { display: none; }
 #sagTik button { width: 100%; height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: var(--murekkep); font-size: .88rem; font-weight: 500; text-align: left; cursor: pointer; }
-#sagTik button:hover, #sagTik button:focus-visible { background: var(--secili); outline: none; }
+#sagTik button:focus-visible { background: var(--secili); outline: none; }
+@media (hover: hover) { #sagTik button:hover { background: var(--secili); outline: none; } }
 
 /* ============================================================
    TELEFON: halka üstte, simgeler altta, uygulamalar tam ekran.
