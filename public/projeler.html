@@ -12,7 +12,7 @@
     <meta property="og:title" content="Projeler | Adem Uçar">
     <meta property="og:description" content="Adem Uçar'ın projeleri: web uygulamaları, REST API, görüntü işleme ve oyunlar. Canlı siteler ve GitHub depoları.">
     <meta property="og:url" content="https://www.ademucar.com.tr/projeler">
-    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=2">
+    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=3">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -21,51 +21,73 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#0a0b0d" />
-    <link rel="stylesheet" href="style.css?v=13">
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="stylesheet" href="style.css?v=14">
     <script src="pencere.js?v=1"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
 
     <style>
-        .proje-ara {
-            width: 100%;
-            height: 44px;
-            padding: 0 14px;
-            font-size: 0.95rem;
-            color: var(--murekkep);
-            background: var(--zemin-panel);
-            border: 1px solid var(--cizgi-guclu);
-            border-radius: 0;
-            outline: none;
-        }
-        .proje-ara::placeholder { color: var(--murekkep-silik); }
-        .proje-ara:focus { border-color: var(--vurgu); }
+        .pencerede .content-container { max-width: 1400px !important; }
+        .uygulama { display: grid; grid-template-columns: 178px minmax(0, 1fr); gap: 26px; align-items: start; }
 
-        .projects-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 18px; margin-top: 18px; }
-        .project-card { padding: 18px; }
+        /* Süzgeç */
+        .yan-menu { position: sticky; top: 22px; display: flex; flex-direction: column; gap: 4px; }
+        .yan-menu button { display: flex; align-items: center; gap: 11px; min-height: 42px; padding: 0 13px; font-size: .95rem; font-weight: 500; text-align: left; white-space: nowrap; color: var(--murekkep-orta); background: transparent; border: 1px solid transparent; cursor: pointer; transition: background .15s, color .15s; }
+        .yan-menu i { width: 18px; text-align: center; font-size: .9em; color: #a98bff; }
+        .yan-menu .adet { margin-left: auto; font-size: .84rem; color: var(--murekkep-silik); font-variant-numeric: tabular-nums; }
+        .yan-menu button:hover { color: #fff; background: rgba(149, 96, 255, .13); }
+        .yan-menu button[aria-pressed="true"] { color: #fff; font-weight: 600; background: linear-gradient(100deg, #6a3df0, #3c239a); border-color: rgba(205, 176, 255, .45); }
+        .yan-menu button[aria-pressed="true"] :is(i, .adet) { color: #fff; }
+        .yan-menu button:focus-visible { outline: 2px solid #cdb0ff; outline-offset: 2px; }
+
+        .ara-kutu { position: relative; }
+        .ara-kutu > i { position: absolute; left: 17px; top: 50%; transform: translateY(-50%); font-size: .95rem; color: var(--murekkep-silik); pointer-events: none; }
+        .proje-ara { width: 100%; height: 48px; padding: 0 16px 0 44px; font-size: 1rem; color: var(--murekkep); background: #0f1730; border: 1px solid var(--cizgi-guclu); outline: none; }
+        .proje-ara::placeholder { color: var(--murekkep-silik); }
+        .proje-ara:focus { border-color: #a98bff; }
+
         /* data-sira: ana ekrandaki halkanın sırası. data-sitede: halkada görünmez. */
-        .kart-gorsel { margin: -18px -18px 16px; aspect-ratio: 16 / 10; overflow: hidden; background: var(--zemin-koyu); border-bottom: 1px solid var(--cizgi); }
+        .projects-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 268px), 1fr)); gap: 20px; margin-top: 20px; }
+        .project-card { padding: 0 18px 16px; justify-content: flex-start; background: linear-gradient(#17214a, #111936 62%); border: 1px solid var(--cizgi); border-radius: 16px; overflow: hidden; transition: border-color .2s; }
+        .project-card:hover { border-color: rgba(165, 190, 255, .5); }
+        .project-card[hidden] { display: none; }
+        .kart-gorsel { flex: none; margin: 0 -18px; aspect-ratio: 16 / 10; overflow: hidden; background: var(--zemin-koyu); }
         .kart-gorsel img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22,.7,.2,1); }
         .project-card:hover .kart-gorsel img { transform: scale(1.03); }
-        .project-card[hidden] { display: none; }
-        .project-title { font-size: 1.05rem; letter-spacing: 0; text-transform: none; }
-        .language-tag { font-size: 0.78rem; letter-spacing: 0; text-transform: none; }
-        .github-link { min-width: 28px; text-align: center; }
-        .proje-bos { padding: 40px 0; text-align: center; color: var(--murekkep-orta); font-size: 0.95rem; }
+        .kart-gorsel.acilir { cursor: pointer; }
+        /* Sitedeki oyunların kapağı: masaüstü simgesi, arkasında aynı simgenin büyüğü */
+        .oyun-kapak { position: relative; display: grid; place-items: center; }
+        .oyun-kapak .simge-ciz:first-child { position: absolute; width: 190%; height: auto; opacity: .34; }
+        .oyun-kapak .simge-ciz:last-child { position: relative; width: 38%; height: auto; transition: transform .35s cubic-bezier(.22,.7,.2,1); }
+        .project-card:hover .oyun-kapak .simge-ciz:last-child { transform: scale(1.07); }
+
+        .project-header { margin: -21px 0 13px; padding: 0; border: 0; position: relative; align-items: flex-end; }
+        .folder-icon { display: grid; place-items: center; width: 42px; height: 42px; font-size: 1.12rem; background: #f2f5ff; border-radius: 13px; }
+        [data-tur="oyun"][data-sitede] .folder-icon { background: #0c1228; border: 1px solid rgba(165, 190, 255, .35); }
+        .project-header > div { gap: 8px !important; }
+        .github-link { display: grid; place-items: center; width: 42px; height: 42px; font-size: 1.12rem; color: #fff; background: #22305f; border: 1px solid rgba(165, 190, 255, .35); border-radius: 13px; text-decoration: none; transition: background .15s; }
+        .github-link i { color: inherit !important; }
+        .github-link:hover { color: #fff; background: #4a5fae; }
+        .github-link:focus-visible { outline: 2px solid #cdb0ff; outline-offset: 2px; }
+        .project-title { margin-bottom: 7px; font-size: 1.14rem; font-weight: 700; letter-spacing: -.015em; text-transform: none; }
+        .project-desc { margin-bottom: 16px; font-size: .93rem; line-height: 1.6; }
+        .project-meta { padding-top: 0; border: 0; }
+        .language-tag { font-size: .86rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: #b9a4ff; }
+        .lang-dot { display: none; }
+        .proje-bos { padding: 48px 0; text-align: center; color: var(--murekkep-orta); font-size: 1rem; }
 
         /* Alttaki durum satırı */
-        .ozet-kutulari {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px 22px;
-            margin-top: 26px;
-            padding-top: 12px;
-            border-top: 1px solid var(--cizgi-guclu);
-            font-size: 0.82rem;
-            color: var(--murekkep-silik);
+        .ozet-kutulari { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--cizgi); font-size: .92rem; color: var(--murekkep-silik); }
+        .ozet-kutulari b { color: #fff; font-variant-numeric: tabular-nums; }
+
+        @media (max-width: 720px) {
+            .uygulama { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+            .yan-menu { position: static; flex-direction: row; gap: 8px; margin: 0 -16px; padding: 2px 16px; overflow-x: auto; scrollbar-width: none; }
+            .yan-menu::-webkit-scrollbar { display: none; }
+            .yan-menu button { flex: none; gap: 8px; border-color: var(--cizgi-guclu); }
+            .yan-menu .adet { margin-left: 1px; }
         }
-        .ozet-kutulari b { color: var(--vurgu); font-variant-numeric: tabular-nums; }
     </style>
 </head>
 <body>
@@ -115,7 +137,7 @@
             <div class="uygulama">
             <div class="yan-menu" id="suzgec" role="group" aria-label="Projeleri süz"></div>
             <div class="proje-alani">
-            <input type="search" class="proje-ara" id="projeAra" placeholder="Projelerde ara: ad, dil, açıklama" aria-label="Projelerde ara" autocomplete="off" spellcheck="false">
+            <div class="ara-kutu"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><input type="search" class="proje-ara" id="projeAra" placeholder="Projelerde ara: ad, dil, açıklama" aria-label="Projelerde ara" autocomplete="off" spellcheck="false"></div>
             <div class="projects-grid" id="projeler">
 
                 <div class="project-card" data-tur="web" data-sitede>
@@ -363,15 +385,33 @@
                 </div>
 
             </div>
-            <p class="proje-bos" id="projeBos" hidden>Aramana uyan proje yok. Başka bir kelime dene ya da soldan Tümü'nü seç.</p>
+            <p class="proje-bos" id="projeBos" hidden>Aramana uyan proje yok. Başka bir kelime dene ya da Tümü'nü seç.</p>
             <div class="ozet-kutulari" id="ozetKutulari"></div>
             </div>
             </div>
         </div>
     </div>
 
+    <script src="simge.js?v=2"></script>
     <script>
         (function () {
+            // Sitede oynanan oyunların kapağı masaüstü simgesinden kurulur
+            var OYUN = { birkelimebirislem: 'kelime', neonwordle: 'harf', neonflagle: 'bayrak', neonsnake: 'yilan', neonbird: 'kus', neontetris: 'blok' };
+            document.querySelectorAll('.project-card').forEach(function (k) {
+                var a = k.querySelector('.github-link'), ad = a && OYUN[a.getAttribute('href')], kapak = k.querySelector('.kart-gorsel');
+                if (ad && !kapak) {
+                    kapak = document.createElement('div');
+                    kapak.className = 'kart-gorsel oyun-kapak acilir';
+                    kapak.innerHTML = SIMGE.ciz(ad) + SIMGE.ciz(ad);
+                    kapak.addEventListener('click', function () { a.click(); });
+                    k.prepend(kapak);
+                } else if (kapak && k.dataset.sira && window.parent !== window && window.parent.MASAUSTU) {
+                    // Kapağa basınca projenin kendi penceresi açılır
+                    kapak.classList.add('acilir');
+                    kapak.addEventListener('click', function () { window.parent.MASAUSTU.ac('proje:' + k.querySelector('.project-title').textContent.trim()); });
+                }
+            });
+
             // Kategoriler kartlardan okunamıyor (hangi projenin staj, hangisinin
             // web olduğu HTML'de yazmıyor), bu yüzden sayılar elle tutuluyor.
             // YENİ PROJE EKLERKEN buradaki ilgili sayıyı da artır.

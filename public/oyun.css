@@ -4,7 +4,7 @@
 .pencerede .oyun, .pencerede .oyun .background-wrapper { background: transparent; }
 .pencerede .oyun::before {
     content: ''; position: fixed; inset: 0; z-index: -1;
-    background: radial-gradient(90% 60% at 50% 0%, rgba(var(--o), .26), transparent 70%), linear-gradient(rgba(6, 9, 20, .84), rgba(6, 9, 20, .95)), #070b16 url(/gorsel/zemin.webp?v=1) center / cover;
+    background: radial-gradient(90% 60% at 50% 0%, rgba(var(--o), .26), transparent 70%), linear-gradient(rgba(6, 9, 20, .84), rgba(6, 9, 20, .95)), #070b16 url(/gorsel/zemin.webp?v=2) center / cover;
 }
 .pencerede .oyun :is(.content-container, .game-wrapper) {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
@@ -92,6 +92,14 @@
     .oyun.tuval .perde { padding: 8px; }
     .oyun.tuval .perde h2 { font-size: 1.45rem; }
     .oyun.tuval .perde p { font-size: .84rem; line-height: 1.35; }
+}
+/* Alçak pencere: yan sütun tahtadan uzun olmasın */
+@media (max-height: 500px) and (min-height: 401px) and (min-width: 401px) {
+    .oyun.tuval .duzen .skor { gap: 5px; }
+    .oyun.tuval .duzen .skor > div { padding: 3px 8px 4px; }
+    .oyun.tuval .duzen .skor b { font-size: 1.1rem; }
+    .oyun.tuval .duzen .ses { height: 34px; }
+    .oyun.tuval .sonraki canvas { width: auto; height: 40px; margin: 0 auto; }
 }
 /* En kısa yatay telefonlar (tarayıcı çubuğu açıkken) */
 @media (max-height: 275px) and (min-width: 540px) {

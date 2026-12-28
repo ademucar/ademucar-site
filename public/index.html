@@ -12,7 +12,7 @@
     <meta property="og:title" content="Adem Uçar">
     <meta property="og:description" content="Adem Uçar'ın kişisel sitesi: web uygulamaları, görüntü işleme ve oyun projeleri, öğrenciler için hesaplama araçları.">
     <meta property="og:url" content="https://www.ademucar.com.tr/">
-    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=2">
+    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=3">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -21,10 +21,10 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#0a0b0d" />
-    <link rel="stylesheet" href="style.css?v=13">
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="stylesheet" href="style.css?v=14">
     <script src="pencere.js?v=1"></script>
-    <link rel="stylesheet" href="masaustu.css?v=2">
+    <link rel="stylesheet" href="masaustu.css?v=3">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
 </head>
 <body class="masaustu">
@@ -32,27 +32,23 @@
     <main class="ekran" id="ekran">
         <header class="kimlik">
             <h1>Adem Uçar</h1>
-            <p>Matematik ve Bilgisayar Bilimleri öğrencisi</p>
         </header>
 
         <!-- Projeler halkası. Kartlar projeler.html'den okunur (sahne.js) -->
         <section class="vitrin" aria-label="Projeler">
             <div class="sahne" id="sahne"></div>
-            <div class="kunye" id="kunye" hidden>
-                <h2 id="kunyeAd" class="gizli" aria-live="polite"></h2>
-                <div class="kunye-bag" id="kunyeBag"></div>
-            </div>
+            <h2 id="ondekiProje" class="gizli" aria-live="polite"></h2>
         </section>
 
-        <!-- Masaüstü simgeleri (çizimleri simge.js'te). YENİ SAYFA EKLERKEN: masaüstünde dursun istiyorsan
+        <!-- Uygulamalar: bilgisayarda Dock, telefonda ana ekran simgeleri (çizimleri simge.js'te). YENİ SAYFA EKLERKEN: Dock'ta dursun istiyorsan
              buraya, klasörde dursun istiyorsan alttaki #klasorler bölümüne bir satır
              ekle. data-boyut = pencerenin ilk genişliği x yüksekliği -->
         <nav class="simgeler" id="simgeler" aria-label="Masaüstü">
-            <a class="simge" data-grup="Sayfalar" data-ac="hakkimda" data-boyut="780x500" href="hakkimda"><span class="karo" data-ikon="hakkimda"></span><span class="ad">Hakkımda</span></a>
-            <a class="simge" data-grup="Sayfalar" data-ac="projeler" data-boyut="1080x700" href="projeler"><span class="karo" data-ikon="projeler"></span><span class="ad">Projeler</span></a>
-            <a class="simge" data-ac="araclar" data-boyut="540x196" href="#araclar"><span class="karo" data-ikon="araclar"></span><span class="ad">Araçlar</span></a>
+            <a class="simge" data-grup="Sayfalar" data-ac="hakkimda" data-boyut="940x640" href="hakkimda"><span class="karo" data-ikon="hakkimda"></span><span class="ad">Hakkımda</span></a>
+            <a class="simge" data-grup="Sayfalar" data-ac="projeler" data-boyut="1140x720" href="projeler"><span class="karo" data-ikon="projeler"></span><span class="ad">Projeler</span></a>
+            <a class="simge" data-ac="araclar" data-boyut="540x200" href="#araclar"><span class="karo" data-ikon="araclar"></span><span class="ad">Araçlar</span></a>
             <a class="simge" data-ac="oyunlar" data-boyut="430x330" href="#oyunlar"><span class="karo" data-ikon="oyunlar"></span><span class="ad">Oyunlar</span></a>
-            <a class="simge" data-grup="Sayfalar" data-ac="iletisim" data-boyut="640x570" href="iletisim"><span class="karo" data-ikon="iletisim"></span><span class="ad">İletişim</span></a>
+            <a class="simge" data-grup="Sayfalar" data-ac="iletisim" data-boyut="900x580" href="iletisim"><span class="karo" data-ikon="iletisim"></span><span class="ad">İletişim</span></a>
         </nav>
 
         <div id="klasorler" hidden>
@@ -82,9 +78,10 @@
         <div class="baslat-sosyal" id="baslatSosyal"></div>
     </div>
 
-    <footer class="gorev-cubugu">
+    <!-- Üstte menü çubuğu, altta Dock. Telefonda ikisi tek çubukta birleşir. -->
+    <header class="menu-cubugu">
         <button type="button" id="baslatDugme" aria-expanded="false" aria-controls="baslat" aria-label="adem.os menüsü"><svg class="ik marka" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 12C10 7 3 6.500 3 12s7 5 9 0 9-5.500 9 0-7 5-9 0Z"/></svg><span class="os-ad">adem.os</span></button>
-        <div id="gorevler" role="group" aria-label="Açık pencereler"></div>
+        <span class="onde-ad" id="ondeAd" aria-hidden="true"></span>
         <div class="tepsi" id="tepsi">
             <a href="https://www.instagram.com/ademucarr_/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#instagram"/></svg></a>
             <a href="https://www.linkedin.com/in/adem-u%C3%A7ar-39501731a/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#linkedin"/></svg></a>
@@ -92,14 +89,19 @@
             <a href="https://medium.com/@ademucarr" target="_blank" rel="noopener" aria-label="Medium" title="Medium" class="m">M</a>
             <div id="saat"></div>
         </div>
+    </header>
+    <footer class="dock" id="dock">
+        <div class="dok-sira" id="sabit" role="group" aria-label="Uygulamalar"></div>
+        <span class="ayrac" aria-hidden="true"></span>
+        <div class="dok-sira" id="gorevler" role="group" aria-label="Açık pencereler"></div>
     </footer>
 
     <div id="sagTik" role="menu" hidden>
         <button type="button" role="menuitem" data-is="kucult">Tüm pencereleri küçült</button>
     </div>
 
-    <script src="simge.js?v=1"></script>
-    <script src="sahne.js?v=2"></script>
-    <script src="masaustu.js?v=2"></script>
+    <script src="simge.js?v=2"></script>
+    <script src="sahne.js?v=3"></script>
+    <script src="masaustu.js?v=3"></script>
 </body>
 </html>

@@ -1,25 +1,25 @@
 /* ============================================================
    ORTAK STİL
-   Arayüz nötr gridir; renk projelerin görsellerinden gelir.
+   Zemin sahneyle aynı lacivert ailesindendir; vurgu rengi pencereden pencereye değişir.
    Renkler YALNIZCA aşağıdaki değişkenlerden gelir; sayfalar da
    bu değişkenleri kullanır. Temayı değiştirmek için burası yeter.
    ============================================================ */
 
 :root {
-    --zemin:        #0a0b0d;
-    --zemin-panel:  #131417;
-    --zemin-koyu:   #050607;
-    --zemin-satir:  #1a1c20;
+    --zemin:        #0b1020;
+    --zemin-panel:  #121a33;
+    --zemin-koyu:   #070a16;
+    --zemin-satir:  #192344;
 
     --murekkep:       #ffffff;
-    --murekkep-orta:  #c3c5ca;
-    --murekkep-silik: #92959c;
+    --murekkep-orta:  #c2cae2;
+    --murekkep-silik: #8f9abd;
 
-    --vurgu:        #5c9dff;   /* bağlantı, sayı, etkin çizgi */
-    --vurgu-parlak: #93beff;
+    --vurgu:        #6aa5ff;   /* bağlantı, sayı, etkin çizgi */
+    --vurgu-parlak: #a3c8ff;
     --vurgu-koyu:   #ffffff;   /* dolgulu düğmelerin zemini */
-    --dolgu-metin:  #0a0b0d;   /* dolgulu düğmelerin yazısı */
-    --secili:       #262930;   /* seçili satır */
+    --dolgu-metin:  #0b1020;   /* dolgulu düğmelerin yazısı */
+    --secili:       #22305c;   /* seçili satır */
 
     --ikinci:       #ff6a3d;   /* ikinci renk */
 
@@ -30,22 +30,22 @@
     --uyari-rgb:    240, 180, 60;
     --tehlike-rgb:  255, 122, 102;
 
-    --kenar:        #282b31;
-    --kenar-guclu:  #3c4048;
-    --cizgi:        rgba(255, 255, 255, 0.10);
-    --cizgi-guclu:  rgba(255, 255, 255, 0.20);
+    --kenar:        #243056;
+    --kenar-guclu:  #36457a;
+    --cizgi:        rgba(150, 175, 255, 0.14);
+    --cizgi-guclu:  rgba(150, 175, 255, 0.26);
 
     /* Saydamlıklı kullanım için renk kanalları: rgba(var(--x-rgb), .2) */
-    --vurgu-rgb:       92, 157, 255;
+    --vurgu-rgb:       106, 165, 255;
     --murekkep-rgb:    255, 255, 255;
-    --zemin-panel-rgb: 19, 20, 23;
-    --zemin-koyu-rgb:  5, 6, 7;
-    --zemin-satir-rgb: 26, 28, 32;
+    --zemin-panel-rgb: 18, 26, 51;
+    --zemin-koyu-rgb:  7, 10, 22;
+    --zemin-satir-rgb: 25, 35, 68;
     --ikinci-rgb:      255, 106, 61;
 
     /* Apple cihazlarda sistemdeki SF Pro, diğerlerinde ona en yakın açık yazı tipi Inter */
     --yazi: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif;
-    --kose: 0px;
+    --kose: 12px;
 
     color-scheme: dark;
 }
@@ -72,18 +72,12 @@ body, html {
 }
 
 /* --- Kaydırma çubuğu --- */
-* {
-    scrollbar-width: thin;
-    scrollbar-color: var(--vurgu) var(--zemin-koyu);
-}
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: var(--zemin-koyu); }
-::-webkit-scrollbar-thumb {
-    background: var(--vurgu);
-    border: 2px solid var(--zemin-koyu);
-    border-radius: 0;
-}
-::-webkit-scrollbar-thumb:hover { background: var(--vurgu-parlak); }
+/* Chrome ve Safari aşağıdaki ayrıntılı kuralları, Firefox bunu kullanır */
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: rgba(150, 175, 255, .32) transparent; } }
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(150, 175, 255, .32); background-clip: content-box; border: 3px solid transparent; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background-color: rgba(150, 175, 255, .55); }
 ::-webkit-scrollbar-button { display: none; }
 
 ::selection { background: var(--vurgu-koyu); color: var(--dolgu-metin); }
@@ -584,42 +578,6 @@ body, html {
 
 
 /* ============================================================
-   UYGULAMA DÜZENİ — yan menü + içerik (Projeler, Hakkımda)
-   ============================================================ */
-.uygulama { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 26px; align-items: start; }
-.yan-menu { display: flex; flex-direction: column; gap: 3px; position: sticky; top: 0; }
-.yan-menu button {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-height: 40px;
-    padding: 0 12px;
-    font-size: 0.88rem;
-    font-weight: 500;
-    text-align: left;
-    color: var(--murekkep);
-    background: transparent;
-    border: 0;
-    cursor: pointer;
-    transition: background .14s, color .14s;
-}
-.yan-menu button i { width: 18px; text-align: center; font-size: .85em; color: var(--murekkep-silik); }
-.yan-menu button .adet { margin-left: auto; font-size: 0.78rem; color: var(--murekkep-silik); font-variant-numeric: tabular-nums; }
-.yan-menu button:hover { background: var(--zemin-koyu); }
-.yan-menu button[aria-pressed="true"],
-.yan-menu button[aria-selected="true"] { background: var(--secili); font-weight: 600; }
-.yan-menu button[aria-pressed="true"] :is(i, .adet),
-.yan-menu button[aria-selected="true"] i { color: inherit; }
-.yan-menu button:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
-
-@media (max-width: 640px) {
-    .uygulama { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .yan-menu { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; }
-    .yan-menu button { border: 1px solid var(--cizgi-guclu); min-height: 42px; gap: 8px; }
-    .yan-menu button .adet { margin-left: 2px; }
-}
-
-/* ============================================================
    MASAÜSTÜ PENCERESİ İÇİNDE (pencere.js 'pencerede' sınıfını ekler)
    Menü ve sayfa başlığı pencerenin kendisinde olduğu için gizlenir,
    içerik ortada yüzmek yerine pencereyi doldurur.
@@ -656,7 +614,7 @@ body, html {
 
 /* Oyunlar: skor üstte ince bir şerit, oyun alanı pencereyle büyür */
 .pencerede .score-panel,
-.pencerede .score-board { gap: 0; margin: 0 0 12px; width: auto; align-self: center; border: 1px solid var(--cizgi-guclu); }
+.pencerede .score-board { gap: 0; margin: 0 0 12px; width: auto; align-self: center; border: 1px solid var(--cizgi-guclu); border-radius: 12px; }
 .pencerede .score-box { background: transparent; border: 0; border-radius: 0; padding: 6px 22px; min-width: 104px; }
 .pencerede .score-box + .score-box { border-left: 1px solid var(--cizgi-guclu); }
 .pencerede :is(.score-box-label, .score-title) { font-size: 0.74rem; font-weight: 500; letter-spacing: 0; text-transform: none; margin: 0; color: var(--murekkep-silik); }
@@ -685,7 +643,7 @@ body, html {
 @keyframes icerikGel { from { opacity: 0; transform: translateY(12px); } }
 
 /* ---- Pencere içinde sade yazı: aralıklı büyük harf, yuvarlak köşe ve parlama yok ---- */
-.pencerede :is(button, input, select, textarea, canvas, table, div, span) { border-radius: 0 !important; }
+.pencerede :is(button, input:not([type="checkbox"]), select, textarea) { border-radius: 10px !important; }
 .pencerede .content-container :is(button, label, h2, h3, div, span, p),
 .pencerede .game-wrapper :is(button, div, p) { letter-spacing: normal; }
 .pencerede :is(.oyun-baslik) { display: none; }

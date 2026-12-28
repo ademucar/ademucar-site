@@ -7,7 +7,7 @@ var SIMGE = (function () {
     // Her simgenin tek vurgu rengi vardır: [açık, asıl, koyu zemin]
     var RENK = {
         mavi: ['#8fc0ff', '#3b82ff', '#12307e'], mor: ['#cdb0ff', '#9560ff', '#371a86'], turuncu: ['#ffc08a', '#ff7a2e', '#6e2a0c'], yesil: ['#8dffd2', '#22d998', '#06503d'],
-        kirmizi: ['#ffb0b6', '#ff4d5e', '#6b1226'], amber: ['#ffe0a0', '#ffb02e', '#684009'], deniz: ['#a4f1ff', '#25c6ec', '#0a4a68'], pembe: ['#ffb6dc', '#ff4aa8', '#651352']
+        kirmizi: ['#ffb0b6', '#ff4d5e', '#6b1226'], amber: ['#ffe0a0', '#ffb02e', '#684009'], deniz: ['#a4f1ff', '#25c6ec', '#0a4a68'], pembe: ['#ffb6dc', '#ff4aa8', '#651352'], gri: ['#c3cdf0', '#8291c9', '#28335c']
     };
     var tanim = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     tanim.setAttribute('width', 0); tanim.setAttribute('height', 0); tanim.setAttribute('aria-hidden', 'true');
@@ -120,6 +120,12 @@ var SIMGE = (function () {
                 '<g class="k2"><g class="o-dus">' + [[22, 12], [32, 12], [42, 12], [32, 22]].map(function (p) { return blok(p[0], p[1], D); }).join('') + '</g></g>');
         }
     };
+    // Bağlantı logoları
+    CIZ.site = function () { return kare('mavi', '<g class="k1"' + CIZGI + ' stroke-width="2.4"><g class="o-kure"><circle cx="32" cy="32" r="17"/><ellipse cx="32" cy="32" rx="7.400" ry="17"/><path d="M15.500 32h33M18 23.300h28M18 40.700h28"/></g></g>'); };
+    CIZ.github = function () { return kare('gri', '<g class="k1"><path transform="translate(14.600 14.800) scale(1.450)" fill="#fff" d="M12 .297c-6.630 0-12 5.373-12 12 0 5.303 3.438 9.800 8.205 11.385.6.113.82-.258.82-.577 0-.285-.010-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610C4.422 18.070 3.633 17.700 3.633 17.700c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.070 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.760-1.605-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.465-2.380 1.235-3.220-.135-.303-.540-1.523.105-3.176 0 0 1.005-.322 3.300 1.230.960-.267 1.980-.399 3-.405 1.020.006 2.040.138 3 .405 2.280-1.552 3.285-1.230 3.285-1.230.645 1.653.240 2.873.120 3.176.765.840 1.230 1.910 1.230 3.220 0 4.610-2.805 5.625-5.475 5.920.420.360.810 1.096.810 2.220 0 1.606-.015 2.896-.015 3.286 0 .315.210.690.825.570C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g>'); };
+    CIZ.linkedin = function () { return kare('mavi', '<g class="k1" fill="#fff"><circle cx="20.500" cy="20" r="3.800"/><path d="M17.200 27h6.600v20h-6.600zM29 27h6.300v2.800c1.200-2 3.600-3.400 6.700-3.400 5.800 0 8 3.700 8 9.800V47h-6.600V37.200c0-3-.9-5-3.500-5-2.900 0-4.300 2.100-4.300 5.200V47H29z"/></g>'); };
+    CIZ.instagram = function () { return kare('pembe', '<g class="k1"' + CIZGI + ' stroke-width="3"><rect x="15.500" y="15.500" width="33" height="33" rx="10"/><circle cx="32" cy="32" r="7.800"/><path d="M41.300 22.700v.1" stroke-width="4"/></g>'); };
+    CIZ.medium = function () { return kare('gri', '<g class="k1" fill="#fff"><circle cx="23" cy="32" r="10.500"/><ellipse cx="41" cy="32" rx="5.300" ry="9.900"/><ellipse cx="50" cy="32" rx="1.900" ry="8.900"/></g>'); };
     CIZ.pencere = null;
 
     return {

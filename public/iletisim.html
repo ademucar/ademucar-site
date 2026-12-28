@@ -12,7 +12,7 @@
     <meta property="og:title" content="İletişim | Adem Uçar">
     <meta property="og:description" content="Adem Uçar'a e-posta, LinkedIn, GitHub veya Instagram üzerinden ulaş.">
     <meta property="og:url" content="https://www.ademucar.com.tr/iletisim">
-    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=2">
+    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=3">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -21,38 +21,56 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#0a0b0d" />
-    <link rel="stylesheet" href="style.css?v=13">
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="stylesheet" href="style.css?v=14">
     <script src="pencere.js?v=1"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
     <style>
-        .posta { max-width: 680px; display: flex; flex-direction: column; }
-        .pencerede .posta { max-width: none !important; min-height: 100vh; padding: 6px 0 0 !important; }
-        .posta .satir { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 22px; border-bottom: 1.5px solid var(--cizgi-guclu); }
-        .posta .et { width: 44px; font-size: 0.88rem; color: var(--murekkep-silik); }
-        .posta .adres { flex: 1; min-width: 0; font-weight: 700; color: var(--vurgu); overflow-wrap: anywhere; }
-        .posta input { flex: 1; min-width: 0; height: 50px; font-size: 1rem; color: var(--murekkep); background: transparent; border: 0; outline: none; }
-        .posta .satir:focus-within { border-bottom-color: var(--vurgu); }
-        .posta textarea { flex: 1; min-height: 200px; padding: 20px 22px; font-size: 1rem; line-height: 1.7; color: var(--murekkep); background: var(--zemin-panel); border: 0; border-bottom: 1.5px solid var(--cizgi-guclu); outline: none; resize: none; }
-        .posta textarea:focus { background: var(--zemin-satir); }
-        .posta ::placeholder { color: var(--murekkep-silik); opacity: 1; }
-        .posta .gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-        .posta .kopyala { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; font-size: 0.84rem; font-weight: 500; color: var(--vurgu); background: transparent; border: 1.5px solid rgba(var(--vurgu-rgb), .45); cursor: pointer; transition: background .15s, color .15s; }
-        @media (max-width: 480px) {   /* adres tek satırda kalsın diye düğme simgeye iner, kopyalayınca yazısı çıkar */
-            .posta .satir { gap: 10px; padding: 0 16px; } .posta .et { width: 38px; }
-            .posta .adres { font-size: min(.95rem, 4.2vw); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-            .posta .kopyala { min-width: 44px; height: 40px; justify-content: center; } .posta .kopyala span:not(.oldu) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        .posta { max-width: 900px; display: grid; }
+        .pencerede .posta { max-width: none !important; min-height: 100vh; padding: 0 !important; grid-template-columns: minmax(270px, 34%) minmax(0, 1fr); }
+
+        /* Sol yüz: zarf, adres ve kanallar */
+        .kart { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 30px 28px 24px; background: radial-gradient(120% 70% at 20% 0%, #d9521a, transparent 70%), linear-gradient(170deg, #6e240b, #1c0c18 82%); border-right: 1px solid var(--cizgi-guclu); }
+        .kart .zarf { width: 132px; margin: 0 0 24px -4px; }
+        .kart .et { font-size: .9rem; color: #ffd9c5; }
+        .kart .adres { margin-top: 3px; font-size: 1.08rem; font-weight: 700; letter-spacing: -.015em; color: #fff; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+        .kart .kopyala { align-self: flex-start; display: flex; align-items: center; gap: 9px; height: 40px; margin-top: 14px; padding: 0 16px; font-size: .92rem; font-weight: 600; color: #fff; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .34); cursor: pointer; transition: background .15s; }
+        .kart .kopyala:hover { background: rgba(255, 255, 255, .26); }
+        .kanallar { display: grid; gap: 2px; margin: auto -10px 0; padding-top: 26px; }
+        .kanallar a { display: flex; align-items: center; gap: 13px; padding: 7px 10px; font-size: .95rem; font-weight: 600; line-height: 1.25; color: #fff; text-decoration: none; border-radius: 12px; transition: background .15s; }
+        .kanallar a:hover { background: rgba(255, 255, 255, .12); }
+        .kanallar .simge-ciz { flex: none; width: 34px; height: 34px; }
+        .kanallar small { display: block; font-size: .84rem; font-weight: 400; color: #f0c9b8; }
+
+        /* Sağ yüz: ileti */
+        .ileti { display: flex; flex-direction: column; padding: 26px 28px 24px; }
+        .ileti label { font-size: .92rem; font-weight: 600; color: var(--murekkep-orta); }
+        .ileti :is(input, textarea) { width: 100%; margin-top: 8px; padding: 0 16px; font-size: 1rem; color: var(--murekkep); background: #0f1730; border: 1px solid var(--cizgi-guclu); outline: none; transition: border-color .15s, background .15s; }
+        .ileti input { height: 48px; }
+        .ileti textarea { flex: 1; min-height: 150px; padding: 14px 16px; line-height: 1.65; resize: none; }
+        .ileti :is(input, textarea):focus { border-color: #ff8a55; background: #121b3a; }
+        .ileti ::placeholder { color: var(--murekkep-silik); opacity: 1; }
+        .konular { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+        .konular button { height: 34px; padding: 0 14px; font-size: .88rem; font-weight: 500; color: var(--murekkep-orta); background: transparent; border: 1px solid var(--cizgi-guclu); cursor: pointer; transition: color .15s, border-color .15s; }
+        .pencerede .konular button { border-radius: 17px !important; }
+        .konular button:hover { color: #fff; border-color: #ff8a55; }
+        .alt { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 18px; }
+        .alt a { font-size: .93rem; font-weight: 500; color: var(--murekkep-orta); text-underline-offset: 3px; }
+        .alt a:hover { color: #fff; }
+        .alt .ana { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 24px; font-size: 1rem; font-weight: 700; text-decoration: none; color: #2a0d00; background: linear-gradient(#ff9a5c, #ff6f2b); border-radius: 12px; transition: filter .15s; }
+        .alt .ana:hover { color: #2a0d00; filter: brightness(1.1); }
+        .posta :is(a, button):focus-visible { outline: 2px solid #ffb48c; outline-offset: 2px; }
+
+        @media (max-width: 640px) {
+            .pencerede .posta { grid-template-columns: minmax(0, 1fr); align-content: start; }
+            .kart { padding: 22px 20px 16px; border-right: 0; border-bottom: 1px solid var(--cizgi-guclu); }
+            .kart .zarf { position: absolute; right: 12px; top: 14px; width: 104px; margin: 0; opacity: .9; }
+            .kanallar { grid-template-columns: 1fr 1fr; margin-top: 0; padding-top: 18px; }
+            .kanallar a { gap: 10px; min-width: 0; font-size: .9rem; } .kanallar span { min-width: 0; } .kanallar small { overflow: hidden; text-overflow: ellipsis; }
+            .ileti { padding: 22px 20px 26px; }
+            .alt .ana { flex: 1 0 100%; justify-content: center; }
         }
-        .posta .kopyala:hover { background: var(--vurgu-koyu); color: var(--dolgu-metin); }
-        .posta .alt { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 22px 20px; }
-        .posta .alt a { font-size: 0.88rem; font-weight: 500; color: var(--vurgu); }
-        .posta .alt .ana { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px; font-weight: 700; text-decoration: none; background: var(--vurgu-koyu); color: var(--dolgu-metin); transition: transform .12s, box-shadow .12s; }
-        .posta .alt .ana:hover {  }
-        .posta .kanallar { display: flex; gap: 4px; margin-left: auto; }
-        .posta .kanallar a { width: 40px; height: 40px; display: grid; place-items: center; font-size: 1.05rem; color: var(--murekkep-orta); text-decoration: none; }
-        .posta .kanallar a:hover { color: var(--ikinci); }
-        .posta :is(a, button):focus-visible { outline: 2px solid var(--ikinci); outline-offset: 2px; }
     </style>
 </head>
 <body>
@@ -100,29 +118,41 @@
 
         <div class="content-container posta">
             <h1 class="contact-title">İletişim</h1>
-            <div class="satir">
-                <span class="et">Kime</span>
+            <section class="kart">
+                <svg class="zarf" viewBox="0 0 132 96" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 38 62 8l54 30v46a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="#3a1408" stroke-opacity=".75"/>
+                    <rect x="22" y="18" width="80" height="58" rx="3" fill="#ff8a4d"/>
+                    <path d="M33 31h40M33 41h58M33 51h30" stroke-opacity=".95"/>
+                    <path d="m8 40 54 34 54-34v44a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="#241022"/>
+                    <path d="m12 87 34-23M112 87 78 64" stroke-opacity=".5"/>
+                </svg>
+                <span class="et">E-posta</span>
                 <span class="adres" id="adres">ucaradem317@gmail.com</span>
-                <button type="button" class="kopyala" id="kopyala"><i class="far fa-copy" aria-hidden="true"></i><span aria-live="polite">Kopyala</span></button>
-            </div>
-            <div class="satir">
-                <label class="et" for="konu">Konu</label>
+                <button type="button" class="kopyala" id="kopyala"><i class="far fa-copy" aria-hidden="true"></i><span aria-live="polite">Adresi kopyala</span></button>
+                <nav class="kanallar" aria-label="Diğer kanallar">
+                    <a href="https://www.linkedin.com/in/adem-u%C3%A7ar-39501731a/" target="_blank" rel="noopener" data-simge="linkedin"><span>LinkedIn<small>Adem Uçar</small></span></a>
+                    <a href="https://github.com/ademucar" target="_blank" rel="noopener" data-simge="github"><span>GitHub<small>ademucar</small></span></a>
+                    <a href="https://www.instagram.com/ademucarr_/" target="_blank" rel="noopener" data-simge="instagram"><span>Instagram<small>@ademucarr_</small></span></a>
+                    <a href="https://medium.com/@ademucarr" target="_blank" rel="noopener" data-simge="medium"><span>Medium<small>@ademucarr</small></span></a>
+                </nav>
+            </section>
+            <section class="ileti">
+                <label for="konu">Konu</label>
                 <input type="text" id="konu" autocomplete="off" placeholder="Ne hakkında yazıyorsun?">
-            </div>
-            <label class="gizli" for="mesaj">Mesaj</label>
-            <textarea id="mesaj" placeholder="Mesajını buraya yaz. Gmail'de aç dediğinde taslak olarak hazır gelir, göndermeden önce bir kez daha bakabilirsin."></textarea>
-            <div class="alt">
-                <a class="ana" id="gmail" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ucaradem317@gmail.com"><i class="fas fa-paper-plane" aria-hidden="true"></i>Gmail'de aç</a>
-                <a id="mailto" target="_top" href="mailto:ucaradem317@gmail.com">E-posta uygulamasında aç</a>
-                <span class="kanallar">
-                    <a href="https://www.linkedin.com/in/adem-u%C3%A7ar-39501731a/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://github.com/ademucar" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://www.instagram.com/ademucarr_/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
-                </span>
-            </div>
+                <div class="konular" id="konular" role="group" aria-label="Hazır konular">
+                    <button type="button">Staj ve iş</button><button type="button">Proje fikri</button><button type="button">Soru</button>
+                </div>
+                <label for="mesaj">Mesaj</label>
+                <textarea id="mesaj" placeholder="Mesajını buraya yaz. Gmail'de taslak olarak açılır, göndermeden önce bir kez daha bakabilirsin."></textarea>
+                <div class="alt">
+                    <a class="ana" id="gmail" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ucaradem317@gmail.com"><i class="fas fa-paper-plane" aria-hidden="true"></i>Gmail'de aç</a>
+                    <a id="mailto" target="_top" href="mailto:ucaradem317@gmail.com">E-posta uygulamasında aç</a>
+                </div>
+            </section>
         </div>
     </div>
 
+    <script src="simge.js?v=2"></script>
     <script>
         (function () {
             var ADRES = 'ucaradem317@gmail.com';
@@ -134,12 +164,17 @@
                 document.getElementById('gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + ADRES + '&su=' + k + '&body=' + m;
                 document.getElementById('mailto').href = 'mailto:' + ADRES + '?subject=' + k + '&body=' + m;
             }
+            document.querySelectorAll('[data-simge]').forEach(function (a) { a.insertAdjacentHTML('afterbegin', SIMGE.ciz(a.dataset.simge)); });
+            document.getElementById('konular').addEventListener('click', function (e) {
+                if (!e.target.closest('button')) return;
+                konu.value = e.target.textContent; guncelle(); mesaj.focus();
+            });
             konu.addEventListener('input', guncelle);
             mesaj.addEventListener('input', guncelle);
 
             document.getElementById('kopyala').addEventListener('click', function () {
                 var yazi = this.querySelector('span');
-                function bildir(t) { yazi.textContent = t; yazi.className = 'oldu'; setTimeout(function () { yazi.textContent = 'Kopyala'; yazi.className = ''; }, 1800); }
+                function bildir(t) { yazi.textContent = t; yazi.className = 'oldu'; setTimeout(function () { yazi.textContent = 'Adresi kopyala'; yazi.className = ''; }, 1800); }
                 function sec() { getSelection().selectAllChildren(document.getElementById('adres')); bildir('Seçildi'); }
                 if (navigator.clipboard) navigator.clipboard.writeText(ADRES).then(function () { bildir('Kopyalandı'); }, sec);
                 else sec();

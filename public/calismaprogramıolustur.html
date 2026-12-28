@@ -12,7 +12,7 @@
     <meta property="og:title" content="Çalışma Programı Oluştur | Adem Uçar">
     <meta property="og:description" content="Derslerini ve saatlerini gir, haftalık çalışma programını oluştur. Ücretsiz, üyelik gerektirmez.">
     <meta property="og:url" content="https://www.ademucar.com.tr/calismaprogram%C4%B1olustur">
-    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=2">
+    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=3">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -21,8 +21,8 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#0a0b0d" />
-    <link rel="stylesheet" href="style.css?v=13">
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="stylesheet" href="style.css?v=14">
     <script src="pencere.js?v=1"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
@@ -40,8 +40,8 @@
         #captureArea {
             background: rgba(var(--zemin-panel-rgb), 0.95);
             padding: 20px;
-            border-radius: 3px;
-            border: 2px solid rgba(var(--vurgu-rgb), 0.3);
+            border-radius: var(--kose);
+            border: 1px solid var(--cizgi-guclu);
             min-width: 800px; 
         }
 
@@ -137,7 +137,7 @@
             color: var(--dolgu-metin);
             padding: 12px 25px;
             border: none;
-            border-radius: 2px;
+            border-radius: var(--kose);
             font-weight: 800;
             cursor: pointer;
             transition: 0.3s;
@@ -153,7 +153,7 @@
             color: var(--tehlike);
             border: 1.5px solid var(--tehlike);
             padding: 12px 25px;
-            border-radius: 2px;
+            border-radius: var(--kose);
             font-weight: 600;
             cursor: pointer;
             transition: 0.3s;
@@ -281,7 +281,10 @@
                 // İndirilen görselin zemini o anki temayla aynı olsun
                 backgroundColor: getComputedStyle(document.documentElement).getPropertyValue("--zemin").trim(),
                 scale: olcek,
-                useCORS: true
+                useCORS: true,
+                // Boş kutulardaki "Ders/Konu" ipucu görsele basılmasın (html2canvas :before içeriğini
+                // onclone'dan önce bu öğeye çevirir, o yüzden öğenin kendisi silinir)
+                onclone: kopya => kopya.querySelectorAll('.editable-cell html2canvaspseudoelement').forEach(h => h.remove())
             }).then(canvas => {
                 return new Promise(resolve => canvas.toBlob(resolve, "image/png"));
             }).then(blob => {

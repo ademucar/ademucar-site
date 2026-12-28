@@ -1,4 +1,4 @@
-/* ADEM.OS: pencere yöneticisi, görev çubuğu ve menü.
+/* ADEM.OS: pencere yöneticisi, menü çubuğu, Dock ve menü.
    Uygulama listesi index.html'deki #simgeler ve #klasorler bölümlerinden,
    projeler projeler.html'den okunur. */
 (function () {
@@ -7,7 +7,7 @@
     var $ = function (id) { return document.getElementById(id); };
     var kok = document.documentElement;
     var ekran = $('ekran'), alan = $('pencereler'), onizleme = $('onizleme');
-    var gorevler = $('gorevler'), baslat = $('baslat'), baslatDugme = $('baslatDugme');
+    var gorevler = $('gorevler'), dock = $('dock'), baslat = $('baslat'), baslatDugme = $('baslatDugme');
     var ara = $('ara'), sagTik = $('sagTik');
 
     var AZ = matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,6 +20,7 @@
     var uyg = {}, sira = [];
     // Çizimi olan uygulama kendi simgesini, gerisi (proje pencereleri, bağlantılar) çizgi simgeyi alır
     function ik(ad) {
+        if (/^resim:/.test(ad)) return '<img class="simge-ciz kapak-ik" src="' + ad.slice(6) + '" alt="" draggable="false">';
         if (SIMGE.varMi(ad)) return SIMGE.ciz(ad);
         return cizgi(ad);
     }
@@ -39,8 +40,6 @@
         sira.push(u);
     });
     var masada = sira.filter(function (u) { return !u.klasor; });
-    // Klasördeki uygulamanın penceresi klasörün simgesinden çıkar
-    function kaynagi(u) { return u.klasor ? uyg[u.klasor].simge : u.simge; }
 
     /* ---------- İçeriği bu sayfada kurulan pencereler ---------- */
     function klasorKur(govde, id) {
@@ -62,11 +61,10 @@
     uyg.araclar.klasorMu = uyg.oyunlar.klasorMu = true;
     uyg.araclar.kur = uyg.oyunlar.kur = function (govde) { klasorKur(govde, this.id); };
     function baglar(p, kutu) {
-        kutu.textContent = '';
-        [[p.site, 'dunya', p.ad + ' sitesini aç'], [p.kod, 'github-dolu', p.ad + ' GitHub deposu']].forEach(function (b) {
+        [[p.site, 'site', p.ad + ' sitesini aç'], [p.kod, 'github', p.ad + ' GitHub deposu']].forEach(function (b) {
             if (!b[0]) return;
             var a = document.createElement('a');
-            a.href = b[0]; a.target = '_blank'; a.rel = 'noopener'; a.className = 'os-dugme bos logo';
+            a.href = b[0]; a.target = '_blank'; a.rel = 'noopener'; a.className = 'logo-dugme';
             a.title = b[2]; a.setAttribute('aria-label', b[2]); a.innerHTML = ik(b[1]);
             kutu.appendChild(a);
         });
@@ -74,7 +72,7 @@
     function projeU(p) {
         var id = 'proje:' + p.ad;
         return uyg[id] || (uyg[id] = {
-            id: id, ad: p.ad, ikon: 'pencere', grup: 'Projeler', yerel: true, g: 760, y: p.resim ? 760 : 330,
+            id: id, ad: p.ad, ikon: p.resim ? 'resim:' + p.resim : 'pencere', grup: 'Projeler', yerel: true, g: 720, y: p.resim ? 700 : 330,
             kur: function (govde) {
                 var k = document.createElement('article');
                 k.className = 'proje-ic';
@@ -108,6 +106,7 @@
         var acik = history.state && history.state.pencere;
         if (p && !acik) history.pushState({ pencere: true }, '', yol);
         else history.replaceState({ pencere: !!acik }, '', yol);
+        $('ondeAd').textContent = p ? p.u.ad : '';
         document.title = p ? p.u.ad + ' | Adem Uçar' : 'Adem Uçar';
     }
     addEventListener('popstate', function () {
@@ -132,75 +131,98 @@
         setTimeout(son, geri ? 290 : 500);   // sekme arkadayken bitiş olayı gelmeyebilir
     }
 
-    /* Klasör penceresi Mac'teki gibi klasörün ağzından süzülerek çıkar, kapanınca aynı yoldan
-       geri çekilir. Pencere ince şeritlere bölünür; her şerit huninin o yerdeki enine sıkışır. */
+    /* Her pencere Mac'teki gibi simgesinin ağzından süzülerek çıkar, küçülünce ve kapanınca aynı
+       yoldan geri çekilir. Pencere ince şeritlere bölünür; her şerit huninin o yerdeki enine sıkışır.
+       Şeritlerin yolu baştan hesaplanıp tarayıcıya verilir: sayfa o sırada yüklenirken de takılmaz.
+       Çerçeveli sayfalar çoğaltılamadığı için hareket boyunca uygulamanın simgesi görünür (.acilis). */
     function yumusak(t) { return t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t); }
     function lamba(p, hedef, geri, bitince) {
         var a = p.el.getBoundingClientRect(), b = hedef && hedef.getBoundingClientRect();
-        if (AZ.matches || document.hidden || !b || !b.width) { ucur(p, hedef, geri, bitince); return; }
+        if (AZ.matches || document.hidden || !p.el.animate || !b || !b.width) { ucur(p, hedef, geri, bitince); return; }
         // Hedef pencerenin hangi yanındaysa huni o yana daralır
         var bx = b.left + b.width / 2, by = b.top + b.height / 2;
-        var yan = bx < a.left ? 'sol' : bx > a.right ? 'sag' : by < a.top ? 'ust' : 'alt', yatay = yan === 'sol' || yan === 'sag';
+        var yan = by > a.bottom - 40 ? 'alt' : bx < a.left ? 'sol' : bx > a.right ? 'sag' : by < a.top + a.height * .35 ? 'ust' : 'alt', yatay = yan === 'sol' || yan === 'sag';
         var yon = yan === 'sol' || yan === 'ust' ? -1 : 1;
         // u: hedefe doğru artan eksen, c: ona dik eksen
         var U0 = yatay ? (yon > 0 ? a.left : -a.right) : (yon > 0 ? a.top : -a.bottom), boyU = yatay ? a.width : a.height, U1 = U0 + boyU;
         var Ut = yon * (yatay ? bx : by), c0 = yatay ? a.top : a.left, enC = yatay ? a.height : a.width;
         var h0 = (yatay ? by : bx) - (yatay ? b.height : b.width) * .36, hEn = (yatay ? b.height : b.width) * .72;
 
-        var N = Math.max(14, Math.min(26, Math.round(boyU / 18))), boy = boyU / N, kutu = document.createElement('div'), serit = [];
+        var N = Math.max(14, Math.min(26, Math.round(boyU / 22))), boy = boyU / N, kutu = document.createElement('div'), serit = [], i;
         kutu.className = 'lamba';
+        // Simgeler yalnızca göründükleri şeride konur; kopyalar hafif kalır
+        var asil = [].slice.call(p.el.querySelectorAll('svg')), yer = asil.map(function (o) { var r = o.getBoundingClientRect(); return yatay ? [r.left - a.left, r.right - a.left] : [r.top - a.top, r.bottom - a.top]; });
         var kopya = p.el.cloneNode(true);
+        kopya.querySelectorAll('iframe, .tutamac').forEach(function (o) { o.remove(); });
+        kopya.querySelectorAll('svg').forEach(function (o) { o.textContent = ''; });
         kopya.classList.add('aktif');
         kopya.removeAttribute('role'); kopya.setAttribute('aria-hidden', 'true');
         kopya.style.cssText = 'position:absolute;left:0;top:0;width:' + a.width + 'px;height:' + a.height + 'px;visibility:visible';
-        for (var i = 0; i < N; i++) {
-            var d = document.createElement('div'), k = i ? kopya.cloneNode(true) : kopya, bas = yon > 0 ? i * boy : boyU - (i + 1) * boy;
+        for (i = 0; i < N; i++) {
+            var d = document.createElement('div'), k = kopya.cloneNode(true), bas = yon > 0 ? i * boy : boyU - (i + 1) * boy, sv = k.querySelectorAll('svg');
+            yer.forEach(function (r, j) { if (sv[j] && r[1] > bas - 4 && r[0] < bas + boy + 4) [].forEach.call(asil[j].childNodes, function (c) { sv[j].appendChild(c.cloneNode(true)); }); });
             d.className = 'serit';
             d.style.cssText = yatay ? 'width:' + (boy + .6) + 'px;height:' + a.height + 'px' : 'width:' + a.width + 'px;height:' + (boy + .6) + 'px';
             var ic = document.createElement('div');
             ic.style.cssText = 'position:absolute;width:' + a.width + 'px;height:' + a.height + 'px;' + (yatay ? 'left:' : 'top:') + -bas + 'px';
             ic.appendChild(k); d.appendChild(ic); kutu.appendChild(d); serit.push(d);
         }
-        document.body.appendChild(kutu);
-        p.el.style.visibility = 'hidden';
 
-        function ciz(t) {   // t: 0 pencere, 1 klasörün içinde
-            var f1 = yumusak(t / .55), f2 = yumusak((t - .22) / .78), uf = U0 + (Ut - U0) * f2, un = U1 + (Ut - U1) * f1;
+        function kareler(t) {   // t: 0 pencere, 1 simgenin içinde. Bütün şeritlerin o andaki dönüşümü
+            var f1 = yumusak(t / .58), f2 = yumusak((t - .2) / .8), uf = U0 + (Ut - U0) * f2, un = U1 + (Ut - U1) * f1;
             function kenar(u) { return yumusak((u - U0) / (Ut - U0 || 1)) * f1; }
             // Yamuk: şeridin iki ucu farklı ende olabilir, komşu şeritler tam birleşir
             function uc(u) { var k = kenar(u); return [c0 + (h0 - c0) * k, (enC + (hEn - enC) * k) / enC]; }
-            for (var i = 0; i < N; i++) {
+            return serit.map(function (_, i) {
                 var u = uf + (un - uf) * i / N, v = uf + (un - uf) * (i + 1) / N;
                 var x0 = yon > 0 ? u : -v, x1 = yon > 0 ? v : -u, A = uc(yon > 0 ? u : v), B = uc(yon > 0 ? v : u);
                 if (x1 - x0 < .05) x1 = x0 + .05;
                 var o = A[1] / B[1], g = (o - 1) / boy, a11 = (x1 * o - x0) / boy, e = (B[0] * o - A[0]) / boy;
-                serit[i].style.transform = 'matrix3d(' + (yatay
+                return 'matrix3d(' + (yatay
                     ? [a11, e, 0, g, 0, A[1], 0, 0, 0, 0, 1, 0, x0, A[0], 0, 1]
                     : [A[1], 0, 0, 0, e, a11, 0, g, 0, 0, 1, 0, A[0], x0, 0, 1]).map(function (n) { return n.toFixed(6); }).join() + ')';
-            }
-            kutu.style.opacity = t > .86 ? (1 - t) / .14 : 1;
+            });
         }
-        var sure = geri ? 430 : 520, bas0 = 0, bitti = false;
+        var sure = geri ? 420 : 500, K = Math.round(sure / 8), yol = serit.map(function () { return []; }), bitti = false;
+        // Kareler sık ve hazırdır; tarayıcı araya kendi karesini katarsa yamuklar bozulur (steps)
+        for (i = 0; i <= K; i++) kareler(geri ? i / K : 1 - i / K).forEach(function (m, j) { yol[j].push({ transform: m, easing: 'steps(1, end)' }); });
+        document.body.appendChild(kutu);
+        p.el.style.visibility = 'hidden';
+        serit.forEach(function (d, j) { d.animate(yol[j], { duration: sure, fill: 'both' }); });
+        var sol = [{ opacity: 1 }, { opacity: 1, offset: .86 }, { opacity: 0 }];
+        kutu.animate(sol, { duration: sure, fill: 'both', direction: geri ? 'normal' : 'reverse' }).onfinish = son;
         function son() {
             if (bitti) return;
             bitti = true;
-            kutu.remove();
+            p.ucus = null;
             p.el.style.visibility = '';
             if (bitince) bitince();
+            kutu.remove();
         }
-        ciz(geri ? 0 : 1);
-        requestAnimationFrame(function kare(z) {
-            if (bitti) return;
-            bas0 = bas0 || z;
-            var t = Math.min(1, (z - bas0) / sure);
-            ciz(geri ? t : 1 - t);
-            if (t < 1) requestAnimationFrame(kare); else son();
-        });
-        setTimeout(son, sure + 350);   // sekme arkada kalırsa takılmasın
+        p.ucus = son;
+        setTimeout(son, sure + 300);   // sekme arkada kalırsa takılmasın
     }
-    function oynat(p, hedef, geri, bitince) { (p.u.klasorMu ? lamba : ucur)(p, hedef, geri, bitince); }
+    function oynat(p, hedef, geri, bitince) {
+        if (p.ucus) p.ucus();          // önceki hareket sürüyorsa hemen bitsin
+        var el = p.el, dolu = el.classList.contains('yuklendi');
+        function son() { p.ucus = null; el.classList.remove('soluyor'); if (p.yuklu) el.classList.add('yuklendi'); if (bitince) bitince(); }
+        el.classList.remove('yuklendi');
+        if (!geri || !dolu || AZ.matches || document.hidden) { lamba(p, hedef, geri, son); return; }
+        // İçerik kısa sürede simgeye dönüşür, sonra pencere süzülür
+        el.classList.add('soluyor');
+        var z = setTimeout(function () { p.ucus = null; lamba(p, hedef, geri, son); }, 110);
+        p.ucus = function () { clearTimeout(z); son(); };
+    }
+    // Uygulamanın ekrandaki simgesi: bilgisayarda Dock'ta, telefonda ana ekranda
+    function simgesi(u) { var k = u.simge.querySelector('.karo'); return k.getBoundingClientRect().width ? k : u.dok.querySelector('.dok-ic'); }
+    // Kapanan pencere çıktığı simgeye döner; o simge artık görünmüyorsa Dock'takine
+    function donus(p) {
+        var k = p.kaynak;
+        if (k && k.isConnected && k.getBoundingClientRect().width) return k;
+        return p.u.simge ? simgesi(p.u.klasor ? uyg[p.u.klasor] : p.u) : p.gorev && p.gorev.querySelector('.dok-ic');
+    }
     // Penceresi görünürken klasörün kapağı açık durur
-    function kapak(p, acik) { if (p.u.klasorMu) p.u.simge.classList.toggle('acik', acik); }
+    function kapak(p, acik) { if (p.u.klasorMu) { p.u.simge.classList.toggle('acik', acik); p.u.dok.classList.toggle('acik', acik); } }
 
     function kaydir(p, eski) {
         // Boyut değişimini eski yerinden yeni yerine akıtır
@@ -214,9 +236,9 @@
 
     /* ---------- Pencere ---------- */
     var CIZIM = {
-        kucult: '<svg viewBox="0 0 12 12"><path d="M1 10h10"/></svg>',
-        buyut: '<svg viewBox="0 0 12 12"><path d="M1.5 1.5h9v9h-9z"/></svg>',
-        kapat: '<svg viewBox="0 0 12 12"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg>'
+        kucult: '<svg viewBox="0 0 12 12"><path d="M2.5 6h7"/></svg>',
+        buyut: '<svg viewBox="0 0 12 12"><path d="M3 7.5V9h1.5M9 4.5V3H7.5M3 9l2.5-2.5M9 3 6.5 5.5"/></svg>',
+        kapat: '<svg viewBox="0 0 12 12"><path d="M3.3 3.3l5.4 5.4M8.7 3.3l-5.4 5.4"/></svg>'
     };
 
     function ac(id, kaynak) {
@@ -231,19 +253,17 @@
         el.setAttribute('role', 'dialog');
         el.setAttribute('aria-label', u.ad);
         el.innerHTML =
-            '<div class="pencere-baslik">' + ik(u.ikon) + '<span class="yazi"></span>' +
-            '<div class="pencere-tuslar">' +
+            '<div class="pencere-baslik"><div class="pencere-tuslar">' +
+            '<button type="button" class="kapat" aria-label="Kapat" title="Kapat">' + CIZIM.kapat + '</button>' +
             '<button type="button" class="kucult" aria-label="Küçült" title="Küçült">' + CIZIM.kucult + '</button>' +
             '<button type="button" class="buyut" aria-label="Ekranı kapla" title="Ekranı kapla">' + CIZIM.buyut + '</button>' +
-            '<button type="button" class="kapat" aria-label="Kapat" title="Kapat">' + CIZIM.kapat + '</button>' +
-            '</div></div><div class="pencere-govde"></div>' +
+            '</div>' + ik(u.ikon) + '<span class="yazi"></span></div><div class="pencere-govde"></div>' +
             ['k', 'g', 'b', 'd', 'kb', 'kd', 'gb', 'gd'].map(function (y) { return '<div class="tutamac" data-y="' + y + '"></div>'; }).join('');
         el.querySelector('.yazi').textContent = u.ad;
 
-        // İlk yer: simge sütununun sağındaki alanın ortası, her pencere biraz kayık
+        // İlk yer: ekranın ortası, her pencere biraz kayık
         var o = olcu(), g = Math.min(u.g, o.g - 24), y = Math.min(u.y, o.y - 20);
-        var sol = Math.min(120, Math.max(12, o.g - g - 12)), kay = (acilan++ % 5) * 28;
-        var x = sol + (o.g - sol - g) / 2 + kay;
+        var kay = (acilan++ % 5) * 28, x = (o.g - g) / 2 + kay;
         p = {
             u: u, el: el, kucuk: false, yasli: '',
             kutu: { g: g, y: y, x: sinirla(x, 8, o.g - g - 10), t: sinirla((o.y - y) * .42 + kay * .6, 6, o.y - y - 10) }
@@ -255,11 +275,12 @@
         var govde = el.querySelector('.pencere-govde');
         if (u.kur) u.kur(govde);
         else {
-            govde.innerHTML = '<div class="yukleniyor" aria-hidden="true"></div>';
+            govde.innerHTML = '<div class="acilis" aria-hidden="true">' + ik(u.ikon) + '<i></i></div>';
             var c = document.createElement('iframe');
             c.title = u.ad;
             c.addEventListener('load', function () {
-                el.classList.add('yuklendi');
+                p.yuklu = true;
+                if (!p.ucus) el.classList.add('yuklendi');
                 if (aktif() === p && !baslat.contains(document.activeElement)) c.contentWindow.focus();
             });
             c.src = '/' + encodeURIComponent(id) + UZANTI;
@@ -267,20 +288,11 @@
             p.cerceve = c;
         }
 
-        var gd = document.createElement('button');
-        gd.type = 'button';
-        gd.className = 'gorev';
-        gd.title = u.ad;
-        gd.innerHTML = ik(u.ikon) + '<span></span>';
-        gd.querySelector('span').textContent = u.ad;
-        gd.setAttribute('aria-label', u.ad);
-        gd.addEventListener('click', function () {
-            menuKapat();
-            if (p.kucuk) goster(p); else if (aktif() === p) kucult(p); else one(p, true);
-        });
-        gorevler.appendChild(gd);
-        p.gorev = gd;
-        if (!AZ.matches && gd.animate) gd.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: EGRI });
+        // Dock'ta yeri olan uygulama kendi simgesini kullanır, ötekiler ayracın sağına eklenir
+        p.gorev = u.dok || gorevler.appendChild(dokKur(u));
+        p.gorev.classList.add('var');
+        if (!u.dok && !AZ.matches && p.gorev.animate) p.gorev.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: EGRI });
+        p.kaynak = kaynak;
 
         el.querySelector('.kucult').addEventListener('click', function () { kucult(p); });
         el.querySelector('.buyut').addEventListener('click', function () { yasla(p, p.yasli === 'tam' ? '' : 'tam'); });
@@ -291,7 +303,7 @@
 
         one(p, true);
         kapak(p, true);
-        oynat(p, u.klasorMu ? u.simge.querySelector('.karo') : kaynak && kaynak.isConnected ? kaynak : kaynagi(u));
+        oynat(p, donus(p));
         return p;
     }
 
@@ -322,10 +334,9 @@
         durdur(p, true);
         p.el.classList.remove('aktif');
         p.gorev.classList.remove('aktif');
-        p.gorev.classList.add('kucuk');
         p.el.style.pointerEvents = 'none';
         kapak(p, false);
-        oynat(p, p.gorev, true, function () { if (p.kucuk) p.el.hidden = true; });
+        oynat(p, dokIc(p), true, function () { if (p.kucuk) p.el.hidden = true; });
         sonrakine();
     }
 
@@ -333,11 +344,10 @@
         p.kucuk = false;
         p.el.hidden = false;
         p.el.style.pointerEvents = '';
-        p.gorev.classList.remove('kucuk');
         durdur(p, false);
         kapak(p, true);
         one(p, true);
-        oynat(p, p.gorev);
+        oynat(p, dokIc(p));
     }
 
     function kapat(p) {
@@ -345,9 +355,9 @@
         pencereler.splice(pencereler.indexOf(p), 1);
         p.el.classList.remove('aktif');
         p.el.style.pointerEvents = 'none';
-        p.gorev.remove();
+        if (p.u.dok) p.gorev.classList.remove('var', 'aktif'); else p.gorev.remove();
         durdur(p, true);
-        oynat(p, p.u.klasorMu ? p.u.simge.querySelector('.karo') : kaynagi(p.u), true, function () { p.el.remove(); kapak(p, pencereler.some(function (x) { return x.u === p.u && !x.kucuk; })); });
+        oynat(p, donus(p), true, function () { p.el.remove(); kapak(p, pencereler.some(function (x) { return x.u === p.u && !x.kucuk; })); });
         sonrakine();
     }
 
@@ -418,7 +428,7 @@
                 t: sinirla(bas.t + dy, 0, o.y - 38)
             };
             yerlestir(p);
-            hedef = m.clientX < 8 ? 'sol' : m.clientX > innerWidth - 8 ? 'sag' : m.clientY < 5 ? 'tam' : '';
+            hedef = m.clientX < 8 ? 'sol' : m.clientX > innerWidth - 8 ? 'sag' : m.clientY < alan.getBoundingClientRect().top + 4 ? 'tam' : '';
             onizleme.classList.toggle('acik', !!hedef);
             var k = hedef ? yaslaKutu(hedef) : p.kutu, s = onizleme.style;
             var ic = hedef ? 6 : 0;
@@ -467,6 +477,34 @@
             ac(u.id, u.simge.querySelector('.karo'));
         });
     });
+
+    /* ---------- Dock ---------- */
+    function dokIc(p) { return p.gorev.querySelector('.dok-ic'); }
+    function dokKur(u) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dok';
+        b.setAttribute('aria-label', u.ad);
+        b.innerHTML = '<span class="dok-ic">' + ik(u.ikon) + '</span><span class="dok-ad" aria-hidden="true"></span>';
+        b.lastChild.textContent = u.ad;
+        b.addEventListener('click', function () {
+            menuKapat();
+            var p = pencereler.find(function (x) { return x.u === u; });
+            if (!p) ac(u.id, b.firstChild); else if (p.kucuk) goster(p); else if (aktif() === p) kucult(p); else one(p, true);
+        });
+        return b;
+    }
+    masada.forEach(function (u) { u.dok = $('sabit').appendChild(dokKur(u)); });
+    // Fareye yakın simgeler büyür
+    dock.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse' || AZ.matches || DAR.matches) return;
+        dock.querySelectorAll('.dok').forEach(function (b) {
+            var r = b.getBoundingClientRect(), f = Math.min(1, Math.abs(e.clientX - r.left - r.width / 2) / 118);
+            b.style.setProperty('--b', (1 + .44 * Math.pow(Math.cos(f * Math.PI / 2), 2)).toFixed(3));
+        });
+    });
+    dock.addEventListener('pointerleave', function () { dock.querySelectorAll('.dok').forEach(function (b) { b.style.removeProperty('--b'); }); });
+
     // Fare simgenin üstündeyken simge ona doğru hafifçe eğilir, katmanları ayrılır
     function egil(s) {
         if (AZ.matches) return;
@@ -582,21 +620,14 @@
     }
     document.addEventListener('visibilitychange', sahneDurumu);
 
-    var kunyeKare = 0;
-    function kunyeYaz(p) {
-        var k = $('kunye'), ilk = k.hidden;
-        k.hidden = false;
-        clearTimeout(kunyeKare);
-        k.classList.add('degisiyor');
-        kunyeKare = setTimeout(function () {
-            $('kunyeAd').textContent = p.ad;
-            baglar(p, $('kunyeBag'));
-            k.classList.remove('degisiyor');
-        }, ilk || AZ.matches ? 0 : 160);
-    }
+    // Öndeki projenin adı yalnızca ekran okuyucuya söylenir; bağlantıları proje penceresindedir
+    function ondekiYaz(p) { $('ondekiProje').textContent = p.ad; }
     var sahneVar = SAHNE.kur($('sahne'));
     fetch('/projeler' + UZANTI).then(function (y) { return y.text(); }).then(function (html) {
-        SAHNE.projeler(html, kunyeYaz, function (p) { ac(projeU(p).id, $('kunye')); })
+        SAHNE.projeler(html, ondekiYaz, function (p, yer) {
+            // Pencere tıklanan kartın içinden çıkar
+            ac(projeU(p).id, yer && { isConnected: true, getBoundingClientRect: function () { return new DOMRect(yer.left - 60, yer.top - 38, 120, 76); } });
+        })
             .forEach(function (p) { menuyeEkle(projeU(p)); });
         sahneDurumu();
         if (!sahneVar && !pencereler.length) ac('projeler');   // 3B desteklenmiyorsa liste açılır

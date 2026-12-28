@@ -12,7 +12,7 @@
     <meta property="og:title" content="Dönem Sayacı | Adem Uçar">
     <meta property="og:description" content="Dönem sonuna ve önemli tarihlere ne kadar kaldığını gösteren geri sayım aracı.">
     <meta property="og:url" content="https://www.ademucar.com.tr/donemsayaci">
-    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=2">
+    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=3">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -21,8 +21,8 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#0a0b0d" />
-    <link rel="stylesheet" href="style.css?v=13">
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="stylesheet" href="style.css?v=14">
     <script src="pencere.js?v=1"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
@@ -43,7 +43,7 @@
         .sayac-card {
             background: rgba(var(--zemin-panel-rgb), 0.7);
             border: 1px solid rgba(var(--vurgu-rgb), 0.25);
-            border-radius: 3px; padding: 22px 18px;
+            border-radius: var(--kose); padding: 22px 18px;
             display: flex; flex-direction: column; align-items: center;
             
             transition: border-color 0.3s, box-shadow 0.3s;
@@ -66,7 +66,7 @@
         .sayac-card .tarih i { color: var(--murekkep-silik); margin-right: 4px; }
         .sayac-card .durum {
             margin-top: 12px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px;
-            padding: 4px 12px; border-radius: 2px;
+            padding: 4px 12px; border-radius: var(--kose);
             background: rgba(var(--vurgu-rgb), 0.12); color: var(--vurgu); border: 1px solid rgba(var(--vurgu-rgb), 0.25);
         }
 
@@ -97,13 +97,13 @@
         .tatil-item {
             display: grid; grid-template-columns: 130px 1fr auto; gap: 12px; align-items: center;
             background: rgba(var(--zemin-satir-rgb), 0.6); border: 1px solid var(--kenar);
-            border-left: 3px solid var(--vurgu); border-radius: 2px; padding: 10px 14px;
+            border-radius: var(--kose); padding: 10px 14px;
         }
         .tatil-item .t-tarih { font-weight: 700; color: var(--murekkep); font-size: 0.88rem; }
         .tatil-item .t-ad { color: var(--murekkep-orta); font-size: 0.85rem; }
         .tatil-item .t-gun {
             font-size: 0.72rem; color: var(--vurgu); font-weight: 600; background: rgba(var(--vurgu-rgb), 0.1);
-            padding: 3px 10px; border-radius: 2px; white-space: nowrap;
+            padding: 3px 10px; border-radius: var(--kose); white-space: nowrap;
         }
 
         @media (max-width: 560px) {

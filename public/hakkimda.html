@@ -12,7 +12,7 @@
     <meta property="og:title" content="Hakkımda | Adem Uçar">
     <meta property="og:description" content="Adem Uçar kimdir: Eskişehir Osmangazi Üniversitesi Matematik ve Bilgisayar Bilimleri öğrencisi. Eğitim, staj deneyimi ve sertifikalar.">
     <meta property="og:url" content="https://www.ademucar.com.tr/hakkimda">
-    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=2">
+    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=3">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -21,28 +21,57 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#0a0b0d" />
-    <link rel="stylesheet" href="style.css?v=13">
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="stylesheet" href="style.css?v=14">
     <script src="pencere.js?v=1"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
     <style>
-        .bolum h2 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; color: var(--vurgu); margin-bottom: 16px; }
-        .bolum p { font-size: 1rem; line-height: 1.75; color: var(--murekkep-orta); max-width: 62ch; }
-        .bolum ul { list-style: none; }
-        .bolum[hidden] { display: none; }
-        .bolum + .bolum { margin-top: 34px; }
-        .sekmeli .bolum + .bolum { margin-top: 0; }
+        .pencerede .content-container.hk { max-width: none !important; padding: 0 0 34px !important; }
+        .hk { --ic: clamp(20px, 4.4vw, 40px); }
 
-        .gecmis li { padding: 16px 0; border-top: 1.5px solid var(--cizgi-guclu); font-size: 0.95rem; line-height: 1.65; color: var(--murekkep-orta); }
-        .gecmis strong { display: block; font-size: 1.08rem; color: var(--murekkep); }
+        /* Üst yüz: kapaklarla aynı dilde, solda ad ve tanıtım, sağda integralin toplamla hesabı */
+        .hk-ust { position: relative; overflow: hidden; padding: 38px var(--ic) 34px; background: radial-gradient(90% 130% at 82% 0%, #2a55d8, transparent 68%), linear-gradient(120deg, #14246a, #0d1638 78%); border-bottom: 1px solid var(--cizgi-guclu); }
+        .hk-ust h2 { font-size: clamp(2.1rem, 5.4vw, 3.1rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.04; color: #fff; }
+        .hk-ust p { max-width: 35em; margin-top: 16px; font-size: 1.02rem; line-height: 1.68; color: #dbe5ff; }
+        .hk-cizim { position: absolute; right: 18px; top: 50%; width: min(40%, 380px); transform: translateY(-50%); }
+        @media (min-width: 720px) { .hk-ust p { max-width: min(35em, 56%); } }
+        @media (max-width: 719px) { .hk-cizim { position: static; display: block; width: min(100%, 340px); margin: -14px auto 16px; transform: none; } }
 
-        .belgeler li { display: flex; justify-content: space-between; gap: 4px 22px; padding: 11px 0; border-top: 1.5px solid var(--cizgi); font-size: 0.93rem; line-height: 1.4; color: var(--murekkep); }
-        .belgeler .kurum { flex: none; max-width: 46%; text-align: right; font-size: 0.84rem; color: var(--murekkep-silik); }
-        @media (max-width: 520px) {
-            .belgeler li { flex-direction: column; }
-            .belgeler .kurum { max-width: none; text-align: left; }
+        .hk section > h3 { font-size: 1.22rem; font-weight: 700; letter-spacing: -.02em; color: #fff; }
+        .hk-bolum { padding: 32px var(--ic) 0; }
+
+        /* Yol: eğitim ve deneyim tek bir eksende, soldan sağa */
+        .yol { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 26px; margin-top: 24px; padding-top: 30px; list-style: none; }
+        .yol::before { content: ""; position: absolute; left: 0; right: 6px; top: 7px; height: 2px; background: linear-gradient(90deg, rgba(106, 165, 255, .25), var(--vurgu)); }
+        .yol::after { content: ""; position: absolute; right: 4px; top: 3px; width: 9px; height: 9px; border: solid var(--vurgu); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+        .yol li { position: relative; font-size: .93rem; line-height: 1.55; color: var(--murekkep-orta); }
+        .yol li::before { content: ""; position: absolute; left: 0; top: -30px; width: 12px; height: 12px; background: var(--zemin); border: 2px solid var(--vurgu); border-radius: 50%; }
+        .yol .suren::before { background: var(--ikinci); border-color: #fff; }
+        .yol strong { display: block; margin-bottom: 4px; font-size: 1.02rem; font-weight: 600; line-height: 1.35; color: #fff; }
+        .yol small { display: block; margin-top: 6px; font-size: .86rem; color: var(--murekkep-silik); }
+        .yol .suren small { color: #ff9a73; }
+        @media (max-width: 640px) {
+            .yol { grid-template-columns: 1fr; gap: 24px; padding: 0 0 0 32px; }
+            .yol::before { left: 5px; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; background: linear-gradient(rgba(106, 165, 255, .25), var(--vurgu)); }
+            .yol::after { right: auto; left: 2px; top: auto; bottom: 4px; transform: rotate(135deg); }
+            .yol li::before { left: -32px; top: 5px; }
         }
+
+        /* Kullandıklarım: projelerdeki teknolojiler */
+        .arac { display: grid; grid-template-columns: max-content 1fr; margin-top: 14px; font-size: .97rem; line-height: 1.5; }
+        .arac > * { padding: 11px 0; border-top: 1px solid var(--cizgi); }
+        .arac > :nth-child(-n+2) { border-top: 0; }
+        .arac dt { padding-right: 34px; color: var(--murekkep-silik); }
+        .arac dd { color: #fff; font-weight: 500; }
+
+        .belgeler { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 18px; }
+        @media (min-width: 720px) { .belgeler { grid-template-columns: repeat(3, 1fr); } .belgeler > :first-child { grid-row: span 2; } .belgeler > :last-child { grid-column: span 2; } }
+        .belgeler > div { padding: 17px 19px 18px; background: linear-gradient(160deg, #18234a, #10172f); border: 1px solid var(--cizgi); border-radius: 14px; }
+        .belgeler h4 { font-size: .92rem; font-weight: 600; color: var(--vurgu); }
+        .belgeler ul { margin-top: 9px; list-style: none; }
+        .belgeler li { padding: 5px 0; font-size: .95rem; line-height: 1.4; color: var(--murekkep); }
+        .belgeler li small { display: block; font-size: .84rem; color: var(--murekkep-silik); }
     </style>
 </head>
 <body>
@@ -88,97 +117,51 @@
             </div>
         </header>
 
-        <div class="content-container">
+        <div class="content-container hk">
             <h1 class="page-title">HAKKIMDA</h1>
-            
-            <div class="uygulama">
-                <div class="yan-menu" id="sekmeler" role="tablist" aria-label="Hakkımda bölümleri" aria-orientation="vertical"></div>
-                <div class="bolumler">
-                    <section class="bolum" id="b-ben" data-ad="Ben" data-ikon="fas fa-user">
-                        <h2>Adem Uçar</h2>
-                        <p>Eskişehir Osmangazi Üniversitesi'nde Matematik ve Bilgisayar Bilimleri öğrencisiyim. Gerçek kullanıcıya yönelik web ve mobil ürünler geliştiriyor, full-stack ürün geliştirme üzerine yoğunlaşıyorum. Matematik altyapımı yapay zeka ve veri analizi alanında değerlendiriyor; sürdürülebilir ve müdahale edilebilir kod ilkesiyle çalışıyorum.</p>
-                    </section>
 
-                    <section class="bolum" id="b-egitim" data-ad="Eğitim" data-ikon="fas fa-graduation-cap">
-                        <h2>Eğitim</h2>
-                        <ul class="gecmis">
-                            <li><strong>Eskişehir Osmangazi Üniversitesi</strong>Matematik ve Bilgisayar Bilimleri</li>
-                            <li><strong>Hatice Lütfü Akcan Anadolu Lisesi</strong>Sayısal Bölümü</li>
-                        </ul>
-                    </section>
+            <section class="hk-ust">
+                <svg class="hk-cizim" viewBox="0 0 390 250" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <g fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"><rect x="56" y="126.6" width="30" height="69.4"/><rect x="86" y="106.1" width="30" height="89.9"/><rect x="116" y="100.9" width="30" height="95.1"/><rect x="146" y="83.7" width="30" height="112.3"/><rect x="176" y="66.3" width="30" height="129.7"/><rect x="206" y="67.1" width="30" height="128.9" fill="#ff7a3d" fill-opacity=".9"/><rect x="236" y="86.3" width="30" height="109.7"/><rect x="266" y="112.1" width="30" height="83.9"/><rect x="296" y="132.5" width="30" height="63.5"/><rect x="326" y="143.7" width="30" height="52.3"/></g>
+                    <path d="M40 196h338m-8-6 8 6-8 6M56 212V22m-6 8 6-8 6 8" stroke="#fff" stroke-width="1.6"/>
+                    <path d="M44 144.3L50 141.7L56 138.3L62 134.0L68 129.2L74 123.9L80 118.8L86 114.0L92 110.1L98 107.2L104 105.3L110 104.2L116 103.5L122 102.8L128 101.7L134 99.9L140 97.3L146 94.0L152 90.1L158 85.9L164 81.6L170 77.4L176 73.5L182 70.1L188 67.4L194 65.4L200 64.3L206 64.0L212 64.6L218 66.0L224 68.3L230 71.3L236 75.0L242 79.2L248 83.8L254 88.8L260 94.0L266 99.2L272 104.5L278 109.6L284 114.5L290 119.1L296 123.4L302 127.3L308 130.9L314 134.0L320 136.8L326 139.2L332 141.3L338 143.0L344 144.4L350 145.6L356 146.6L362 147.4L368 148.0" stroke="#8fd0ff" stroke-width="3"/>
+                    <text x="215" y="238" text-anchor="middle" fill="#dbe5ff" font-size="19" style="font-family:'Cambria Math','STIX Two Text','Times New Roman',serif" font-style="italic">∫ f(x) dx ≈ Σ f(xᵢ) Δx</text>
+                </svg>
+                <h2>Adem Uçar</h2>
+                <p>Eskişehir Osmangazi Üniversitesi'nde Matematik ve Bilgisayar Bilimleri öğrencisiyim. Gerçek kullanıcıya yönelik web ve mobil ürünler geliştiriyor, full-stack ürün geliştirme üzerine yoğunlaşıyorum. Matematik altyapımı yapay zeka ve veri analizi alanında değerlendiriyor; sürdürülebilir ve müdahale edilebilir kod ilkesiyle çalışıyorum.</p>
+            </section>
 
-                    <section class="bolum" id="b-deneyim" data-ad="Deneyim" data-ikon="fas fa-briefcase">
-                        <h2>Deneyim</h2>
-                        <ul class="gecmis">
-                            <li><strong>Belsoft Bilişim</strong>Stajyer · Haz 2026 – Ağu 2026 (3 ay)<br>Gaziantep, Türkiye · Hibrit<br>Full-Stack Projeler Geliştirme</li>
-                        </ul>
-                    </section>
+            <section class="hk-bolum">
+                <h3>Eğitim ve deneyim</h3>
+                <ol class="yol">
+                    <li><strong>Hatice Lütfü Akcan Anadolu Lisesi</strong>Sayısal Bölümü</li>
+                    <li class="suren"><strong>Eskişehir Osmangazi Üniversitesi</strong>Matematik ve Bilgisayar Bilimleri<small>Devam ediyor</small></li>
+                    <li><strong>Belsoft Bilişim</strong>Stajyer, full-stack projeler geliştirme<small>Haz 2026 – Ağu 2026 (3 ay), Gaziantep, hibrit</small></li>
+                </ol>
+            </section>
 
-                    <section class="bolum" id="b-sertifika" data-ad="Sertifikalar" data-ikon="fas fa-certificate">
-                        <h2>Sertifikalar</h2>
-                        <ul class="belgeler">
-                                <li><span>Yapay Zeka İçin Python</span><span class="kurum">Türkiye Yapay Zeka Akademisi</span></li>
-                                <li><span>Build Smarter AI with Embeddings</span><span class="kurum">IBM</span></li>
-                                <li><span>Make Agentic AI Work for You</span><span class="kurum">IBM</span></li>
-                                <li><span>Student Developers Bootcamp</span><span class="kurum">Türkiye Yapay Zeka Akademisi &amp; Huawei</span></li>
-                                <li><span>Makine Öğrenmesi</span><span class="kurum">BTK Akademi</span></li>
-                                <li><span>Sağlıkta Yapay Zeka</span><span class="kurum">BTK Akademi</span></li>
-                                <li><span>Yapay Zekaya Giriş</span><span class="kurum">BTK Akademi</span></li>
-                                <li><span>Sıfırdan İleri Seviye Python</span></li>
-                                <li><span>C# Programlama</span><span class="kurum">BTK Akademi</span></li>
-                                <li><span>HTML5 ile Web Geliştirme</span><span class="kurum">BTK Akademi</span></li>
-                                <li><span>B1 Seviye İngilizce</span><span class="kurum">BTK Akademi</span></li>
-                                <li><span>Savunma Sanayi Akademi Buluşmaları</span></li>
-                        </ul>
-                    </section>
+            <section class="hk-bolum">
+                <h3>Projelerimde kullandıklarım</h3>
+                <!-- projeler.html'deki kartlarda yazan teknolojiler -->
+                <dl class="arac">
+                    <dt>Arayüz</dt><dd>React, TypeScript, Tailwind CSS, WebGL</dd>
+                    <dt>Sunucu</dt><dd>.NET, NestJS, Node.js</dd>
+                    <dt>Veri</dt><dd>PostgreSQL, Supabase, Redis, MSSQL</dd>
+                    <dt>Görüntü işleme</dt><dd>Python, YOLO, OpenCV</dd>
+                    <dt>Oyun ve masaüstü</dt><dd>C#, Pygame</dd>
+                </dl>
+            </section>
+
+            <section class="hk-bolum">
+                <h3>Sertifikalar</h3>
+                <div class="belgeler">
+                    <div><h4>BTK Akademi</h4><ul><li>Makine Öğrenmesi</li><li>Yapay Zekaya Giriş</li><li>Sağlıkta Yapay Zeka</li><li>C# Programlama</li><li>HTML5 ile Web Geliştirme</li><li>B1 Seviye İngilizce</li></ul></div>
+                    <div><h4>Türkiye Yapay Zeka Akademisi</h4><ul><li>Yapay Zeka İçin Python</li><li>Student Developers Bootcamp<small>Huawei ile birlikte</small></li></ul></div>
+                    <div><h4>IBM</h4><ul><li>Build Smarter AI with Embeddings</li><li>Make Agentic AI Work for You</li></ul></div>
+                    <div><h4>Diğer</h4><ul><li>Sıfırdan İleri Seviye Python</li><li>Savunma Sanayi Akademi Buluşmaları</li></ul></div>
                 </div>
-            </div>
+            </section>
         </div>
     </div>
-
-    <script>
-        // Bölümleri sekmeye çevirir; JavaScript kapalıysa hepsi alt alta görünür
-        (function () {
-            var menu = document.getElementById('sekmeler');
-            var bolumler = [].slice.call(document.querySelectorAll('.bolum'));
-            var az = matchMedia('(prefers-reduced-motion: reduce)').matches;
-            document.querySelector('.bolumler').classList.add('sekmeli');
-
-            function sec(i, hareket) {
-                bolumler.forEach(function (b, j) {
-                    b.hidden = i !== j;
-                    menu.children[j].setAttribute('aria-selected', i === j);
-                    menu.children[j].tabIndex = i === j ? 0 : -1;
-                });
-                if (!hareket || az || !bolumler[i].animate) return;
-                bolumler[i].querySelectorAll('h2, p, li').forEach(function (o, n) {
-                    o.animate([{ opacity: 0, transform: 'translateX(18px)' }, { opacity: 1, transform: 'none' }],
-                        { duration: 320, delay: Math.min(n, 12) * 26, easing: 'cubic-bezier(.2,.9,.25,1)', fill: 'backwards' });
-                });
-            }
-
-            bolumler.forEach(function (b, i) {
-                var d = document.createElement('button');
-                d.type = 'button';
-                d.id = 'sekme-' + i;
-                d.setAttribute('role', 'tab');
-                d.setAttribute('aria-controls', b.id);
-                d.innerHTML = '<i class="' + b.dataset.ikon + '" aria-hidden="true"></i><span>' + b.dataset.ad + '</span>';
-                d.addEventListener('click', function () { sec(i, true); });
-                b.setAttribute('role', 'tabpanel');
-                b.setAttribute('aria-labelledby', d.id);
-                menu.appendChild(d);
-            });
-            menu.addEventListener('keydown', function (e) {
-                var yon = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-                if (!yon) return;
-                e.preventDefault();
-                var i = ([].indexOf.call(menu.children, document.activeElement) + yon + bolumler.length) % bolumler.length;
-                sec(i, true);
-                menu.children[i].focus();
-            });
-            sec(0);
-        })();
-    </script>
 </body>
 </html>
