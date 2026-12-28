@@ -4,305 +4,65 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flagle | Adem Uçar</title>
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content="Bayrağın parçalarını aç, ülkeyi tahmin et. Tarayıcıda oynanan bayrak tahmin oyunu.">
+    <link rel="canonical" href="https://www.ademucar.com.tr/neonflagle">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Adem Uçar">
+    <meta property="og:title" content="Flagle | Adem Uçar">
+    <meta property="og:description" content="Bayrağın parçalarını aç, ülkeyi tahmin et. Tarayıcıda oynanan bayrak tahmin oyunu.">
+    <meta property="og:url" content="https://www.ademucar.com.tr/neonflagle">
+    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=1">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#f2ede3" />
-    <link rel="stylesheet" href="style.css?v=11">
-    <script src="tema.js?v=1"></script>
+    <meta name="theme-color" content="#0a0b0d" />
+    <link rel="stylesheet" href="style.css?v=13">
+    <script src="pencere.js?v=1"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
     
+    <link rel="stylesheet" href="oyun.css?v=1">
     <style>
-        /* EKRAMA SIĞMASI İÇİN BOŞLUKLAR DARALTILDI */
-        .game-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-top: 15px;
-            padding-bottom: 20px;
-            animation: fadeIn 0.8s ease-out;
-            color: var(--murekkep);
+        .pencerede .oyun .flag-container { --r: 1.5; position: relative; width: min(100%, 350px, calc(35vh * var(--r))); aspect-ratio: var(--r); overflow: hidden; border-radius: 12px !important; box-shadow: 0 0 0 2px rgba(255, 255, 255, .80); }
+        .flag-bg, .flag-grid { position: absolute; inset: 0; } .flag-bg { background-size: 100% 100%; }
+        .flag-grid { display: grid; grid-template: 1fr 1fr / 1fr 1fr 1fr; }
+        .flag-piece { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230d5bd8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236a2be0%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22300%22%20height%3D%22200%22%20fill%3D%22url(%23a)%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.38%22%20stroke-width%3D%222%22%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22100%22%20r%3D%2282%22%2F%3E%3Cellipse%20cx%3D%22150%22%20cy%3D%22100%22%20rx%3D%2228%22%20ry%3D%2282%22%2F%3E%3Cellipse%20cx%3D%22150%22%20cy%3D%22100%22%20rx%3D%2260%22%20ry%3D%2282%22%2F%3E%3Cpath%20d%3D%22M68%20100h164M79%2058q71%2026%20142%200M79%20142q71-26%20142%200%22%2F%3E%3Cpath%20stroke-dasharray%3D%223%209%22%20stroke-linecap%3D%22round%22%20d%3D%22M14%20160Q80%2020%20286%2040M20%2034Q150%20190%20284%20150%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22150%22%20y%3D%22137%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%22108%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3E%3F%3C%2Ftext%3E%3C%2Fsvg%3E") 0 0 / 300% 200%; outline: 1px solid rgba(255, 255, 255, .30); outline-offset: -1px; transition: transform .5s cubic-bezier(.5, 0, .8, .4), opacity .5s; }
+        #p-1 { background-position: 50% 0; } #p-2 { background-position: 100% 0; } #p-3 { background-position: 0 100%; } #p-4 { background-position: 50% 100%; } #p-5 { background-position: 100% 100%; }
+        .flag-piece.revealed { transform: rotateY(90deg) scale(.7); opacity: 0; }
+        .haklar { display: flex !important; justify-content: center; gap: 4px; padding-top: 7px; }
+        .pencerede .oyun .haklar i { width: 11px; height: 11px; border-radius: 50%; background: rgb(var(--o)); transition: background .3s; } .pencerede .oyun .haklar i.gitti { background: rgba(255, 255, 255, .17); }
+        .search-container { position: relative; z-index: 5; width: 100%; max-width: 430px; } .search-box { display: flex; gap: 8px; }
+        .pencerede .oyun .neon-input { flex: 1; min-width: 0; height: 48px; padding: 0 15px; font: 500 1rem var(--yazi); color: #fff; background: rgba(6, 9, 20, .72); border: 1px solid rgba(255, 255, 255, .28); border-radius: 12px !important; outline: 0; }
+        .neon-input::placeholder { color: rgba(255, 255, 255, .55); opacity: 1; } .pencerede .oyun .neon-input:focus { border-color: rgb(var(--o)); }
+        .pencerede .oyun .btn-guess { margin: 0; padding: 0 18px; white-space: nowrap; }
+        .pencerede .oyun .autocomplete-list { display: none; position: absolute; top: 54px; left: 0; right: 0; max-height: 226px; overflow-y: auto; text-align: left; background: #121a33; border: 1px solid rgba(255, 255, 255, .28); border-radius: 12px !important; }
+        .autocomplete-item { display: flex; align-items: center; gap: 11px; padding: 10px 14px; font-size: .98rem; color: #fff; cursor: pointer; } .autocomplete-item + .autocomplete-item { border-top: 1px solid rgba(255, 255, 255, .09); } :is(.autocomplete-item:hover, .autocomplete-item.secili) { background: rgba(var(--o), .26); }
+        .autocomplete-item img, .result-row img { width: 28px; height: 19px; object-fit: cover; border-radius: 3px; flex: none; }
+        .results-container { display: grid; gap: 6px; width: 100%; max-width: 430px; }
+        .pencerede .oyun .result-row { position: relative; display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 11px; overflow: hidden; font-size: .93rem; text-align: left; color: #fff; background: rgba(6, 9, 20, .55); border: 1px solid rgba(255, 255, 255, .13); border-radius: 9px !important; }
+        .pencerede .oyun .result-row.bos { justify-content: center; font-size: .86rem; color: rgba(255, 255, 255, .42); background: none; border-style: dashed; }
+        .result-row > * { position: relative; } .result-row .yakin { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, rgba(255, 92, 72, .50), rgba(255, 178, 31, .50)); animation: dol .7s cubic-bezier(.2, .8, .2, 1); } @keyframes dol { from { transform: translateX(-100%); } }
+        .result-name { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .result-dist { font-variant-numeric: tabular-nums; } .result-yuzde { width: 42px; text-align: right; font-weight: 700; }
+        .result-dir { width: 22px; height: 22px; } .result-dir svg { width: 22px; height: 22px; display: block; }
+        .pencerede .oyun .result-row.win { background: #1fa85b; border-color: #46d886; }
+        .game-over-msg { display: none; font-size: 1.08rem; font-weight: 700; } #btnRestart { display: none; }
+        .bitti .search-container, .pencerede .oyun .bitti .result-row.bos { display: none; }
+        /* Yatay telefon: bayrak solda, tahminler sağda */
+        @media (max-height: 400px) and (min-width: 540px) {
+            .pencerede .oyun .game-wrapper { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-auto-rows: min-content; align-content: start; justify-items: center; gap: 8px 20px; }
+            .oyun .game-wrapper > * { grid-column: 2; } .pencerede .oyun .flag-container { grid-column: 1; grid-row: 1 / span 6; align-self: start; width: min(100%, calc((100vh - 24px) * var(--r))); }
+            .pencerede .oyun .autocomplete-list { max-height: 132px; } .pencerede .oyun .result-row { min-height: 32px; }
         }
-
-        .game-title {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--murekkep);
-            
-            margin-bottom: 10px;
-            letter-spacing: 2px;
-        }
-
-        /* --- KÜÇÜLTÜLMÜŞ SKOR TABLOSU --- */
-        .score-board {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 15px;
-            justify-content: center;
-        }
-
-        .score-box {
-            background: rgba(var(--zemin-panel-rgb), 0.4);
-            border: 1px solid rgba(var(--vurgu-rgb), 0.3);
-            border-radius: 2px;
-            padding: 6px 20px;
-            text-align: center;
-            min-width: 100px;
-        }
-
-        .score-title {
-            color: var(--murekkep-orta);
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            margin-bottom: 4px;
-        }
-
-        .score-value {
-            color: var(--vurgu);
-            font-size: 1.5rem;
-            font-weight: 800;
-        }
-
-        .subtitle {
-            color: var(--murekkep-orta);
-            margin-bottom: 15px;
-            text-align: center;
-            font-size: 0.85rem;
-        }
-
-        /* --- BAYRAK CONTAINER (ORANTILI KÜÇÜLTÜLDÜ) --- */
-        .flag-container {
-            width: 285px;
-            height: 190px;
-            position: relative;
-            border: 2px solid rgba(var(--vurgu-rgb), 0.5);
-            
-            border-radius: 2px;
-            overflow: hidden;
-            margin-bottom: 15px;
-            background-color: var(--zemin);
-        }
-
-        .flag-bg {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-size: cover;
-            background-position: center;
-            z-index: 1;
-        }
-
-        .flag-grid {
-            position: absolute;
-            top: -1px; left: -1px;
-            width: calc(100% + 2px);
-            height: calc(100% + 2px);
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            grid-template-rows: 1fr 1fr;
-            z-index: 2;
-        }
-
-        .flag-piece {
-            background-color: var(--zemin-satir);
-            box-shadow: inset 0 0 0 1px var(--zemin);
-            transition: background-color 0.4s ease, box-shadow 0.4s ease;
-        }
-
-        .flag-piece.revealed {
-            background-color: transparent;
-            box-shadow: none;
-        }
-
-        /* ARAMA VE AUTOCOMPLETE */
-        .search-container {
-            position: relative;
-            width: 100%;
-            max-width: 400px;
-            margin-bottom: 15px;
-        }
-
-        .search-box {
-            display: flex;
-            gap: 10px;
-            width: 100%;
-        }
-
-        .neon-input {
-            flex-grow: 1;
-            background: rgba(var(--zemin-satir-rgb), 0.5);
-            border: 1px solid var(--kenar);
-            color: var(--murekkep);
-            padding: 8px 12px;
-            border-radius: 2px;
-            font-family: var(--yazi);
-            font-size: 0.9rem;
-            outline: none;
-            transition: all 0.3s;
-        }
-
-        .neon-input:focus {
-            border-color: var(--vurgu);
-            
-            background: rgba(var(--zemin-panel-rgb), 1);
-        }
-
-        .btn-guess {
-            background: var(--vurgu-koyu);
-            color: var(--dolgu-metin);
-            border: none;
-            padding: 0 15px;
-            border-radius: 2px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: 0.3s;
-            font-family: var(--yazi);
-            font-size: 0.85rem;
-        }
-
-        .btn-guess:hover {
-            
-            transform: translateY(-2px);
-        }
-
-        .btn-guess:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .autocomplete-list {
-            position: absolute;
-            top: 100%; left: 0; right: 0;
-            background: var(--zemin-satir);
-            border: 1px solid var(--vurgu);
-            border-top: none;
-            border-radius: 0 0 2px 2px;
-            z-index: 100;
-            max-height: 180px;
-            overflow-y: auto;
-            display: none;
-        }
-
-        .autocomplete-item {
-            padding: 8px 12px;
-            cursor: pointer;
-            border-bottom: 1px solid var(--kenar);
-            color: var(--murekkep);
-            font-size: 0.9rem;
-        }
-
-        .autocomplete-item:last-child {
-            border-bottom: none;
-        }
-
-        .autocomplete-item:hover {
-            background: rgba(var(--vurgu-rgb), 0.2);
-            color: var(--vurgu);
-        }
-
-        /* SONUÇLAR - DAHA KOMPAKT YAPI */
-        .results-container {
-            width: 100%;
-            max-width: 400px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .result-row {
-            display: grid;
-            grid-template-columns: 1fr auto auto;
-            gap: 8px;
-            background: rgba(var(--zemin-satir-rgb), 0.8);
-            border: 1px solid var(--kenar-guclu);
-            padding: 8px 12px;
-            border-radius: 2px;
-            align-items: center;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .result-name { font-weight: 600; font-size: 0.9rem; }
-        .result-dist { color: var(--murekkep-orta); font-size: 0.85rem; white-space: nowrap; }
-
-        .result-dir {
-            background: rgba(var(--vurgu-rgb), 0.2);
-            color: var(--vurgu);
-            width: 28px;
-            height: 28px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 2px;
-            font-size: 1rem;
-            flex-shrink: 0;
-        }
-
-        .result-dir .dir-arrow {
-            display: inline-block;
-        }
-
-        .result-row.win {
-            border-color: #10b981;
-            background: rgba(16, 185, 129, 0.1);
-        }
-
-        .result-row.win .result-dir {
-            background: #10b981;
-            color: #fff;
-        }
-
-        /* Tahta temasına uygun uyarı bildirimi (alert yerine) */
-        .toast {
-            position: fixed;
-            top: 24px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-12px);
-            background: rgba(var(--zemin-panel-rgb), 0.95);
-            border: 1px solid var(--vurgu);
-            
-            color: var(--murekkep);
-            padding: 12px 24px;
-            border-radius: 3px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s, transform 0.3s;
-            z-index: 2000;
-        }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        .game-over-msg {
-            margin-top: 10px;
-            font-size: 1.1rem;
-            font-weight: 800;
-            text-align: center;
-            display: none;
-        }
-
-        .btn-restart {
-            margin-top: 10px;
-            background: #f59e0b;
-            color: #15140f;
-            display: none;
-            padding: 10px 20px;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @media (max-height: 610px) { .pencerede .oyun .result-row.bos { display: none; } }
     </style>
 </head>
-<body>
+<body class="oyun" style="--o: 84, 170, 255">
 
     <div class="background-wrapper">
         <header class="top-header">
@@ -339,56 +99,34 @@
                 <a href="https://github.com/ademucar" target="_blank"><i class="fab fa-github"></i></a>
                 <a href="https://medium.com/@ademucarr" target="_blank" aria-label="Medium" class="medium-link">M</a>
                 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ucaradem317@gmail.com" target="_blank" rel="noopener" aria-label="E-posta gönder"><i class="far fa-envelope"></i></a>
-                <button type="button" class="tema-dugme" id="temaDugme" aria-label="Gece moduna geç" title="Gece moduna geç"><i class="fas fa-moon" aria-hidden="true"></i></button>
             </div>
         </header>
 
-        <div class="game-wrapper">
+        <div class="game-wrapper" id="oyunAlani">
             <h1 class="game-title">Flagle</h1>
-            
-            <div class="score-board">
-                <div class="score-box">
-                    <div class="score-title">TOPLAM SKOR</div>
-                    <div class="score-value" id="currentScore">0</div>
-                </div>
-                <div class="score-box">
-                    <div class="score-title">EN İYİ SKOR</div>
-                    <div class="score-value" id="bestScore">0</div>
-                </div>
+            <div class="skor">
+                <div class="ana"><span>Puan</span><b id="currentScore">0</b></div>
+                <div><span>En iyi</span><b id="bestScore">0</b></div>
+                <div><span>Kalan hak</span><span class="haklar" id="haklar"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
             </div>
-
-            <p class="subtitle">Tahmin et ve bayrağı bul.</p>
-
-            <div id="toast" class="toast"></div>
-
             <div class="flag-container">
                 <div class="flag-bg" id="flagBg"></div>
-                <div class="flag-grid" id="flagGrid">
-                    <div class="flag-piece" id="p-0"></div>
-                    <div class="flag-piece" id="p-1"></div>
-                    <div class="flag-piece" id="p-2"></div>
-                    <div class="flag-piece" id="p-3"></div>
-                    <div class="flag-piece" id="p-4"></div>
-                    <div class="flag-piece" id="p-5"></div>
-                </div>
+                <div class="flag-grid" id="flagGrid"><div class="flag-piece" id="p-0"></div><div class="flag-piece" id="p-1"></div><div class="flag-piece" id="p-2"></div><div class="flag-piece" id="p-3"></div><div class="flag-piece" id="p-4"></div><div class="flag-piece" id="p-5"></div></div>
             </div>
-
             <div class="search-container">
                 <div class="search-box">
-                    <input type="text" id="countryInput" class="neon-input" placeholder="Ülke adı girin..." autocomplete="off">
-                    <button class="btn-guess" id="btnGuess" onclick="submitGuess()">GÖNDER</button>
+                    <input type="text" id="countryInput" class="neon-input" placeholder="Hangi ülke?" aria-label="Ülke adı" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+                    <button type="button" class="oyna btn-guess" id="btnGuess" onclick="submitGuess()">Tahmin et</button>
                 </div>
                 <div class="autocomplete-list" id="autocompleteList"></div>
             </div>
-
+            <div class="game-over-msg" id="gameOverMsg" role="status"></div>
+            <button type="button" class="oyna" id="btnRestart" onclick="initGame()">Sonraki bayrak</button>
             <div class="results-container" id="resultsContainer"></div>
-
-            <div class="game-over-msg" id="gameOverMsg"></div>
-            <button class="btn-guess btn-restart" id="btnRestart" onclick="initGame()">SONRAKİ BAYRAK <i class="fas fa-arrow-right"></i></button>
-
         </div>
     </div>
 
+    <script src="oyun.js?v=1"></script>
     <script>
         const countries = [
             { name: "Afganistan", code: "af", lat: 33.9391, lon: 67.7099 },
@@ -573,15 +311,9 @@
         const currentScoreEl = document.getElementById('currentScore');
         const bestScoreEl = document.getElementById('bestScore');
 
-        const toastEl = document.getElementById('toast');
-        let toastTimer = null;
-
-        function showToast(msg) {
-            toastEl.innerText = msg;
-            toastEl.classList.add('show');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
-        }
+        function showToast(msg) { OYUN.bildir(msg); }
+        const alanEl = document.getElementById('oyunAlani');
+        const bayrak = (kod) => `<img src="https://flagcdn.com/w40/${kod}.png" alt="" width="28" height="19">`;
 
         function updateScoreUI() {
             currentScoreEl.innerText = totalScore;
@@ -616,7 +348,9 @@
                 : countries;
             targetCountry = havuz[Math.floor(Math.random() * havuz.length)];
             guesses = 0;
-            resultsEl.innerHTML = '';
+            resultsEl.innerHTML = [1, 2, 3, 4, 5, 6].map(i => `<div class="result-row bos">${i === 1 ? 'Tahminlerin uzaklığı ve yönü burada görünür' : i}</div>`).join('');
+            alanEl.classList.remove('bitti');
+            document.querySelectorAll('#haklar i').forEach(i => i.classList.remove('gitti'));
             inputEl.value = '';
             inputEl.disabled = false;
             document.getElementById('btnGuess').disabled = false;
@@ -636,7 +370,16 @@
             void document.getElementById('flagGrid').offsetWidth;
 
             // Yeni bayrağı kapalı ızgaranın altına yerleştir
-            flagBg.style.backgroundImage = `url('https://flagcdn.com/w320/${targetCountry.code}.png')`;
+            const adres = `https://flagcdn.com/w320/${targetCountry.code}.png`;
+            flagBg.style.backgroundImage = `url('${adres}')`;
+
+            // Çerçeve bayrağın gerçek oranını alır: kenarı kırpılmaz
+            const kod = targetCountry.code, resim = new Image();
+            resim.onload = () => {
+                if (targetCountry.code !== kod) return;
+                flagBg.parentElement.style.setProperty('--r', resim.naturalWidth / resim.naturalHeight);
+            };
+            resim.src = adres;
 
             // Transition'ı geri ver: tahmin sırasında parça açılışları yumuşak olsun
             requestAnimationFrame(() => {
@@ -668,7 +411,7 @@
                 matches.forEach(match => {
                     const div = document.createElement('div');
                     div.className = 'autocomplete-item';
-                    div.innerText = match.name;
+                    div.innerHTML = bayrak(match.code); div.append(match.name);
                     div.addEventListener('mousedown', function (e) {
                         e.preventDefault();
                         inputEl.value = match.name;
@@ -687,18 +430,26 @@
             }
         });
 
+        // Ok tuşlarıyla listede gez, Enter ile seç ve gönder
         inputEl.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter') submitGuess();
+            const l = [...listEl.children], i = l.findIndex(k => k.classList.contains('secili')), acik = listEl.style.display === 'block';
+            if (acik && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+                e.preventDefault();
+                const n = (i + (e.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length;
+                if (l[i]) l[i].classList.remove('secili');
+                l[n].classList.add('secili'); l[n].scrollIntoView({ block: 'nearest' });
+            } else if (e.key === 'Enter') {
+                if (acik && l.length && !countries.some(c => normalizeTR(c.name) === normalizeTR(inputEl.value.trim()))) { inputEl.value = l[Math.max(0, i)].textContent; listEl.style.display = 'none'; return; }
+                submitGuess();
+            } else if (e.key === 'Escape') listEl.style.display = 'none';
         });
 
         function submitGuess() {
-            const guessName = inputEl.value.trim().toLocaleLowerCase('tr-TR');
-            const guessedObj = countries.find(c =>
-                c.name.toLocaleLowerCase('tr-TR') === guessName
-            );
+            const guessName = normalizeTR(inputEl.value.trim());
+            const guessedObj = countries.find(c => normalizeTR(c.name) === guessName);
 
             if (!guessedObj) {
-                showToast("Lütfen listeden geçerli bir ülke seçin!");
+                showToast("Listeden bir ülke seç");
                 return;
             }
 
@@ -713,31 +464,21 @@
 
             if (guessedObj.name === targetCountry.name) {
                 row.classList.add('win');
-                row.innerHTML = `
-                    <div class="result-name">${guessedObj.name}</div>
-                    <div class="result-dist">0 km</div>
-                    <div class="result-dir"><i class="fas fa-check"></i></div>
-                `;
-                resultsEl.prepend(row);
+                row.innerHTML = `${bayrak(guessedObj.code)}<div class="result-name">${guessedObj.name}</div><div class="result-dist">0 km</div><div class="result-yuzde">%100</div><div class="result-dir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4.5 4.5L19 7"/></svg></div>`;
+                resultsEl.replaceChild(row, resultsEl.children[guesses]);
                 endGame(true);
             } else {
-                row.innerHTML = `
-                    <div class="result-name">${guessedObj.name}</div>
-                    <div class="result-dist">${distance.toLocaleString('tr-TR')} km</div>
-                    <div class="result-dir">
-                        <span class="dir-arrow" style="display:inline-block; transform: rotate(${bearing}deg)">
-                            <i class="fas fa-arrow-up"></i>
-                        </span>
-                    </div>
-                `;
-                resultsEl.prepend(row);
+                const yakin = Math.max(1, Math.round((1 - distance / 20015) * 100));
+                row.innerHTML = `<div class="yakin" style="width:${yakin}%"></div>${bayrak(guessedObj.code)}<div class="result-name">${guessedObj.name}</div><div class="result-dist">${distance.toLocaleString('tr-TR')} km</div><div class="result-yuzde">%${yakin}</div><div class="result-dir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(${bearing}deg)"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></div>`;
+                resultsEl.replaceChild(row, resultsEl.children[guesses]);
 
                 // Her yanlış tahminde bayrağın bir parçası açılır (6 parça = 6 hak)
                 const pieceIdx = pieceOrder[guesses];
                 if (pieceIdx !== undefined) {
                     document.getElementById(`p-${pieceIdx}`).classList.add('revealed');
                 }
-                guesses++;
+                document.querySelectorAll('#haklar i')[5 - guesses].classList.add('gitti');
+                guesses++; OYUN.cal('don');
 
                 if (guesses >= maxGuesses) endGame(false);
             }
@@ -751,6 +492,8 @@
                 document.getElementById(`p-${i}`).classList.add('revealed');
             }
 
+            alanEl.classList.add('bitti');
+            if (win) { OYUN.konfeti(); OYUN.cal('dogru'); } else OYUN.cal('bitti');
             const msgEl = document.getElementById('gameOverMsg');
             msgEl.style.display = 'block';
 
@@ -764,18 +507,19 @@
                     localStorage.setItem('flagleBestScore', bestScore);
                 }
                 
-                msgEl.style.color = '#10b981';
-                msgEl.innerText = `Tebrikler! ${guesses + 1}. denemede buldun. (+${pointsEarned} Puan) 🎉`;
+                msgEl.style.color = 'var(--basari)';
+                msgEl.innerText = `${guesses + 1}. denemede buldun. (+${pointsEarned} puan)`;
             } else {
                 totalScore = 0;
-                msgEl.style.color = '#ef4444';
-                msgEl.innerText = `Maalesef bilemedin! Doğru cevap: ${targetCountry.name}`;
+                msgEl.style.color = 'var(--tehlike)';
+                msgEl.innerText = `Bu bayrak: ${targetCountry.name}`;
             }
 
             localStorage.setItem('flagleTotalScore', totalScore);
             updateScoreUI();
 
             document.getElementById('btnRestart').style.display = 'inline-block';
+            document.getElementById('btnRestart').focus({ preventScroll: true });
         }
 
         initGame();

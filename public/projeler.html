@@ -4,73 +4,68 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projeler | Adem Uçar</title>
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content="Adem Uçar'ın projeleri: web uygulamaları, REST API, görüntü işleme ve oyunlar. Canlı siteler ve GitHub depoları.">
+    <link rel="canonical" href="https://www.ademucar.com.tr/projeler">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Adem Uçar">
+    <meta property="og:title" content="Projeler | Adem Uçar">
+    <meta property="og:description" content="Adem Uçar'ın projeleri: web uygulamaları, REST API, görüntü işleme ve oyunlar. Canlı siteler ve GitHub depoları.">
+    <meta property="og:url" content="https://www.ademucar.com.tr/projeler">
+    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=1">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#f2ede3" />
-    <link rel="stylesheet" href="style.css?v=11">
-    <script src="tema.js?v=1"></script>
+    <meta name="theme-color" content="#0a0b0d" />
+    <link rel="stylesheet" href="style.css?v=13">
+    <script src="pencere.js?v=1"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
 
     <style>
-        /* Başlık altı özet kutucukları — sayılar sayfadan otomatik okunur */
-        .ozet-kutulari {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
-            margin: 0 0 4px;
-        }
-
-        .ozet-kutu {
-            position: relative;
+        .proje-ara {
+            width: 100%;
+            height: 44px;
+            padding: 0 14px;
+            font-size: 0.95rem;
+            color: var(--murekkep);
             background: var(--zemin-panel);
             border: 1px solid var(--cizgi-guclu);
-            border-radius: var(--kose);
-            padding: 15px 10px;
-            text-align: center;
-            box-shadow: 4px 4px 0 var(--golge);
+            border-radius: 0;
+            outline: none;
         }
+        .proje-ara::placeholder { color: var(--murekkep-silik); }
+        .proje-ara:focus { border-color: var(--vurgu); }
 
-        /* Sitenin imzası: içeride ikinci, kesik çerçeve */
-        .ozet-kutu::before {
-            content: "";
-            position: absolute;
-            inset: 5px;
-            border: 1px dashed var(--cizgi);
-            pointer-events: none; display: none; }
+        .projects-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 18px; margin-top: 18px; }
+        .project-card { padding: 18px; }
+        /* data-sira: ana ekrandaki halkanın sırası. data-sitede: halkada görünmez. */
+        .kart-gorsel { margin: -18px -18px 16px; aspect-ratio: 16 / 10; overflow: hidden; background: var(--zemin-koyu); border-bottom: 1px solid var(--cizgi); }
+        .kart-gorsel img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22,.7,.2,1); }
+        .project-card:hover .kart-gorsel img { transform: scale(1.03); }
+        .project-card[hidden] { display: none; }
+        .project-title { font-size: 1.05rem; letter-spacing: 0; text-transform: none; }
+        .language-tag { font-size: 0.78rem; letter-spacing: 0; text-transform: none; }
+        .github-link { min-width: 28px; text-align: center; }
+        .proje-bos { padding: 40px 0; text-align: center; color: var(--murekkep-orta); font-size: 0.95rem; }
 
-        .ozet-kutu .etiket {
-            font-size: 0.62rem;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
+        /* Alttaki durum satırı */
+        .ozet-kutulari {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 22px;
+            margin-top: 26px;
+            padding-top: 12px;
+            border-top: 1px solid var(--cizgi-guclu);
+            font-size: 0.82rem;
             color: var(--murekkep-silik);
         }
-
-        .ozet-kutu .sayi {
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--vurgu);
-            line-height: 1;
-            margin-top: 7px;
-        }
-
-        /* Dar ekranda dört kutu yan yana sığmaz: ikişerli iki sıra */
-        @media (max-width: 560px) {
-            .ozet-kutulari {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 9px;
-            }
-            .ozet-kutu {
-                padding: 13px 6px;
-                box-shadow: 3px 3px 0 var(--golge);
-            }
-            .ozet-kutu::before { inset: 4px; }
-            .ozet-kutu .etiket { font-size: 0.56rem; letter-spacing: 1px; }
-            .ozet-kutu .sayi { font-size: 1.4rem; }
-        }
+        .ozet-kutulari b { color: var(--vurgu); font-variant-numeric: tabular-nums; }
     </style>
 </head>
 <body>
@@ -112,35 +107,37 @@
                 <a href="https://github.com/ademucar" target="_blank"><i class="fab fa-github"></i></a>
                 <a href="https://medium.com/@ademucarr" target="_blank" aria-label="Medium" class="medium-link">M</a>
                 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ucaradem317@gmail.com" target="_blank" rel="noopener" aria-label="E-posta gönder"><i class="far fa-envelope"></i></a>
-                <button type="button" class="tema-dugme" id="temaDugme" aria-label="Gece moduna geç" title="Gece moduna geç"><i class="fas fa-moon" aria-hidden="true"></i></button>
             </div>
         </header>
 
         <div class="content-container">
             <h1 class="page-title">PROJELER</h1>
-            <div class="ozet-kutulari" id="ozetKutulari"></div>
-            
-            <div class="projects-grid">
+            <div class="uygulama">
+            <div class="yan-menu" id="suzgec" role="group" aria-label="Projeleri süz"></div>
+            <div class="proje-alani">
+            <input type="search" class="proje-ara" id="projeAra" placeholder="Projelerde ara: ad, dil, açıklama" aria-label="Projelerde ara" autocomplete="off" spellcheck="false">
+            <div class="projects-grid" id="projeler">
 
-                <div class="project-card">
+                <div class="project-card" data-tur="web" data-sitede>
+                    <div class="kart-gorsel"><img src="/gorsel/site.webp?v=3" width="1120" height="700" alt="Ekranda formüller, ızgara yüzey ve proje kartlarından oluşan halka" loading="lazy"></div>
                     <div class="project-header">
                         <i class="fas fa-globe folder-icon" style="color: var(--vurgu);"></i>
                         <a href="https://github.com/ademucar/ademucar-site" target="_blank" class="github-link" title="GitHub'da İncele"><i class="fab fa-github"></i></a>
                     </div>
                     <h3 class="project-title">Kişisel Web Sitesi</h3>
-                    <p class="project-desc">Yazılım projelerimi, teknik deneyimlerimi, geliştirdiğim web araçlarını ve oyunlarını sergilediğim; performans, kullanıcı deneyimi ve retro tasarım odaklı kişisel portfolyo sitesi.</p>
+                    <p class="project-desc">Yazılım projelerimi, teknik deneyimlerimi, geliştirdiğim web araçlarını ve oyunlarını sergilediğim; performans, kullanıcı deneyimi ve özgün tasarım odaklı kişisel portfolyo sitesi.</p>
                     <div class="project-meta">
-                        <span class="language-tag"><span class="lang-dot" style="background-color: #ffffff;"></span> Node.js / Express / PostgreSQL</span>
+                        <span class="language-tag"><span class="lang-dot" style="background-color: #ffffff;"></span> HTML / CSS / JavaScript / WebGL</span>
                     </div>
                 </div>
 
 
-                <div class="project-card">
+                <div class="project-card" data-tur="web canli" data-sira="10">
+                    <div class="kart-gorsel"><img src="/gorsel/tiko.webp?v=3" width="1120" height="700" alt="Gözlüklü tilki Tiko, çevresinde harf ve sayı kartları" loading="lazy"></div>
                     <div class="project-header">
                         <i class="fas fa-graduation-cap folder-icon" style="color: #a855f7;"></i>
                         <div style="display: flex; align-items: center; gap: 12px;">
                             <a href="https://tikoakademi.com.tr" target="_blank" class="github-link" title="Canlı Siteye Git"><i class="fas fa-globe" style="color: var(--vurgu);"></i></a>
-                            <a href="https://github.com/ademucar/tikoakademi-web" target="_blank" class="github-link" title="GitHub'da İncele"><i class="fab fa-github"></i></a>
                         </div>
                     </div>
                     <h3 class="project-title">Tiko Akademi</h3>
@@ -151,7 +148,8 @@
                 </div>
 
 
-                <div class="project-card">
+                <div class="project-card" data-tur="web canli" data-sira="3">
+                    <div class="kart-gorsel"><img src="/gorsel/parota.webp?v=3" width="1120" height="700" alt="Ödeme günleri işaretli takvim ve aylık gider grafiği" loading="lazy"></div>
                     <div class="project-header">
                         <i class="fas fa-wallet folder-icon" style="color: #d88c1a;"></i>
                         <div style="display: flex; align-items: center; gap: 12px;">
@@ -167,7 +165,8 @@
                 </div>
 
 
-                <div class="project-card">
+                <div class="project-card" data-tur="oyun" data-sira="4">
+                    <div class="kart-gorsel"><img src="/gorsel/hedef-milyon.webp?v=3" width="1120" height="700" alt="Joker hakları, soru kutusu ve dört şık" loading="lazy"></div>
                     <div class="project-header">
                         <i class="fas fa-circle-question folder-icon" style="color: #0412e2;"></i>
                         <a href="https://github.com/ademucar/Hedef-Milyon-Bilgi-Yarismasi" target="_blank" class="github-link" title="GitHub'da İncele"><i class="fab fa-github"></i></a>
@@ -180,7 +179,8 @@
                 </div>
                 
 
-                <div class="project-card">
+                <div class="project-card" data-tur="yapayzeka" data-sira="1">
+                    <div class="kart-gorsel"><img src="/gorsel/trafik.webp?v=3" width="1120" height="700" alt="Yolda kutu içine alınıp türü yazılan araçlar ve şerit sayımı" loading="lazy"></div>
                     <div class="project-header">
                         <i class="fas fa-traffic-light folder-icon" style="color: #2fbf66;"></i>
                         <a href="https://github.com/ademucar/Trafik-Analizi" target="_blank" class="github-link" title="GitHub'da İncele"><i class="fab fa-github"></i></a>
@@ -194,7 +194,8 @@
 
  
 
-               <div class="project-card">
+               <div class="project-card" data-tur="web" data-sira="9">
+                    <div class="kart-gorsel"><img src="/gorsel/kutuphane.webp?v=3" width="1120" height="700" alt="Kitap rafı, yanında kitap bilgisini döndüren API yanıtı" loading="lazy"></div>
                     <div class="project-header">
                         <i class="fas fa-book folder-icon" style="color: #794101;"></i>
                         <a href="https://github.com/ademucar/kutuphane-api" target="_blank" class="github-link" title="GitHub'da İncele"><i class="fab fa-github"></i></a>
@@ -208,7 +209,8 @@
 
 
 
-                <div class="project-card">
+                <div class="project-card" data-tur="web canli" data-sira="5">
+                    <div class="kart-gorsel"><img src="/gorsel/ceviriyo.webp?v=3" width="1120" height="700" alt="JPG dosyasının PNG dosyasına dönüşmesi" loading="lazy"></div>
                     <div class="project-header">
                         <i class="fas fa-retweet folder-icon" style="color: #4b039e;"></i>
                         <div style="display: flex; align-items: center; gap: 12px;">
@@ -224,7 +226,8 @@
                 </div>
 
 
-                <div class="project-card">
+                <div class="project-card" data-tur="web canli" data-sira="6">
+                    <div class="kart-gorsel"><img src="/gorsel/tazeraf.webp?v=3" width="1120" height="700" alt="Son kullanma tarihine göre etiketlenmiş ürün rafı" loading="lazy"></div>
                     <div class="project-header">
                         <i class="fas fa-calendar-xmark folder-icon" style="color: #e64e67;"></i>
                         <div style="display: flex; align-items: center; gap: 12px;">
@@ -240,7 +243,8 @@
                 </div>
 
 
-                <div class="project-card">
+                <div class="project-card" data-tur="web" data-sira="2">
+                    <div class="kart-gorsel"><img src="/gorsel/biletim.webp?v=3" width="1120" height="700" alt="Sahneye bakan koltuk planı ve karekodlu bilet" loading="lazy"></div>
                     <div class="project-header">
                         <i class="fas fa-ticket folder-icon" style="color: #e8815c;"></i>
                         <a href="https://github.com/ademucar/Bilet-Rezervasyon-Projesi" target="_blank" class="github-link" title="GitHub'da İncele"><i class="fab fa-github"></i></a>
@@ -253,7 +257,8 @@
                 </div>
 
 
-                <div class="project-card">
+                <div class="project-card" data-tur="web canli" data-sira="7">
+                    <div class="kart-gorsel"><img src="/gorsel/trello.webp?v=3" width="1120" height="700" alt="Üç sütunlu panoda taşınan görev kartı" loading="lazy"></div>
                     <div class="project-header">
                         <i class="fab fa-trello folder-icon" style="color: #d21b1b;"></i>
                         <div style="display: flex; align-items: center; gap: 12px;">
@@ -269,7 +274,8 @@
                 </div>
 
 
-                <div class="project-card">
+                <div class="project-card" data-tur="oyun" data-sira="8">
+                    <div class="kart-gorsel"><img src="/gorsel/sonsuz-yol.webp?v=3" width="1120" height="700" alt="Çöl yolunda araçların arasından geçilen yarış oyunu" loading="lazy"></div>
                     <div class="project-header">
                         <i class="fas fa-car-side folder-icon" style="color: #199e5c;"></i>
                         <a href="https://github.com/ademucar/Sonsuz-Yol" target="_blank" class="github-link" title="GitHub'da İncele"><i class="fab fa-github"></i></a>
@@ -282,10 +288,10 @@
                 </div>
 
 
-                <div class="project-card">
+                <div class="project-card" data-tur="oyun" data-sitede>
                     <div class="project-header">
                         <i class="fas fa-brain folder-icon" style="color: #abdd07;"></i>
-                        <a href="birkelimebirislem.html" class="github-link" title="Sitede Oyna"><i class="fas fa-play-circle"></i></a>
+                        <a href="birkelimebirislem" class="github-link" title="Sitede Oyna"><i class="fas fa-play-circle"></i></a>
                     </div>
                     <h3 class="project-title">Bir Kelime Bir İşlem</h3>
                     <p class="project-desc">Harflerden en uzun Türkçe kelimeyi bulup sayılarla hedefe ulaşmaya çalıştığın, klasik zekâ yarışması tarzında iki turlu bir kelime ve işlem oyunu.</p>
@@ -296,34 +302,34 @@
 
                 
 
-                <div class="project-card">
+                <div class="project-card" data-tur="oyun" data-sitede>
                     <div class="project-header">
                         <i class="fas fa-worm folder-icon" style="color: #facc15;"></i>
-                        <a href="neonsnake.html" class="github-link" title="Sitede Oyna"><i class="fas fa-play-circle"></i></a>
+                        <a href="neonsnake" class="github-link" title="Sitede Oyna"><i class="fas fa-play-circle"></i></a>
                     </div>
                     <h3 class="project-title">Snake</h3>
-                    <p class="project-desc">Klasik yılan oyununun neon temalı modern yorumu. Hızlı ve akıcı oyun döngüsü ile yüksek skorları hedefle.</p>
+                    <p class="project-desc">Elmayı yedikçe uzayan klasik yılan oyunu. Duvara ya da kendine çarparsan oyun biter.</p>
                     <div class="project-meta">
                         <span class="language-tag"><span class="lang-dot" style="background-color: #f0f1ec;"></span> HTML / JS</span>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-tur="oyun" data-sitede>
                     <div class="project-header">
                         <i class="fas fa-dove folder-icon" style="color: #34dcef;"></i>
-                        <a href="neonbird.html" class="github-link" title="Sitede Oyna"><i class="fas fa-play-circle"></i></a>
+                        <a href="neonbird" class="github-link" title="Sitede Oyna"><i class="fas fa-play-circle"></i></a>
                     </div>
                     <h3 class="project-title">Flappy</h3>
-                    <p class="project-desc">Boru engellerini aşarak en yüksek skora ulaşmaya çalıştığın, neon ışıklı minimalist bir kuş uçurma oyunu.</p>
+                    <p class="project-desc">Kuşu boruların arasından geçirmeye çalıştığın tek tuşluk oyun.</p>
                     <div class="project-meta">
                         <span class="language-tag"><span class="lang-dot" style="background-color: #edf1f1;"></span> HTML / JS</span>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-tur="oyun" data-sitede>
                     <div class="project-header">
                         <i class="fas fa-flag folder-icon" style="color: #9bbd3e;"></i>
-                        <a href="neonflagle.html" class="github-link" title="Sitede Oyna"><i class="fas fa-play-circle"></i></a>
+                        <a href="neonflagle" class="github-link" title="Sitede Oyna"><i class="fas fa-play-circle"></i></a>
                     </div>
                     <h3 class="project-title">Flagle</h3>
                     <p class="project-desc">Bayrak parçalarını açarak ülkeyi tahmin ettiğin coğrafya tabanlı, skor sistemli bir tahmin oyunu.</p>
@@ -332,32 +338,34 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-tur="oyun" data-sitede>
                     <div class="project-header">
                         <i class="fas fa-font folder-icon" style="color: #1dac21;"></i>
-                        <a href="neonwordle.html" class="github-link" title="Sitede Oyna"><i class="fas fa-play-circle"></i></a>
+                        <a href="neonwordle" class="github-link" title="Sitede Oyna"><i class="fas fa-play-circle"></i></a>
                     </div>
                     <h3 class="project-title">Wordle</h3>
-                    <p class="project-desc">Türkçe kelime havuzuna sahip, deneme hakkı sınırlı, neon tasarımlı kelime bulma oyunu.</p>
+                    <p class="project-desc">Gizli Türkçe kelimeyi altı denemede bulmaya çalıştığın oyun. 4, 5 ve 6 harfli seçenekleri var.</p>
                     <div class="project-meta">
                         <span class="language-tag"><span class="lang-dot" style="background-color: #ebf1ed;"></span> HTML / JS</span>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-tur="oyun" data-sitede>
                     <div class="project-header">
                         <i class="fas fa-cubes folder-icon" style="color: #7fc7c2;"></i>
-                        <a href="neontetris.html" class="github-link" title="Sitede Oyna"><i class="fas fa-play-circle"></i></a>
+                        <a href="neontetris" class="github-link" title="Sitede Oyna"><i class="fas fa-play-circle"></i></a>
                     </div>
                     <h3 class="project-title">Tetris</h3>
-                    <p class="project-desc">Modern neon çizgilerle tasarlanmış, klasik blok birleştirme bulmaca oyunu.</p>
+                    <p class="project-desc">Düşen blokları döndürüp satırları tamamladığın klasik bulmaca. Satır sildikçe hızlanır.</p>
                     <div class="project-meta">
                         <span class="language-tag"><span class="lang-dot" style="background-color: #edf1f2;"></span> HTML / JS</span>
                     </div>
                 </div>
 
-                
-
+            </div>
+            <p class="proje-bos" id="projeBos" hidden>Aramana uyan proje yok. Başka bir kelime dene ya da soldan Tümü'nü seç.</p>
+            <div class="ozet-kutulari" id="ozetKutulari"></div>
+            </div>
             </div>
         </div>
     </div>
@@ -375,13 +383,57 @@
             ];
 
             document.getElementById('ozetKutulari').innerHTML = kutular
-                .map(function (k) {
-                    return '<div class="ozet-kutu">' +
-                           '<div class="etiket">' + k[0] + '</div>' +
-                           '<div class="sayi">' + k[1] + '</div>' +
-                           '</div>';
-                })
+                .map(function (k) { return '<span>' + k[0] + ' <b>' + k[1] + '</b></span>'; })
                 .join('');
+
+            /* ---- Süzgeç ve arama. Kartın data-tur değeri: web | oyun | yapayzeka,
+               canlı adresi olanlarda ek olarak "canli". ---- */
+            var turler = [
+                ['',          'Tümü',        'fas fa-layer-group'],
+                ['web',       'Web ve API',  'fas fa-window-maximize'],
+                ['oyun',      'Oyunlar',     'fas fa-gamepad'],
+                ['yapayzeka', 'Yapay zeka',  'fas fa-microchip'],
+                ['canli',     'Yayında',     'fas fa-globe']
+            ];
+            var kartlar = [].slice.call(document.querySelectorAll('.project-card'));
+            var menu = document.getElementById('suzgec'), ara = document.getElementById('projeAra');
+            var secili = '';
+            var az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function turunde(k, t) { return !t || k.dataset.tur.split(' ').indexOf(t) >= 0; }
+            function sade(s) { return s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i'); }
+
+            turler.forEach(function (t) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.dataset.t = t[0];
+                b.innerHTML = '<i class="' + t[2] + '" aria-hidden="true"></i><span>' + t[1] + '</span><span class="adet">' +
+                    kartlar.filter(function (k) { return turunde(k, t[0]); }).length + '</span>';
+                b.addEventListener('click', function () { secili = t[0]; suz(); });
+                menu.appendChild(b);
+            });
+
+            function suz() {
+                var q = sade(ara.value.trim()), kalan = 0;
+                var once = new Map();
+                kartlar.forEach(function (k) { if (!k.hidden) once.set(k, k.getBoundingClientRect()); });
+                kartlar.forEach(function (k) {
+                    k.hidden = !(turunde(k, secili) && (!q || sade(k.textContent).indexOf(q) >= 0));
+                    if (!k.hidden) kalan++;
+                });
+                [].forEach.call(menu.children, function (b) { b.setAttribute('aria-pressed', b.dataset.t === secili); });
+                document.getElementById('projeBos').hidden = kalan > 0;
+                if (az || !once.size) return;
+                // Kalan kartlar eski yerinden yenisine kayar, yeni gelenler belirir
+                kartlar.forEach(function (k) {
+                    if (k.hidden || !k.animate) return;
+                    var e = once.get(k), y = k.getBoundingClientRect();
+                    var ilk = e ? { transform: 'translate(' + (e.left - y.left) + 'px,' + (e.top - y.top) + 'px)' } : { opacity: 0, transform: 'scale(.92)' };
+                    k.animate([ilk, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.9,.25,1)' });
+                });
+            }
+            ara.addEventListener('input', suz);
+            suz();
         })();
     </script>
 </body>

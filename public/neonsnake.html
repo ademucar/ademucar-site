@@ -4,147 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Snake | Adem Uçar</title>
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content="Klasik yılan oyunu: ye, uza, duvara ve kendine çarpma. Bilgisayarda ve telefonda oynanır.">
+    <link rel="canonical" href="https://www.ademucar.com.tr/neonsnake">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Adem Uçar">
+    <meta property="og:title" content="Snake | Adem Uçar">
+    <meta property="og:description" content="Klasik yılan oyunu: ye, uza, duvara ve kendine çarpma. Bilgisayarda ve telefonda oynanır.">
+    <meta property="og:url" content="https://www.ademucar.com.tr/neonsnake">
+    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=1">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#f2ede3" />
-    <link rel="stylesheet" href="style.css?v=11">
-    <script src="tema.js?v=1"></script>
+    <meta name="theme-color" content="#0a0b0d" />
+    <link rel="stylesheet" href="style.css?v=13">
+    <script src="pencere.js?v=1"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="oyun.css?v=1">
     <style>
-    .content-container {
-        max-width: 520px;
-        max-height: 92vh;
-        overflow: hidden !important;
-        padding: 28px 30px !important;
-    }
-
-    .game-wrapper {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-        margin-top: 4px;
-    }
-
-    /* Skor paneli */
-    .score-panel {
-        display: flex;
-        gap: 10px;
-        width: 340px;
-        max-width: 100%;
-    }
-
-    .score-box {
-        flex: 1;
-        background: rgba(var(--zemin-panel-rgb), 0.7);
-        border: 1px solid rgba(var(--vurgu-rgb), 0.2);
-        border-radius: 3px;
-        padding: 8px 12px;
-        text-align: center;
-    }
-
-    .score-box-label {
-        font-size: 0.68rem;
-        color: var(--murekkep-silik);
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        font-weight: 600;
-    }
-
-    .score-box-value {
-        font-size: 1.45rem;
-        font-weight: 800;
-        color: var(--vurgu);
-        line-height: 1.1;
-    }
-
-    /* Canvas */
-    #gameCanvas {
-        background-color: rgba(var(--zemin-koyu-rgb), 0.97);
-        border: 1px solid rgba(var(--vurgu-rgb), 0.25);
-        border-radius: 3px;
-        
-        display: block;
-        width: 340px;
-        height: 340px;
-        max-width: 100%;
-        outline: none;
-        touch-action: none;
-        cursor: pointer;
-    }
-
-    /* D-pad */
-    .dpad {
-        display: grid;
-        grid-template-columns: repeat(3, 40px);
-        grid-template-rows: repeat(2, 40px);
-        gap: 5px;
-    }
-
-    .dpad-btn {
-        width: 40px;
-        height: 40px;
-        background: rgba(var(--zemin-panel-rgb), 0.8);
-        border: 1px solid rgba(var(--vurgu-rgb), 0.25);
-        border-radius: 2px;
-        color: var(--vurgu);
-        font-size: 14px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: background 0.1s, transform 0.1s;
-        -webkit-tap-highlight-color: transparent;
-        user-select: none;
-    }
-
-    .dpad-btn:active {
-        background: rgba(var(--vurgu-rgb), 0.15);
-        transform: scale(0.93);
-    }
-
-    .dpad-empty {
-        width: 40px;
-        height: 40px;
-    }
-
-    .btn-restart {
-        padding: 9px 22px;
-        background: var(--vurgu-koyu);
-        color: var(--dolgu-metin);
-        border: none;
-        border-radius: 2px;
-        font-weight: 800;
-        font-size: 0.82rem;
-        cursor: pointer;
-        transition: background 0.2s, transform 0.1s;
-        display: none;
-    }
-
-    .btn-restart:hover {
-        background: var(--vurgu-parlak);
-    }
-
-    .btn-restart:active {
-        transform: scale(0.97);
-    }
-
-    .game-hint {
-        font-size: 0.72rem;
-        color: var(--murekkep-silik);
-        text-align: center;
-    }
-
-    .page-title {
-        margin-bottom: 4px !important;
-    }
-</style>
+        .oyun { --pay: 158px; }
+        .kol { grid-template-columns: repeat(3, 72px); }
+        .kol .bos { visibility: hidden; }
+        @media (pointer: coarse) { .oyun { --pay: 236px; } }
+        @media (pointer: coarse) and (max-height: 520px) { .oyun { --pay: 206px; } }
+    </style>
 </head>
-<body>
+<body class="oyun tuval" style="--o: 63, 224, 138">
 
     <div class="background-wrapper">
         <header class="top-header">
@@ -183,260 +74,190 @@
                 <a href="https://github.com/ademucar" target="_blank"><i class="fab fa-github"></i></a>
                 <a href="https://medium.com/@ademucarr" target="_blank" aria-label="Medium" class="medium-link">M</a>
                 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ucaradem317@gmail.com" target="_blank" rel="noopener" aria-label="E-posta gönder"><i class="far fa-envelope"></i></a>
-                <button type="button" class="tema-dugme" id="temaDugme" aria-label="Gece moduna geç" title="Gece moduna geç"><i class="fas fa-moon" aria-hidden="true"></i></button>
             </div>
         </header>
 
         <div class="content-container">
-            <h1 class="page-title" style="margin-bottom: 8px;">Snake</h1>
-
-            <div class="game-wrapper">
-
-                <!-- Skor paneli -->
-                <div class="score-panel">
-                    <div class="score-box">
-                        <div class="score-box-label">Skor</div>
-                        <div class="score-box-value" id="score">0</div>
-                    </div>
-                    <div class="score-box">
-                        <div class="score-box-label">En İyi</div>
-                        <div class="score-box-value" id="bestScore">0</div>
-                    </div>
-                </div>
-
-                <!-- Canvas -->
-                <canvas id="gameCanvas" width="400" height="400" tabindex="0"></canvas>
-
-                <!-- Restart butonu -->
-                <button class="btn-restart" id="restartBtn" onclick="resetGame()">
-                    <i class="fas fa-redo" style="margin-right:6px;"></i>Yeniden Oyna
-                </button>
-
-                <!-- D-pad (mobil) -->
-                <div class="dpad">
-                    <div class="dpad-empty"></div>
-                    <button class="dpad-btn" onclick="pressDir(38)">&#9650;</button>
-                    <div class="dpad-empty"></div>
-                    <button class="dpad-btn" onclick="pressDir(37)">&#9664;</button>
-                    <button class="dpad-btn" onclick="pressDir(40)">&#9660;</button>
-                    <button class="dpad-btn" onclick="pressDir(39)">&#9654;</button>
-                </div>
-
-                <p class="game-hint">
-                    <i class="fas fa-keyboard"></i> Yön tuşları &nbsp;·&nbsp;
-                    <i class="fas fa-hand-pointer"></i> D-pad &nbsp;·&nbsp;
-                    <i class="fas fa-mobile-alt"></i> Swipe
-                </p>
-
+            <h1 class="page-title">Snake</h1>
+            <div class="skor">
+                <div class="ana"><span>Skor</span><b id="score">0</b></div>
+                <div><span>En iyi</span><b id="bestScore">0</b></div>
+                <div><span>Uzunluk</span><b id="uzunluk">4</b></div>
             </div>
+            <div class="alan">
+                <canvas id="gameCanvas" tabindex="0" aria-label="Yılan oyunu alanı"></canvas>
+                <div class="perde acik">
+                    <div>
+                        <h2>Snake</h2>
+                        <div class="puan" hidden></div>
+                        <div class="rekor" hidden>Yeni rekor</div>
+                        <p>Elmaları ye, duvara ve kendine çarpma. Altın elma 5 puan.</p>
+                        <button type="button" class="oyna">Başla</button>
+                    </div>
+                </div>
+            </div>
+            <div class="kol" aria-label="Yön düğmeleri">
+                <span class="bos"></span><button type="button" data-yon="0,-1" aria-label="Yukarı"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><span class="bos"></span>
+                <button type="button" data-yon="-1,0" aria-label="Sol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" data-yon="0,1" aria-label="Aşağı"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" data-yon="1,0" aria-label="Sağ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+            </div>
+            <div class="tuslar"><span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span><span>ya da <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div>
         </div>
     </div>
 
+    <script src="oyun.js?v=1"></script>
     <script>
-        const canvas = document.getElementById("gameCanvas");
-        const ctx = canvas.getContext("2d");
-        const scoreEl = document.getElementById("score");
-        const bestEl = document.getElementById("bestScore");
-        const restartBtn = document.getElementById("restartBtn");
+        const N = 20, B = 20, BOY = 400;
+        const canvas = document.getElementById('gameCanvas');
+        const parca = OYUN.parcalar();
+        let snake, eski, dir, sira, elma, altin, yenen, score, durum = 'bekle', saat = 0, sonAdim = 0, adimMs = 130, bitis = 0, kare = 0, sonKare = 0, basAci = 0, lokma = [];
+        let best = OYUN.sakla('snakeBest');
+        OYUN.skor('bestScore', best);
 
-        const COLS = 20, ROWS = 20, BOX = 20;
-
-        let snake, dir, nextDir, food, score, best, gameInterval, isRunning, isOver;
-
-        // ── İlk yükleme ──────────────────────────────────────────────
-        window.onload = () => {
-            best = 0;
-            initGame();
-            canvas.focus();
-        };
-
-        // ── Oyunu sıfırla / başlat ───────────────────────────────────
-        function initGame() {
-            clearInterval(gameInterval);
-            snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
-            dir    = { x: 1, y: 0 };
-            nextDir = { x: 1, y: 0 };
-            score = 0;
-            isRunning = false;   // İlk yön tuşuna basınca başlar
-            isOver = false;
-            scoreEl.textContent = 0;
-            restartBtn.style.display = "none";
-            placeFood();
-            render();
-            drawOverlay("Başlamak için yön tuşuna bas", "veya d-pad butonlarına dokun");
-        }
-
-        function resetGame() {
-            initGame();
-            canvas.focus();
-        }
-
-        // ── Besin yerleştir ──────────────────────────────────────────
-        function placeFood() {
-            let f;
-            do {
-                f = { x: Math.floor(Math.random() * COLS), y: Math.floor(Math.random() * ROWS) };
-            } while (snake.some(s => s.x === f.x && s.y === f.y));
-            food = f;
-        }
-
-        // ── Yön değiştir ─────────────────────────────────────────────
-        function changeDir(dx, dy) {
-            // Zıt yöne gitmeyi engelle
-            if (dx !== 0 && dir.x === -dx) return;
-            if (dy !== 0 && dir.y === -dy) return;
-            // Aynı eksen üzerinde çift komut engelle
-            if (dx !== 0 && dir.x !== 0) return;
-            if (dy !== 0 && dir.y !== 0) return;
-            nextDir = { x: dx, y: dy };
-            if (!isRunning && !isOver) {
-                isRunning = true;
-                gameInterval = setInterval(step, 130);
-            }
-        }
-
-        // ── Klavye ───────────────────────────────────────────────────
-        document.addEventListener("keydown", (e) => {
-            if ([37, 38, 39, 40, 32].includes(e.keyCode)) e.preventDefault();
-            if (e.keyCode === 37) changeDir(-1, 0);
-            else if (e.keyCode === 38) changeDir(0, -1);
-            else if (e.keyCode === 39) changeDir(1, 0);
-            else if (e.keyCode === 40) changeDir(0, 1);
+        // Zemin: iki tonlu çim kareler ve kenarlara doğru koyulaşma
+        const zemin = OYUN.katman(BOY, BOY, (x) => {
+            for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { x.fillStyle = (i + j) % 2 ? '#0f3d33' : '#124a3c'; x.fillRect(i * B, j * B, B, B); }
+            const g = x.createRadialGradient(BOY / 2, BOY / 2, 90, BOY / 2, BOY / 2, 300);
+            g.addColorStop(0, 'rgba(60,255,170,.10)'); g.addColorStop(.5, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,10,14,.62)');
+            x.fillStyle = g; x.fillRect(0, 0, BOY, BOY);
         });
+        const ctx = OYUN.kur(canvas, BOY, BOY, () => ciz(0));
 
-        // ── D-pad butonları ──────────────────────────────────────────
-        function pressDir(keyCode) {
-            const map = { 37: [-1,0], 38: [0,-1], 39: [1,0], 40: [0,1] };
-            if (map[keyCode]) changeDir(...map[keyCode]);
+        function bosHucre() {
+            let p;
+            do p = { x: Math.floor(Math.random() * N), y: Math.floor(Math.random() * N) };
+            while (snake.some(s => s.x === p.x && s.y === p.y) || (elma && p.x === elma.x && p.y === elma.y));
+            return p;
         }
+        let ilk;   // yön verilmezse yılan kısa bir hazırlık payından sonra kendisi yola çıkar
+        function hazirla() {
+            clearInterval(saat); clearTimeout(ilk);
+            snake = [10, 9, 8, 7].map(x => ({ x: x, y: 10 }));
+            eski = snake[3]; dir = { x: 1, y: 0 }; sira = []; score = yenen = 0; adimMs = 130; basAci = 0; lokma = []; altin = elma = null;
+            elma = bosHucre(); parca.temizle();
+            OYUN.skor('score', 0); OYUN.skor('uzunluk', 4);
+        }
+        function basla() { hazirla(); OYUN.perde(); durum = 'hazir'; ilk = setTimeout(() => { if (durum === 'hazir') kos(); }, 600); canvas.focus({ preventScroll: true }); }
+        function kos() { durum = 'oyun'; saat = setInterval(adim, adimMs); adim(); }
 
-        // ── Touch / Swipe ─────────────────────────────────────────────
-        let touchX, touchY;
-        canvas.addEventListener("touchstart", (e) => {
-            touchX = e.touches[0].clientX;
-            touchY = e.touches[0].clientY;
+        function yonVer(x, y) {
+            if (durum === 'bekle') basla();
+            if (durum !== 'oyun' && durum !== 'hazir') return;
+            const son = sira[sira.length - 1] || dir;
+            if (son.x === -x && son.y === -y) return;              // geri dönüp kendine çarpamaz
+            if (durum === 'hazir') { sira = [{ x: x, y: y }]; kos(); return; }
+            if ((son.x !== x || son.y !== y) && sira.length < 2) sira.push({ x: x, y: y });
+        }
+        document.addEventListener('keydown', (e) => {
+            const y = { ArrowLeft: [-1, 0], ArrowUp: [0, -1], ArrowRight: [1, 0], ArrowDown: [0, 1], KeyA: [-1, 0], KeyW: [0, -1], KeyD: [1, 0], KeyS: [0, 1] }[e.code];
+            if (y) { e.preventDefault(); yonVer(y[0], y[1]); }
+            else if ((e.code === 'Space' || e.code === 'Enter') && !e.repeat && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (durum === 'bekle' || durum === 'bitti' && performance.now() - bitis > 500) basla(); }
+        });
+        document.querySelector('.oyna').addEventListener('click', basla);
+        document.querySelectorAll('.kol button').forEach(b => b.addEventListener('pointerdown', (e) => { e.preventDefault(); yonVer(...b.dataset.yon.split(',').map(Number)); }));
+        // Parmak kalkmadan, yeterince kayınca döner
+        let px, py;
+        canvas.addEventListener('touchstart', (e) => { px = e.touches[0].clientX; py = e.touches[0].clientY; e.preventDefault(); }, { passive: false });
+        canvas.addEventListener('touchmove', (e) => {
             e.preventDefault();
+            const dx = e.touches[0].clientX - px, dy = e.touches[0].clientY - py;
+            if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+            if (Math.abs(dx) > Math.abs(dy)) yonVer(Math.sign(dx), 0); else yonVer(0, Math.sign(dy));
+            px = e.touches[0].clientX; py = e.touches[0].clientY;
         }, { passive: false });
 
-        canvas.addEventListener("touchend", (e) => {
-            const dx = e.changedTouches[0].clientX - touchX;
-            const dy = e.changedTouches[0].clientY - touchY;
-            if (Math.abs(dx) > Math.abs(dy)) changeDir(dx > 0 ? 1 : -1, 0);
-            else changeDir(0, dy > 0 ? 1 : -1);
-            e.preventDefault();
-        }, { passive: false });
-
-        // ── Oyun adımı ────────────────────────────────────────────────
-        function step() {
-            if (isOver) return;
-            dir = nextDir;
-
-            const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-
-            // Duvar veya kendine çarpma
-            if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS ||
-                snake.some(s => s.x === head.x && s.y === head.y)) {
-                endGame();
-                return;
-            }
-
-            snake.unshift(head);
-
-            if (head.x === food.x && head.y === food.y) {
-                score++;
-                scoreEl.textContent = score;
-                if (score > best) { best = score; bestEl.textContent = best; }
-                placeFood();
-            } else {
-                snake.pop();
-            }
-
-            render();
+        function puanla(p, n) { score += n; OYUN.skor('score', score); parca.yazi(p.x * B + 10, p.y * B - 4, '+' + n, n > 1 ? '#ffd84a' : '#fff'); }
+        function adim() {
+            if (durum !== 'oyun') return;
+            if (sira.length) dir = sira.shift();
+            const bas = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+            const yedi = bas.x === elma.x && bas.y === elma.y;
+            const govde = yedi ? snake : snake.slice(0, -1);       // kuyruk yer açıyorsa oraya girilebilir
+            if (bas.x < 0 || bas.x >= N || bas.y < 0 || bas.y >= N || govde.some(s => s.x === bas.x && s.y === bas.y)) { bit(); return; }
+            eski = snake[snake.length - 1];
+            snake.unshift(bas);
+            sonAdim = performance.now();
+            if (yedi) {
+                yenen++; puanla(bas, 1); OYUN.cal('ye');
+                parca.at(bas.x * B + 10, bas.y * B + 10, ['#ff5a4d', '#ff9d6b', '#7fe05a'], 14, 120);
+                lokma.push(sonAdim);
+                OYUN.skor('uzunluk', snake.length);
+                elma = bosHucre();
+                if (yenen % 5 === 0) altin = Object.assign(bosHucre(), { son: sonAdim + 6500 });
+                adimMs = Math.max(78, 130 - yenen * 1.6);
+                clearInterval(saat); saat = setInterval(adim, adimMs);
+            } else snake.pop();
+            if (altin && bas.x === altin.x && bas.y === altin.y) { puanla(bas, 5); OYUN.cal('altin'); parca.at(bas.x * B + 10, bas.y * B + 10, ['#ffd84a', '#fff2b0', '#ffab1f'], 26, 170); altin = null; }
+            if (altin && sonAdim > altin.son) altin = null;
+        }
+        function bit() {
+            durum = 'bitti'; bitis = performance.now(); clearInterval(saat); OYUN.cal('bitti');
+            snake.forEach((s, i) => { if (i % 2 === 0) parca.at(s.x * B + 10, s.y * B + 10, ['#3fe08a', '#19b8a6'], 4, 90); });
+            const rekor = score > best;
+            if (rekor) { best = score; OYUN.sakla('snakeBest', best); OYUN.skor('bestScore', best); }
+            setTimeout(() => { if (durum === 'bitti') OYUN.perde({ baslik: 'Oyun bitti', puan: score, rekor: rekor && score > 0, metin: snake.length + ' boğum uzadın.', dugme: 'Tekrar oyna' }); }, 650);
         }
 
-        // ── Oyun bitti ────────────────────────────────────────────────
-        function endGame() {
-            isOver = true;
-            clearInterval(gameInterval);
-            render();
-            drawOverlay("OYUN BİTTİ  —  " + score + " puan", "Yeniden oynamak için butona bas");
-            restartBtn.style.display = "block";
+        /* ---- Çizim ---- */
+        function elmaCiz(p, altinMi, t) {
+            const s = 1 + Math.sin(t / 260 + p.x) * .06;
+            ctx.save(); ctx.translate(p.x * B + 10, p.y * B + 11); ctx.scale(s, s);
+            ctx.fillStyle = 'rgba(0,14,10,.45)'; ctx.beginPath(); ctx.ellipse(0, 10, 8, 2.6, 0, 0, 7); ctx.fill();
+            const g = ctx.createRadialGradient(-3, -4, 1, 0, 1, 12);
+            if (altinMi) { g.addColorStop(0, '#fff3b0'); g.addColorStop(.5, '#ffc928'); g.addColorStop(1, '#e08600'); } else { g.addColorStop(0, '#ff8d7a'); g.addColorStop(.45, '#f3263c'); g.addColorStop(1, '#a8092a'); }
+            ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, -5); ctx.bezierCurveTo(5, -10, 11, -6, 10, 1); ctx.bezierCurveTo(9, 8, 4, 11, 0, 8.6); ctx.bezierCurveTo(-4, 11, -9, 8, -10, 1); ctx.bezierCurveTo(-11, -6, -5, -10, 0, -5); ctx.fill();
+            ctx.strokeStyle = '#6b3a1c'; ctx.lineWidth = 1.8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, -5); ctx.quadraticCurveTo(.5, -9, 2.4, -11); ctx.stroke();
+            ctx.fillStyle = '#7fe05a'; ctx.beginPath(); ctx.moveTo(2, -8.5); ctx.quadraticCurveTo(6, -14, 11, -10.5); ctx.quadraticCurveTo(7, -6.5, 2, -8.5); ctx.fill();
+            ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.beginPath(); ctx.ellipse(-4.6, -2.6, 1.7, 3, .5, 0, 7); ctx.fill();
+            ctx.restore();
+            if (altinMi) { ctx.strokeStyle = '#ffd84a'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(p.x * B + 10, p.y * B + 10, 15, -1.571, -1.571 + 6.283 * Math.max(0, (p.son - t) / 6500)); ctx.stroke(); }
         }
-
-        // ── Çizim ─────────────────────────────────────────────────────
-        function render() {
-            const W = canvas.width, H = canvas.height;
-
-            // Arkaplan
-            ctx.fillStyle = "rgba(16, 15, 11, 0.97)";
-            ctx.fillRect(0, 0, W, H);
-
-            // Izgara
-            ctx.strokeStyle = "rgba(102, 136, 189, 0.06)";
-            ctx.lineWidth = 0.5;
-            for (let x = 0; x <= COLS; x++) {
-                ctx.beginPath(); ctx.moveTo(x * BOX, 0); ctx.lineTo(x * BOX, H); ctx.stroke();
-            }
-            for (let y = 0; y <= ROWS; y++) {
-                ctx.beginPath(); ctx.moveTo(0, y * BOX); ctx.lineTo(W, y * BOX); ctx.stroke();
-            }
-
-            // Yılan
-            snake.forEach((seg, i) => {
-                const ratio = i / snake.length;
-                if (i === 0) {
-                    ctx.fillStyle = "#6688bd";
-                } else if (ratio < 0.35) {
-                    ctx.fillStyle = "#6688bd";
-                } else {
-                    ctx.fillStyle = "#22406b";
-                }
-
-                const pad = i === 0 ? 1 : 2;
-                const r   = i === 0 ? 4 : 3;
-                ctx.beginPath();
-                ctx.roundRect(seg.x * BOX + pad, seg.y * BOX + pad, BOX - pad * 2, BOX - pad * 2, r);
-                ctx.fill();
-
-                // Göz
-                if (i === 0) {
-                    ctx.fillStyle = "#15140f";
-                    const horiz = dir.x !== 0;
-                    const e1x = seg.x * BOX + (horiz ? (dir.x > 0 ? 13 : 4) : 5);
-                    const e1y = seg.y * BOX + (horiz ? 5 : (dir.y > 0 ? 13 : 4));
-                    const e2x = seg.x * BOX + (horiz ? (dir.x > 0 ? 13 : 4) : 13);
-                    const e2y = seg.y * BOX + (horiz ? 13 : (dir.y > 0 ? 13 : 4));
-                    ctx.beginPath(); ctx.arc(e1x, e1y, 2.2, 0, Math.PI * 2); ctx.fill();
-                    ctx.beginPath(); ctx.arc(e2x, e2y, 2.2, 0, Math.PI * 2); ctx.fill();
-                }
+        function yilanCiz(t) {
+            const k = durum === 'oyun' ? Math.min(1, (t - sonAdim) / adimMs) : 1, m = p => ({ x: p.x * B + 10, y: p.y * B + 10 }), ara = (a, b) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k });
+            const n = snake.map(m), yol = [durum === 'oyun' ? ara(n[1], n[0]) : n[0], ...n.slice(1)];
+            if (durum === 'oyun') yol.push(ara(m(eski), n[n.length - 1]));
+            // Yol sık noktalara bölünür, sonra yumuşatılır: köşeler yuvarlanır
+            let o = [];
+            for (let i = 0; i < yol.length - 1; i++) { const a = yol[i], b = yol[i + 1], u = Math.hypot(b.x - a.x, b.y - a.y), c = Math.max(1, Math.round(u / 3)); for (let j = 0; j < c; j++) o.push({ x: a.x + (b.x - a.x) * j / c, y: a.y + (b.y - a.y) * j / c }); }
+            o.push(yol[yol.length - 1]);
+            const L = o.length, q = o.map((p, i) => { let x = 0, y = 0, w = 0; for (let j = -3; j <= 3; j++) { const r = o[Math.max(0, Math.min(L - 1, i + j))]; x += r.x; y += r.y; w++; } return i < 2 ? p : { x: x / w, y: y / w }; });
+            lokma = lokma.filter(z => (t - z) / 9 < L);
+            const cap = i => { let r = 8.6 * Math.min(1, .34 + (L - i) / Math.min(L * .55, 42)); if (i < 6) r = 7.4 + i * .2; lokma.forEach(z => { const u = Math.abs(i - (t - z) / 9); if (u < 5) r += (5 - u) * .75; }); return r; };
+            ctx.fillStyle = 'rgba(0,14,10,.40)'; for (let i = L - 1; i >= 0; i -= 2) { ctx.beginPath(); ctx.arc(q[i].x + 1.5, q[i].y + 4, cap(i), 0, 7); ctx.fill(); }
+            ctx.fillStyle = '#053326'; for (let i = L - 1; i >= 0; i--) { ctx.beginPath(); ctx.arc(q[i].x, q[i].y, cap(i) + 1.5, 0, 7); ctx.fill(); }
+            for (let i = L - 1; i >= 0; i--) { const u = i / L; ctx.fillStyle = 'rgb(' + Math.round(70 - 45 * u) + ',' + Math.round(232 - 62 * u) + ',' + Math.round(128 + 48 * u) + ')'; ctx.beginPath(); ctx.arc(q[i].x, q[i].y, cap(i), 0, 7); ctx.fill(); }
+            // Sırt deseni: baklava pullar
+            for (let i = 9; i < L - 6; i += 6) { const a = Math.atan2(q[i - 1].y - q[i + 1].y, q[i - 1].x - q[i + 1].x), r = cap(i); ctx.save(); ctx.translate(q[i].x, q[i].y); ctx.rotate(a); ctx.fillStyle = 'rgba(4,74,58,.72)'; ctx.beginPath(); ctx.moveTo(6, 0); ctx.lineTo(0, r * .58); ctx.lineTo(-6, 0); ctx.lineTo(0, -r * .58); ctx.fill(); ctx.fillStyle = 'rgba(214,255,150,.85)'; ctx.beginPath(); ctx.arc(0, 0, r * .17, 0, 7); ctx.fill(); ctx.restore(); }
+            // Baş
+            const hed = Math.atan2(dir.y, dir.x); let f = hed - basAci; f = Math.atan2(Math.sin(f), Math.cos(f)); basAci += f * .35;
+            const h = q[0];
+            ctx.save(); ctx.translate(h.x, h.y); ctx.rotate(basAci);
+            if (durum !== 'bitti' && t % 1500 < 380) { const u = Math.sin(t % 1500 / 380 * 3.1416) * 9; ctx.strokeStyle = '#ff4d6d'; ctx.lineWidth = 1.8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(11, 0); ctx.lineTo(12 + u, 0); ctx.lineTo(15 + u, -2.6); ctx.moveTo(12 + u, 0); ctx.lineTo(15 + u, 2.6); ctx.stroke(); }
+            const bas = () => { ctx.beginPath(); ctx.moveTo(-9, 0); ctx.bezierCurveTo(-9, -11, 3, -12.5, 10, -6); ctx.bezierCurveTo(14, -3, 14, 3, 10, 6); ctx.bezierCurveTo(3, 12.5, -9, 11, -9, 0); };
+            bas(); ctx.fillStyle = '#4df08f'; ctx.fill(); ctx.lineWidth = 1.7; ctx.strokeStyle = '#053326'; ctx.stroke();
+            ctx.fillStyle = 'rgba(4,74,58,.6)'; ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(0, -3.4); ctx.lineTo(5, 0); ctx.lineTo(0, 3.4); ctx.fill();
+            [-1, 1].forEach(y => {
+                ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(3.2, y * 6.2, 3.9, 0, 7); ctx.fill(); ctx.strokeStyle = '#053326'; ctx.lineWidth = 1.2; ctx.stroke();
+                if (durum === 'bitti') { ctx.lineWidth = 1.7; ctx.beginPath(); ctx.moveTo(1.4, y * 6.2 - 1.8); ctx.lineTo(5, y * 6.2 + 1.8); ctx.moveTo(5, y * 6.2 - 1.8); ctx.lineTo(1.4, y * 6.2 + 1.8); ctx.stroke(); }
+                else { ctx.fillStyle = '#04140f'; ctx.beginPath(); ctx.arc(4.4, y * 6.2, 2.1, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(5, y * 6.2 - .8, .7, 0, 7); ctx.fill(); }
+                ctx.fillStyle = '#053326'; ctx.beginPath(); ctx.arc(10.4, y * 2.1, .8, 0, 7); ctx.fill();
             });
-
-            // Besin (daire + parlak nokta)
-            const fx = food.x * BOX + BOX / 2;
-            const fy = food.y * BOX + BOX / 2;
-            ctx.fillStyle = "#ef4444";
-            ctx.beginPath(); ctx.arc(fx, fy, 7, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#fca5a5";
-            ctx.beginPath(); ctx.arc(fx - 2.5, fy - 2.5, 2.5, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
         }
-
-        // ── Overlay (başlangıç / bitiş) ───────────────────────────────
-        function drawOverlay(line1, line2) {
-            ctx.fillStyle = "rgba(0, 0, 0, 0.62)";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.fillStyle = "#e8e0cd";
-            ctx.font = "700 17px var(--yazi)";
-            ctx.textAlign = "center";
-            ctx.fillText(line1, canvas.width / 2, canvas.height / 2 - 10);
-
-            ctx.fillStyle = "rgba(164, 155, 133, 0.7)";
-            ctx.font = "400 13px var(--yazi)";
-            ctx.fillText(line2, canvas.width / 2, canvas.height / 2 + 16);
-
-            ctx.textAlign = "left";
+        function ciz(dt) {
+            if (!snake) return;
+            const t = performance.now(), s = durum === 'bitti' ? Math.max(0, 1 - (t - bitis) / 320) * 5 : 0;
+            ctx.save();
+            if (s && !OYUN.AZ) ctx.translate((Math.random() - .5) * s, (Math.random() - .5) * s);
+            ctx.drawImage(zemin, 0, 0, BOY, BOY);
+            elmaCiz(elma, false, t);
+            if (altin) elmaCiz(altin, true, t);
+            yilanCiz(t);
+            parca.ciz(ctx, dt);
+            ctx.restore();
         }
+        hazirla();
+        snake.forEach(s => s.y = 16); eski = snake[3]; elma = { x: 14, y: 16 };   // başlangıç yazısının altında dursun
+        requestAnimationFrame(function f(z) { const dt = sonKare ? Math.min(.05, (z - sonKare) / 1000) : 0; sonKare = z; ciz(dt); requestAnimationFrame(f); });
     </script>
-
 </body>
 </html>

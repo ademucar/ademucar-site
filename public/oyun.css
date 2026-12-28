@@ -1,0 +1,96 @@
+/* Oyun pencerelerinin ortak görünümü. Her sayfa rengini --o (r, g, b) ile verir;
+   --pay: tuvalin dışında kalan yükseklik, --oran: tuvalin en/boy oranı. */
+.oyun { --o: 92, 157, 255; --pay: 128px; --oran: 1; }
+.pencerede .oyun, .pencerede .oyun .background-wrapper { background: transparent; }
+.pencerede .oyun::before {
+    content: ''; position: fixed; inset: 0; z-index: -1;
+    background: radial-gradient(90% 60% at 50% 0%, rgba(var(--o), .26), transparent 70%), linear-gradient(rgba(6, 9, 20, .84), rgba(6, 9, 20, .95)), #070b16 url(/gorsel/zemin.webp?v=1) center / cover;
+}
+.pencerede .oyun :is(.content-container, .game-wrapper) {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    max-width: none !important; min-height: 100vh; margin: 0; padding: 14px 18px !important; text-align: center;
+}
+
+/* Skor şeridi */
+.oyun .skor { display: flex; align-items: stretch; gap: 8px; width: 100%; max-width: 560px; }
+.pencerede .oyun .skor > * { border-radius: 10px !important; background: rgba(24, 31, 54, .92); border: 1px solid rgba(255, 255, 255, .15); }
+.oyun .skor > div { flex: 1; min-width: 0; padding: 7px 10px 8px; line-height: 1.15; }
+.oyun .skor span { display: block; font-size: .76rem; font-weight: 500; color: var(--murekkep-orta); }
+.oyun .skor b { display: block; font-size: 1.45rem; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.oyun .skor .ana b { color: rgb(var(--o)); }
+.oyun .skor .artti b { animation: artti .3s; }
+@keyframes artti { 40% { transform: scale(1.28); } }
+.oyun .ses { flex: none; width: 46px; display: grid; place-items: center; color: var(--murekkep-orta); cursor: pointer; }
+.oyun .ses:hover { color: #fff; }
+.oyun .ses svg { width: 22px; height: 22px; }
+
+/* Oyun alanı ve üstündeki perde */
+.oyun .alan { position: relative; width: min(100%, calc((100vh - var(--pay)) * var(--oran))); margin: 0 auto; }
+.pencerede .oyun .alan, .pencerede .oyun .alan > canvas, .pencerede .oyun .perde { border-radius: 14px !important; }
+.pencerede .oyun .alan > canvas { display: block; width: 100%; height: auto; background: transparent; border: 0; outline: 0; touch-action: none; cursor: pointer; box-shadow: 0 0 0 2px rgba(var(--o), .55); }
+.oyun .perde { position: absolute; inset: 0; display: grid; place-items: center; padding: 14px; overflow: hidden; background: rgba(5, 8, 18, .52); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+.oyun .perde.acik { opacity: 1; visibility: visible; }
+.oyun .perde > div { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.oyun .perde.acik > div { animation: perdeGel .4s cubic-bezier(.2, .9, .25, 1.15); }
+@keyframes perdeGel { from { transform: translateY(16px) scale(.94); } }
+.oyun .perde h2 { font-size: clamp(1.7rem, 9vw, 2.5rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; color: #fff; }
+.oyun .perde p { max-width: 26ch; font-size: 1rem; line-height: 1.45; color: rgba(255, 255, 255, .88); }
+.oyun .perde .puan { font-size: 3.4rem; font-weight: 700; line-height: 1; color: rgb(var(--o)); font-variant-numeric: tabular-nums; }
+.oyun .perde .rekor { padding: 4px 12px; font-size: .86rem; font-weight: 700; color: #231600; background: #ffc928; border-radius: 99px !important; }
+.oyun .perde :is(.puan, .rekor)[hidden] { display: none; }
+
+/* Düğmeler */
+.pencerede .oyun .oyna { min-height: 48px; margin-top: 6px; padding: 0 28px; font: 700 1.05rem var(--yazi); color: #04101c; background: rgb(var(--o)); border: 0; border-radius: 12px !important; cursor: pointer; transition: filter .15s, transform .1s; }
+.oyun .oyna:hover { filter: brightness(1.14); }
+.pencerede .oyun .oyna:active { transform: scale(.96); }
+.pencerede .oyun .ikincil { min-height: 42px; padding: 0 18px; font: 600 .95rem var(--yazi); color: #fff; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .20); border-radius: 10px !important; cursor: pointer; transition: background .15s; }
+.pencerede .oyun .ikincil:hover:not(:disabled) { background: rgba(255, 255, 255, .17); }
+.oyun :is(.oyna, .ikincil):disabled { opacity: .4; cursor: not-allowed; }
+.oyun :is(button, input, [tabindex]):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Klavye ipucu */
+.oyun .tuslar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 14px; font-size: .88rem; color: var(--murekkep-orta); }
+.oyun .tuslar span { display: inline-flex; align-items: center; gap: 4px; }
+.oyun kbd { min-width: 26px; padding: 4px 7px; font: 600 .8rem var(--yazi); text-align: center; color: #fff; background: rgba(255, 255, 255, .10); border: 1px solid rgba(255, 255, 255, .26); border-bottom-width: 3px; border-radius: 6px; }
+
+/* Dokunmatik düğmeler */
+.oyun .kol { display: none; gap: 8px; touch-action: manipulation; }
+.pencerede .oyun .kol button { display: grid; place-items: center; height: 56px; color: #fff; background: rgba(var(--o), .20); border: 1px solid rgba(var(--o), .60); border-radius: 14px !important; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.pencerede .oyun .kol button:active { background: rgba(var(--o), .60); }
+.oyun .kol svg { width: 26px; height: 26px; }
+@media (pointer: coarse) { .oyun .kol { display: grid; } .oyun .tuslar { display: none; } }
+
+/* Kısa bildirim */
+.oyun .bildirim { position: fixed; top: 16px; left: 50%; z-index: 60; padding: 11px 20px; font-size: .98rem; font-weight: 700; color: #0a0b0d; background: #fff; border-radius: 10px !important; opacity: 0; transform: translate(-50%, -14px); transition: opacity .2s, transform .2s; pointer-events: none; white-space: nowrap; }
+.oyun .bildirim.acik { opacity: 1; transform: translate(-50%, 0); }
+.oyun .konfeti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 50; pointer-events: none; }
+
+@media (max-width: 420px) {
+    .pencerede .oyun :is(.content-container, .game-wrapper) { padding: 10px 12px !important; gap: 10px; }
+    .oyun .skor { gap: 6px; }
+    .oyun .skor > div { padding: 5px 8px 6px; }
+    .oyun .skor b { font-size: 1.2rem; }
+    .oyun .ses { width: 42px; }
+}
+@media (max-height: 520px) { .oyun .perde .puan { font-size: 2.4rem; } .oyun .perde p { font-size: .92rem; } .oyun .kol button { height: 46px !important; } }
+
+/* Yatay telefon: skor solda, kumanda sağda, oyun alanı bütün yüksekliği kullanır */
+@media (max-height: 400px) and (min-width: 540px) {
+    .oyun.tuval { --pay: 18px; }
+    .pencerede .oyun.tuval .content-container { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-content: center; gap: 0 22px; padding: 8px 14px !important; }
+    .oyun.tuval .duzen { display: contents; }
+    .oyun.tuval :is(.skor, .alan, .kol) { grid-row: 1; }
+    .oyun.tuval .skor { grid-column: 1; justify-self: end; flex-direction: column; gap: 5px; width: 112px; }
+    .oyun.tuval .skor > div { flex: none; padding: 3px 8px 4px; }
+    .oyun.tuval .skor b { font-size: 1.1rem; }
+    .oyun.tuval .ses { width: auto; height: 36px; }
+    .oyun.tuval .alan { grid-column: 2; width: calc((100vh - var(--pay)) * var(--oran)); }
+    .oyun.tuval .kol { grid-column: 3; justify-self: start; grid-template-columns: repeat(3, 60px); width: auto; }
+    .oyun.tuval .kol button { height: 56px !important; }
+    .oyun.tuval .tuslar, .oyun.tuval .en-iyi { display: none; }
+    .oyun.tuval .sonraki canvas { width: auto; height: 32px; margin: 2px auto 0; }
+    .oyun.tuval .perde { padding: 8px; }
+    .oyun.tuval .perde h2 { font-size: 1.45rem; }
+    .oyun.tuval .perde p { font-size: .84rem; line-height: 1.35; }
+}
+@media (prefers-reduced-motion: reduce) { .oyun * { animation: none !important; } }

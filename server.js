@@ -32,7 +32,7 @@ app.use(helmet({
       imgSrc: ["'self'", "data:", "blob:", "https://flagcdn.com"],
       // Sözlük artık kendi sunucumuzda (public/words.txt) → dış bağlantıya gerek yok
       connectSrc: ["'self'"],
-      frameAncestors: ["'none'"],   // Siteyi kimse iframe'e gömemez
+      frameAncestors: ["'self'"],   // Masaüstü pencereleri için yalnızca site kendini gömebilir
       objectSrc: ["'none'"],
       baseUri: ["'self'"]
     }
@@ -100,6 +100,11 @@ app.use(express.static(path.join(__dirname, "public"), {
     }
   }
 }));
+
+// Bulunamayan adresler
+app.use((req, res) => {
+  res.status(404).sendFile(path.join(__dirname, "public", "404.html"));
+});
 
 // Beklenmeyen hatalarda yığın izi (stack trace) dışarı sızmasın
 app.use((err, req, res, next) => {

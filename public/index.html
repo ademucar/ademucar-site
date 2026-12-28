@@ -2,257 +2,104 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ana Sayfa | Adem Uçar</title>
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Adem Uçar</title>
+    <meta name="description" content="Adem Uçar'ın kişisel sitesi: web uygulamaları, görüntü işleme ve oyun projeleri, öğrenciler için hesaplama araçları.">
+    <link rel="canonical" href="https://www.ademucar.com.tr/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Adem Uçar">
+    <meta property="og:title" content="Adem Uçar">
+    <meta property="og:description" content="Adem Uçar'ın kişisel sitesi: web uygulamaları, görüntü işleme ve oyun projeleri, öğrenciler için hesaplama araçları.">
+    <meta property="og:url" content="https://www.ademucar.com.tr/">
+    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=1">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#f2ede3" />
-    <link rel="stylesheet" href="style.css?v=11">
-    <script src="tema.js?v=1"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <style>
-        /* Ana Sayfa Özel Tasarımları */
-        .hero-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            /* Sabit yükseklik yerine en az yükseklik: içerik sığmazsa taşmak
-               yerine büyür. Mobilde adres çubuğu 100vh'yi şişirdiği için şart. */
-            min-height: calc(100vh - 160px);
-            padding: 20px;
-            animation: fadeIn 1s ease-out;
-        }
-
-        .hero-content h1 {
-            font-family: var(--yazi);
-            /* Ekranla orantılı ölçek: her cihaz ve tarayıcıda aynı oran */
-            font-size: clamp(2rem, 8vw, 4.4rem);
-            font-weight: 700;
-            /* Rizograf: mavi baskı + hafif kaymış kırmızı ikinci baskı */
-            color: var(--vurgu);
-            text-shadow: 0.06em 0.06em 0 var(--ikinci);
-            letter-spacing: -1px;
-            text-transform: uppercase;
-            line-height: 1;
-            margin-bottom: 14px;
-        }
-
-        /* Terminal satırı: başına komut istemi işareti gelir */
-        .typing-container {
-            font-family: var(--yazi);
-            font-size: clamp(0.85rem, 3vw, 1.08rem);
-            color: var(--murekkep-orta);
-            font-weight: 500;
-            letter-spacing: 0.3px;
-            margin-bottom: 30px;
-            min-height: 30px;
-        }
-
-        /* İmleç: ince, kırmızı mürekkep */
-
-        /* Blok imleç: eski terminallerdeki gibi */
-        .cursor {
-            display: inline-block;
-            width: 3px;
-            background-color: var(--ikinci);
-            margin-left: 2px;
-            animation: blink 1s step-end infinite;
-        }
-
-        @keyframes blink { 50% { opacity: 0; } }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-        .hero-desc {
-            max-width: 600px;
-            color: var(--murekkep-orta);
-            font-size: clamp(0.74rem, 2.6vw, 0.84rem);
-            line-height: 1.95;
-            margin-bottom: 34px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 14px;
-            margin-bottom: 40px;
-        }
-
-        /* Dolu kırmızı buton, sert kaydırılmış gölge — basılı düğme hissi */
-        .btn {
-            position: relative;
-            padding: 13px 26px;
-            border-radius: 2px;
-            font-weight: 700;
-            font-size: 0.72rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            text-decoration: none;
-            transition: transform .12s, box-shadow .12s, background .18s;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn-primary {
-            background: var(--vurgu-koyu);
-            border: 1px solid var(--vurgu);
-            color: var(--dolgu-metin);
-            box-shadow: 4px 4px 0 var(--golge);
-        }
-
-        /* Panellerdeki kesik iç çerçevenin aynısı */
-        .btn-primary::before {
-            content: "";
-            position: absolute;
-            inset: 3px;
-            border: 1px dashed rgba(20, 19, 15, 0.45);
-            pointer-events: none; display: none; }
-
-        /* Basılınca gerçekten aşağı iner, gölge küçülür */
-        .btn-primary:hover {
-            background: var(--vurgu-parlak);
-            transform: translate(2px, 2px);
-            box-shadow: 2px 2px 0 var(--golge);
-        }
-
-        .hero-skills {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 7px;
-            max-width: 620px;
-        }
-
-        /* Basılı form kutucukları */
-        .skill-badge {
-            font-family: var(--yazi);
-            background: transparent;
-            border: 1px solid var(--cizgi-guclu);
-            color: var(--murekkep-orta);
-            padding: 6px 12px;
-            border-radius: 2px;
-            font-size: 0.64rem;
-            font-weight: 500;
-            letter-spacing: 1.3px;
-            text-transform: uppercase;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            transition: color .18s, border-color .18s, background .18s;
-            cursor: default;
-        }
-
-        .skill-badge i { font-size: 0.72rem; color: var(--murekkep-silik); }
-
-        .skill-badge:hover {
-            border-color: var(--vurgu);
-            color: var(--vurgu);
-            background: rgba(var(--vurgu-rgb), 0.08);
-        }
-
-        /* Kırılma noktası site geneliyle (style.css) aynı: 768px.
-           Yazı boyutları clamp() ile ölçeklendiği için burada tekrar edilmiyor. */
-        @media (max-width: 768px) {
-            .hero-buttons { flex-direction: column; width: 100%; max-width: 250px; }
-            .btn { justify-content: center; }
-        }
-    </style>
+    <meta name="theme-color" content="#0a0b0d" />
+    <link rel="stylesheet" href="style.css?v=13">
+    <script src="pencere.js?v=1"></script>
+    <link rel="stylesheet" href="masaustu.css?v=1">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="masaustu">
 
-    <div class="background-wrapper">
-        <header class="top-header">
-            <nav class="nav-menu">
-                <a href="/">ANA SAYFA</a>
-                <a href="hakkimda">HAKKIMDA</a>
-                <a href="projeler">PROJELER</a>
-
-                <div class="dropdown">
-                    <button class="dropbtn">ARAÇLAR</button>
-                    <div class="dropdown-content">
-                        <a href="calismaprogramıolustur"><i class="fas fa-calendar-alt"></i> Çalışma Programı Oluştur</a>
-                        <a href="ganohesapla"><i class="fas fa-calculator"></i> Gano Hesapla</a>
-                        <a href="donemsayaci"><i class="fas fa-hourglass-half"></i> Dönem Sayacı</a>
-                        <a href="carkcevir"><i class="fas fa-dharmachakra"></i> Çark Çevir</a>
-                    </div>
-                </div>
-
-                <div class="dropdown">
-                    <button class="dropbtn">OYUNLAR</button>
-                    <div class="dropdown-content">
-                        <a href="birkelimebirislem"><i class="fas fa-brain"></i> Bir Kelime Bir İşlem</a>
-                        <a href="neonwordle"><i class="fas fa-font"></i> Wordle</a>
-                        <a href="neonflagle"><i class="fas fa-flag"></i> Flagle</a>
-                        <a href="neonsnake"><i class="fas fa-gamepad"></i> Snake</a>
-                        <a href="neonbird"><i class="fas fa-dove"></i> Flappy</a>
-                        <a href="neontetris"><i class="fas fa-cubes"></i> Tetris</a>
-                    </div>
-                </div>
-
-            </nav>
-
-            <div class="social-icons">
-                <a href="https://www.instagram.com/ademucarr_/" target="_blank"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.linkedin.com/in/adem-u%C3%A7ar-39501731a/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://github.com/ademucar" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://medium.com/@ademucarr" target="_blank" aria-label="Medium" class="medium-link">M</a>
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ucaradem317@gmail.com" target="_blank" rel="noopener" aria-label="E-posta gönder"><i class="far fa-envelope"></i></a>
-                <button type="button" class="tema-dugme" id="temaDugme" aria-label="Gece moduna geç" title="Gece moduna geç"><i class="fas fa-moon" aria-hidden="true"></i></button>
-            </div>
+    <main class="ekran" id="ekran">
+        <header class="kimlik">
+            <h1>Adem Uçar</h1>
+            <p>Matematik ve Bilgisayar Bilimleri öğrencisi</p>
         </header>
 
-        <div class="hero-content">
-            <h1>ADEM UÇAR</h1>
-            
-            <div class="typing-container">
-                <span id="typed-text"></span><span class="cursor">&nbsp;</span>
+        <!-- Projeler halkası. Kartlar projeler.html'den okunur (sahne.js) -->
+        <section class="vitrin" aria-label="Projeler">
+            <div class="sahne" id="sahne"></div>
+            <div class="kunye" id="kunye" hidden>
+                <h2 id="kunyeAd" class="gizli" aria-live="polite"></h2>
+                <div class="kunye-bag" id="kunyeBag"></div>
             </div>
+        </section>
 
-            <p class="hero-desc">
-                Kişisel portfolyomu sergilediğim bu dijital alanda; kendi kodladığım interaktif web oyunlarına, günlük hayatı kolaylaştıran hesaplama araçlarına ve yazılım projelerime ulaşabilirsiniz.
-            </p>
+        <!-- Masaüstü simgeleri. YENİ SAYFA EKLERKEN: masaüstünde dursun istiyorsan
+             buraya, klasörde dursun istiyorsan alttaki #klasorler bölümüne bir satır
+             ekle. data-boyut = pencerenin ilk genişliği x yüksekliği -->
+        <nav class="simgeler" id="simgeler" aria-label="Masaüstü">
+            <a class="simge" data-grup="Sayfalar" data-ac="hakkimda" data-boyut="780x500" href="hakkimda"><span class="karo"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#hakkimda"/></svg></span><span class="ad">Hakkımda</span></a>
+            <a class="simge" data-grup="Sayfalar" data-ac="projeler" data-boyut="1080x700" href="projeler"><span class="karo"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#projeler"/></svg></span><span class="ad">Projeler</span></a>
+            <a class="simge" data-ac="araclar" data-boyut="460x250" href="#araclar"><span class="karo"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#klasor"/></svg></span><span class="ad">Araçlar</span></a>
+            <a class="simge" data-ac="oyunlar" data-boyut="460x360" href="#oyunlar"><span class="karo"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#klasor"/></svg></span><span class="ad">Oyunlar</span></a>
+            <a class="simge" data-grup="Sayfalar" data-ac="iletisim" data-boyut="640x570" href="iletisim"><span class="karo"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#iletisim"/></svg></span><span class="ad">İletişim</span></a>
+        </nav>
 
-            <div class="hero-buttons">
-                <a href="projeler.html" class="btn btn-primary"><i class="fas fa-folder-open"></i> Projeleri İncele</a>
+        <div id="klasorler" hidden>
+            <div data-klasor="araclar" data-grup="Araçlar">
+                <a class="simge" data-ac="calismaprogramıolustur" data-boyut="1000x700" href="calismaprogramıolustur"><span class="karo"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#takvim"/></svg></span><span class="ad">Çalışma Programı</span></a>
+                <a class="simge" data-ac="ganohesapla" data-boyut="900x620" href="ganohesapla"><span class="karo"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#hesap"/></svg></span><span class="ad">Gano Hesapla</span></a>
+                <a class="simge" data-ac="donemsayaci" data-boyut="820x680" href="donemsayaci"><span class="karo"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#kum"/></svg></span><span class="ad">Dönem Sayacı</span></a>
+                <a class="simge" data-ac="carkcevir" data-boyut="840x650" href="carkcevir"><span class="karo"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#cark"/></svg></span><span class="ad">Çark Çevir</span></a>
             </div>
-
-            <div class="hero-skills">
-                <span class="skill-badge"><i class="fab fa-python"></i> Python</span>
-                <span class="skill-badge"><i class="fas fa-laptop-code"></i> MATLAB</span>
-                <span class="skill-badge"><i class="fas fa-microchip"></i> Assembly</span>
-                <span class="skill-badge"><i class="fas fa-code"></i> C#</span>
-                <span class="skill-badge"><i class="fas fa-database"></i> SQL</span>
-                <span class="skill-badge"><i class="fab fa-html5"></i> HTML5</span>
-                <span class="skill-badge"><i class="fab fa-css3-alt"></i> CSS3</span>
-                <span class="skill-badge"><i class="fab fa-js"></i> JavaScript</span>
-                <span class="skill-badge"><i class="fab fa-github"></i> GitHub</span>
+            <div data-klasor="oyunlar" data-grup="Oyunlar">
+                <a class="simge" data-ac="birkelimebirislem" data-boyut="680x740" href="birkelimebirislem"><span class="karo"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#kelime"/></svg></span><span class="ad">Bir Kelime Bir İşlem</span></a>
+                <a class="simge" data-ac="neonwordle" data-boyut="540x760" href="neonwordle"><span class="karo"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#harf"/></svg></span><span class="ad">Wordle</span></a>
+                <a class="simge" data-ac="neonflagle" data-boyut="500x720" href="neonflagle"><span class="karo"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#bayrak"/></svg></span><span class="ad">Flagle</span></a>
+                <a class="simge" data-ac="neonsnake" data-boyut="500x680" href="neonsnake"><span class="karo"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#yilan"/></svg></span><span class="ad">Snake</span></a>
+                <a class="simge" data-ac="neonbird" data-boyut="440x760" href="neonbird"><span class="karo"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#kus"/></svg></span><span class="ad">Flappy</span></a>
+                <a class="simge" data-ac="neontetris" data-boyut="540x740" href="neontetris"><span class="karo"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#blok"/></svg></span><span class="ad">Tetris</span></a>
             </div>
         </div>
+
+        <div id="pencereler"><div id="onizleme"></div></div>
+    </main>
+
+    <div id="baslat" role="dialog" aria-label="Menü">
+        <input type="search" id="ara" placeholder="Proje, araç ya da oyun ara" aria-label="Ara" autocomplete="off" spellcheck="false">
+        <div class="baslat-gruplar" id="baslatGruplar"></div>
+        <p id="sonucYok" hidden>Bu adla bir şey yok.</p>
+        <div class="baslat-sosyal" id="baslatSosyal"></div>
     </div>
 
-    <script>
-        const textToType = "Matematik ve Bilgisayar Bilimleri Öğrencisiyim.";
-        let charIndex = 0;
-        const typingSpeed = 60;
-        const typedTextSpan = document.getElementById("typed-text");
+    <footer class="gorev-cubugu">
+        <button type="button" id="baslatDugme" aria-expanded="false" aria-controls="baslat" aria-label="adem.os menüsü"><svg class="ik marka" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 12C10 7 3 6.500 3 12s7 5 9 0 9-5.500 9 0-7 5-9 0Z"/></svg><span class="os-ad">adem.os</span></button>
+        <div id="gorevler" role="group" aria-label="Açık pencereler"></div>
+        <div class="tepsi" id="tepsi">
+            <a href="https://www.instagram.com/ademucarr_/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#instagram"/></svg></a>
+            <a href="https://www.linkedin.com/in/adem-u%C3%A7ar-39501731a/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#linkedin"/></svg></a>
+            <a href="https://github.com/ademucar" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#github-dolu"/></svg></a>
+            <a href="https://medium.com/@ademucarr" target="_blank" rel="noopener" aria-label="Medium" title="Medium" class="m">M</a>
+            <div id="saat"></div>
+        </div>
+    </footer>
 
-        function type() {
-            if (charIndex < textToType.length) {
-                typedTextSpan.textContent += textToType.charAt(charIndex);
-                charIndex++;
-                setTimeout(type, typingSpeed);
-            }
-        }
+    <div id="sagTik" role="menu" hidden>
+        <button type="button" role="menuitem" data-is="duzenle">Simgeleri düzenle</button>
+        <button type="button" role="menuitem" data-is="kucult">Tüm pencereleri küçült</button>
+    </div>
 
-        document.addEventListener("DOMContentLoaded", function() {
-            setTimeout(type, 800);
-        });
-    </script>
+    <script src="sahne.js?v=1"></script>
+    <script src="masaustu.js?v=1"></script>
 </body>
 </html>

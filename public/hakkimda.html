@@ -4,16 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hakkımda | Adem Uçar</title>
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content="Adem Uçar kimdir: Eskişehir Osmangazi Üniversitesi Matematik ve Bilgisayar Bilimleri öğrencisi. Eğitim, staj deneyimi ve sertifikalar.">
+    <link rel="canonical" href="https://www.ademucar.com.tr/hakkimda">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Adem Uçar">
+    <meta property="og:title" content="Hakkımda | Adem Uçar">
+    <meta property="og:description" content="Adem Uçar kimdir: Eskişehir Osmangazi Üniversitesi Matematik ve Bilgisayar Bilimleri öğrencisi. Eğitim, staj deneyimi ve sertifikalar.">
+    <meta property="og:url" content="https://www.ademucar.com.tr/hakkimda">
+    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=1">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#f2ede3" />
-    <link rel="stylesheet" href="style.css?v=11">
-    <script src="tema.js?v=1"></script>
+    <meta name="theme-color" content="#0a0b0d" />
+    <link rel="stylesheet" href="style.css?v=13">
+    <script src="pencere.js?v=1"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
+    <style>
+        .bolum h2 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; color: var(--vurgu); margin-bottom: 16px; }
+        .bolum p { font-size: 1rem; line-height: 1.75; color: var(--murekkep-orta); max-width: 62ch; }
+        .bolum ul { list-style: none; }
+        .bolum[hidden] { display: none; }
+        .bolum + .bolum { margin-top: 34px; }
+        .sekmeli .bolum + .bolum { margin-top: 0; }
+
+        .gecmis li { padding: 16px 0; border-top: 1.5px solid var(--cizgi-guclu); font-size: 0.95rem; line-height: 1.65; color: var(--murekkep-orta); }
+        .gecmis strong { display: block; font-size: 1.08rem; color: var(--murekkep); }
+
+        .belgeler li { display: flex; justify-content: space-between; gap: 4px 22px; padding: 11px 0; border-top: 1.5px solid var(--cizgi); font-size: 0.93rem; line-height: 1.4; color: var(--murekkep); }
+        .belgeler .kurum { flex: none; max-width: 46%; text-align: right; font-size: 0.84rem; color: var(--murekkep-silik); }
+        @media (max-width: 520px) {
+            .belgeler li { flex-direction: column; }
+            .belgeler .kurum { max-width: none; text-align: left; }
+        }
+    </style>
 </head>
 <body>
 
@@ -55,69 +85,100 @@
                 <a href="https://github.com/ademucar" target="_blank"><i class="fab fa-github"></i></a>
                 <a href="https://medium.com/@ademucarr" target="_blank" aria-label="Medium" class="medium-link">M</a>
                 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ucaradem317@gmail.com" target="_blank" rel="noopener" aria-label="E-posta gönder"><i class="far fa-envelope"></i></a>
-                <button type="button" class="tema-dugme" id="temaDugme" aria-label="Gece moduna geç" title="Gece moduna geç"><i class="fas fa-moon" aria-hidden="true"></i></button>
             </div>
         </header>
 
         <div class="content-container">
             <h1 class="page-title">HAKKIMDA</h1>
             
-            <div class="about-content">
-                <div class="about-text">
-                    <p>Eskişehir Osmangazi Üniversitesi'nde Matematik ve Bilgisayar Bilimleri öğrencisiyim. Gerçek kullanıcıya yönelik web ve mobil ürünler geliştiriyor,
-                    full-stack ürün geliştirme üzerine yoğunlaşıyorum. Matematik altyapımı yapay zeka ve veri analizi alanında
-                    değerlendiriyor; sürdürülebilir ve müdahale edilebilir kod ilkesiyle çalışıyorum.</p>
-                </div>
+            <div class="uygulama">
+                <div class="yan-menu" id="sekmeler" role="tablist" aria-label="Hakkımda bölümleri" aria-orientation="vertical"></div>
+                <div class="bolumler">
+                    <section class="bolum" id="b-ben" data-ad="Ben" data-ikon="fas fa-user">
+                        <h2>Adem Uçar</h2>
+                        <p>Eskişehir Osmangazi Üniversitesi'nde Matematik ve Bilgisayar Bilimleri öğrencisiyim. Gerçek kullanıcıya yönelik web ve mobil ürünler geliştiriyor, full-stack ürün geliştirme üzerine yoğunlaşıyorum. Matematik altyapımı yapay zeka ve veri analizi alanında değerlendiriyor; sürdürülebilir ve müdahale edilebilir kod ilkesiyle çalışıyorum.</p>
+                    </section>
 
-                <div class="about-details">
-                    
-
-                    <div class="detail-box">
-                        <h3><i class="fas fa-graduation-cap"></i> Eğitim</h3>
-                        <ul>
-                            <li>
-                                <strong>Hatice Lütfü Akcan Anadolu Lisesi</strong><br>
-                                Sayısal Bölümü
-                            </li>
-                            <li>
-                                <strong>Eskişehir Osmangazi Üniversitesi</strong><br>
-                                Matematik ve Bilgisayar Bilimleri
-                            </li>
+                    <section class="bolum" id="b-egitim" data-ad="Eğitim" data-ikon="fas fa-graduation-cap">
+                        <h2>Eğitim</h2>
+                        <ul class="gecmis">
+                            <li><strong>Eskişehir Osmangazi Üniversitesi</strong>Matematik ve Bilgisayar Bilimleri</li>
+                            <li><strong>Hatice Lütfü Akcan Anadolu Lisesi</strong>Sayısal Bölümü</li>
                         </ul>
-                        
-                        <h3 style="margin-top: 20px;"><i class="fas fa-briefcase"></i> Deneyim</h3>
-                        <ul>
-                            <li>
-                                <strong>Belsoft Bilişim</strong><br>
-                                Stajyer · Haz 2026 – Ağu 2026 (3 ay)<br>
-                                Gaziantep, Türkiye · Hibrit<br>
-                                Full-Stack Projeler Geliştirme
-                            </li>
-                        </ul>
+                    </section>
 
-                    </div>
-
-                    <div class="detail-box">
-                        <h3><i class="fas fa-certificate"></i> Sertifikalar</h3>
-                        <ul class="cert-list">
-                            <li>Yapay Zeka İçin Python (Türkiye Yapay Zeka Akademisi)</li>
-                            <li>Build Smarter AI with Embeddings (IBM)</li>
-                            <li>Make Agentic AI Work for You (IBM)</li>
-                            <li>Student Developers Bootcamp (Türkiye Yapay Zeka Akademisi &amp; Huawei)</li>
-                            <li>Makine Öğrenmesi (BTK Akademi)</li>
-                            <li>Sağlıkta Yapay Zeka (BTK Akademi)</li>
-                            <li>Yapay Zekaya Giriş (BTK Akademi)</li>
-                            <li>Sıfırdan İleri Seviye Python</li>
-                            <li>C# Programlama (BTK Akademi)</li>
-                            <li>HTML5 ile Web Geliştirme (BTK Akademi)</li>
-                            <li>B1 Seviye İngilizce (BTK Akademi)</li>
-                            <li>Savunma Sanayi Akademi Buluşmaları</li>
+                    <section class="bolum" id="b-deneyim" data-ad="Deneyim" data-ikon="fas fa-briefcase">
+                        <h2>Deneyim</h2>
+                        <ul class="gecmis">
+                            <li><strong>Belsoft Bilişim</strong>Stajyer · Haz 2026 – Ağu 2026 (3 ay)<br>Gaziantep, Türkiye · Hibrit<br>Full-Stack Projeler Geliştirme</li>
                         </ul>
-                    </div>
+                    </section>
+
+                    <section class="bolum" id="b-sertifika" data-ad="Sertifikalar" data-ikon="fas fa-certificate">
+                        <h2>Sertifikalar</h2>
+                        <ul class="belgeler">
+                                <li><span>Yapay Zeka İçin Python</span><span class="kurum">Türkiye Yapay Zeka Akademisi</span></li>
+                                <li><span>Build Smarter AI with Embeddings</span><span class="kurum">IBM</span></li>
+                                <li><span>Make Agentic AI Work for You</span><span class="kurum">IBM</span></li>
+                                <li><span>Student Developers Bootcamp</span><span class="kurum">Türkiye Yapay Zeka Akademisi &amp; Huawei</span></li>
+                                <li><span>Makine Öğrenmesi</span><span class="kurum">BTK Akademi</span></li>
+                                <li><span>Sağlıkta Yapay Zeka</span><span class="kurum">BTK Akademi</span></li>
+                                <li><span>Yapay Zekaya Giriş</span><span class="kurum">BTK Akademi</span></li>
+                                <li><span>Sıfırdan İleri Seviye Python</span></li>
+                                <li><span>C# Programlama</span><span class="kurum">BTK Akademi</span></li>
+                                <li><span>HTML5 ile Web Geliştirme</span><span class="kurum">BTK Akademi</span></li>
+                                <li><span>B1 Seviye İngilizce</span><span class="kurum">BTK Akademi</span></li>
+                                <li><span>Savunma Sanayi Akademi Buluşmaları</span></li>
+                        </ul>
+                    </section>
                 </div>
             </div>
         </div>
     </div>
 
+    <script>
+        // Bölümleri sekmeye çevirir; JavaScript kapalıysa hepsi alt alta görünür
+        (function () {
+            var menu = document.getElementById('sekmeler');
+            var bolumler = [].slice.call(document.querySelectorAll('.bolum'));
+            var az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            document.querySelector('.bolumler').classList.add('sekmeli');
+
+            function sec(i, hareket) {
+                bolumler.forEach(function (b, j) {
+                    b.hidden = i !== j;
+                    menu.children[j].setAttribute('aria-selected', i === j);
+                    menu.children[j].tabIndex = i === j ? 0 : -1;
+                });
+                if (!hareket || az || !bolumler[i].animate) return;
+                bolumler[i].querySelectorAll('h2, p, li').forEach(function (o, n) {
+                    o.animate([{ opacity: 0, transform: 'translateX(18px)' }, { opacity: 1, transform: 'none' }],
+                        { duration: 320, delay: Math.min(n, 12) * 26, easing: 'cubic-bezier(.2,.9,.25,1)', fill: 'backwards' });
+                });
+            }
+
+            bolumler.forEach(function (b, i) {
+                var d = document.createElement('button');
+                d.type = 'button';
+                d.id = 'sekme-' + i;
+                d.setAttribute('role', 'tab');
+                d.setAttribute('aria-controls', b.id);
+                d.innerHTML = '<i class="' + b.dataset.ikon + '" aria-hidden="true"></i><span>' + b.dataset.ad + '</span>';
+                d.addEventListener('click', function () { sec(i, true); });
+                b.setAttribute('role', 'tabpanel');
+                b.setAttribute('aria-labelledby', d.id);
+                menu.appendChild(d);
+            });
+            menu.addEventListener('keydown', function (e) {
+                var yon = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+                if (!yon) return;
+                e.preventDefault();
+                var i = ([].indexOf.call(menu.children, document.activeElement) + yon + bolumler.length) % bolumler.length;
+                sec(i, true);
+                menu.children[i].focus();
+            });
+            sec(0);
+        })();
+    </script>
 </body>
 </html>

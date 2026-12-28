@@ -4,188 +4,52 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tetris | Adem Uçar</title>
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content="Blokları döndür, satırları tamamla. Tarayıcıda oynanan klasik Tetris, bilgisayarda ve telefonda.">
+    <link rel="canonical" href="https://www.ademucar.com.tr/neontetris">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Adem Uçar">
+    <meta property="og:title" content="Tetris | Adem Uçar">
+    <meta property="og:description" content="Blokları döndür, satırları tamamla. Tarayıcıda oynanan klasik Tetris, bilgisayarda ve telefonda.">
+    <meta property="og:url" content="https://www.ademucar.com.tr/neontetris">
+    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=1">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#f2ede3" />
-    <link rel="stylesheet" href="style.css?v=11">
-    <script src="tema.js?v=1"></script>
+    <meta name="theme-color" content="#0a0b0d" />
+    <link rel="stylesheet" href="style.css?v=13">
+    <script src="pencere.js?v=1"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="oyun.css?v=1">
     <style>
-        /* MOBİLDE KOPYALA MENÜSÜNÜ VE METİN SEÇİMİNİ TAMAMEN ENGELLEYEN KODLAR */
-        .content-container, canvas, .mobile-controls, .control-btn {
-            -webkit-touch-callout: none;
-            -webkit-user-select: none;   
-            -khtml-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;           
-            outline: none;
-            -webkit-tap-highlight-color: transparent; 
+        .oyun { --pay: 76px; --oran: .6; }
+        .duzen { display: grid; grid-template-columns: auto 132px; gap: 14px; align-items: start; width: 100%; justify-content: center; }
+        .duzen .alan { width: min(calc(100vw - 182px), calc((100vh - var(--pay)) * var(--oran))); }
+        .duzen .skor { flex-direction: column; }
+        .duzen .skor > div { flex: none; }
+        .duzen .ses { width: auto; height: 42px; }
+        .sonraki canvas { display: block; width: 100%; aspect-ratio: 1.5; margin-top: 4px; }
+        .kol { grid-template-columns: repeat(5, 1fr); width: 100%; max-width: 420px; }
+        @media (max-width: 480px), (pointer: coarse) {
+            .oyun { --pay: 178px; }
+            .duzen { grid-template-columns: 1fr; gap: 10px; }
+            .duzen .alan { grid-row: 2; width: min(100%, calc((100vh - var(--pay)) * var(--oran))); }
+            .duzen .skor { flex-direction: row; max-width: none; }
+            .duzen .skor > div { flex: 1; padding: 5px 6px; }
+            .duzen .ses { width: 40px; height: auto; }
+            .sonraki canvas { width: auto; height: 27px; margin: 0 auto; }
+            .en-iyi { display: none; }
         }
-
-        .content-container {
-            max-width: 500px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .score-panel {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            margin-bottom: 20px;
-            width: 100%;
-        }
-
-        .score-box {
-            background: rgba(var(--zemin-panel-rgb), 0.7);
-            border: 1px solid rgba(var(--vurgu-rgb), 0.25);
-            border-radius: 3px;
-            padding: 8px 24px;
-            text-align: center;
-            min-width: 100px;
-        }
-
-        .score-box-label {
-            font-size: 0.68rem;
-            color: var(--murekkep-silik);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            font-weight: 600;
-        }
-
-        .score-box-value {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--vurgu);
-            line-height: 1.2;
-        }
-
-        .canvas-wrapper {
-            position: relative;
-            max-width: 100%;
-        }
-
-        #tetrisCanvas {
-            background: rgba(var(--zemin-koyu-rgb), 0.97);
-            border: 2px solid rgba(var(--vurgu-rgb), 0.35);
-            border-radius: 2px;
-            
-            display: block;
-            margin: 0 auto;
-            /* Dar ekranda taşmasın: orantılı küçülür, iç çözünürlük aynı kalır */
-            max-width: 100%;
-            height: auto;
-            touch-action: none;
-        }
-
-        .game-overlay {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.75);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            border-radius: 2px;
-            z-index: 10;
-        }
-
-        .game-overlay h2 {
-            /* Perde her iki modda da koyu: yazı sabit açık */
-            color: #f2ede3;
-            font-size: 2.2rem;
-            margin-bottom: 15px;
-            letter-spacing: 2px;
-            
-        }
-
-        .start-btn {
-            background: var(--vurgu-koyu);
-            color: var(--dolgu-metin);
-            border: none;
-            padding: 12px 30px;
-            font-size: 1.1rem;
-            font-weight: 800;
-            border-radius: 2px;
-            cursor: pointer;
-            
-            transition: all 0.3s ease;
-        }
-
-        .start-btn:hover {
-            transform: translateY(-2px);
-            
-        }
-
-        .mobile-controls {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 20px;
-            width: 100%;
-            max-width: 250px;
-        }
-
-        .control-btn {
-            background: rgba(var(--zemin-satir-rgb), 0.8);
-            border: 1px solid var(--kenar);
-            color: var(--vurgu);
-            padding: 15px 0;
-            border-radius: 2px;
-            font-size: 1.5rem;
-            cursor: pointer;
-            touch-action: manipulation;
-            transition: all 0.1s ease;
-        }
-
-        .control-btn:active {
-            background: var(--vurgu-koyu);
-            color: var(--dolgu-metin);
-            transform: scale(0.95);
-        }
-
-        .btn-up { grid-column: 2; }
-        .btn-left { grid-column: 1; grid-row: 2; }
-        .btn-down { grid-column: 2; grid-row: 2; }
-        .btn-right { grid-column: 3; grid-row: 2; }
-
-        @media (min-width: 768px) {
-            .mobile-controls {
-                display: none; 
-            }
-        }
-
-        .back-btn {
-            margin-top: 25px;
-            background: transparent;
-            border: 1px solid var(--kenar-guclu);
-            color: var(--murekkep-orta);
-            padding: 10px 20px;
-            border-radius: 2px;
-            font-family: var(--yazi);
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .back-btn:hover {
-            background: var(--kenar);
-            color: var(--murekkep);
-            border-color: var(--murekkep-silik);
-        }
+        @media (pointer: coarse) and (max-height: 520px) { .oyun { --pay: 158px; } }
     </style>
 </head>
-<body>
+<body class="oyun tuval" style="--o: 160, 128, 255">
 
     <div class="background-wrapper">
         <header class="top-header">
@@ -221,381 +85,162 @@
                 <a href="https://github.com/ademucar" target="_blank"><i class="fab fa-github"></i></a>
                 <a href="https://medium.com/@ademucarr" target="_blank" aria-label="Medium" class="medium-link">M</a>
                 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ucaradem317@gmail.com" target="_blank" rel="noopener" aria-label="E-posta gönder"><i class="far fa-envelope"></i></a>
-                <button type="button" class="tema-dugme" id="temaDugme" aria-label="Gece moduna geç" title="Gece moduna geç"><i class="fas fa-moon" aria-hidden="true"></i></button>
             </div>
         </header>
 
         <div class="content-container">
-            <h1 class="page-title" style="letter-spacing: 5px; margin-bottom: 10px;">Tetris</h1>
-            
-            <div class="score-panel">
-                <div class="score-box">
-                    <div class="score-box-label">Skor</div>
-                    <div class="score-box-value" id="score">0</div>
+            <h1 class="page-title">Tetris</h1>
+            <div class="duzen">
+                <div class="alan">
+                    <canvas id="tetrisCanvas" aria-label="Tetris oyun alanı"></canvas>
+                <div class="perde acik">
+                    <div>
+                        <h2>Tetris</h2>
+                        <div class="puan" hidden></div>
+                        <div class="rekor" hidden>Yeni rekor</div>
+                        <p>Blokları döndür, satırları doldur. Hızlandıkça puan artar.</p>
+                        <button type="button" class="oyna">Başla</button>
+                    </div>
                 </div>
-                <div class="score-box">
-                    <div class="score-box-label">En Yüksek</div>
-                    <div class="score-box-value" id="bestScore">0</div>
+                </div>
+                <div class="skor">
+                    <div class="sonraki"><span>Sıradaki</span><canvas id="sonraki"></canvas></div>
+                    <div class="ana"><span>Skor</span><b id="score">0</b></div>
+                    <div class="en-iyi"><span>En iyi</span><b id="bestScore">0</b></div>
+                    <div><span>Seviye</span><b id="seviye">1</b></div>
+                    <div><span>Satır</span><b id="satir">0</b></div>
                 </div>
             </div>
-
-            <div class="canvas-wrapper">
-                <canvas id="tetrisCanvas" width="300" height="500"></canvas>
-                <div id="overlay" class="game-overlay">
-                    <h2 id="overlay-text">TETRİS</h2>
-                    <button class="start-btn" id="start-btn">OYUNA BAŞLA</button>
-                </div>
+            <div class="kol" aria-label="Oyun düğmeleri">
+                <button type="button" data-is="sol" aria-label="Sola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" data-is="sag" aria-label="Sağa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" data-is="don" aria-label="Döndür"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.2M20 5v6h-6"/></svg></button><button type="button" data-is="in" aria-label="Aşağı"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" data-is="birak" aria-label="Yere indir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg></button>
             </div>
-
-            <div class="mobile-controls">
-                <button class="control-btn btn-up" id="btn-up"><i class="fas fa-redo"></i></button>
-                <button class="control-btn btn-left" id="btn-left"><i class="fas fa-arrow-left"></i></button>
-                <button class="control-btn btn-down" id="btn-down"><i class="fas fa-arrow-down"></i></button>
-                <button class="control-btn btn-right" id="btn-right"><i class="fas fa-arrow-right"></i></button>
-            </div>
-
-            <a href="index.html" class="back-btn">
-                <i class="fas fa-home"></i> Ana Menüye Dön
-            </a>
+            <div class="tuslar"><span><kbd>←</kbd><kbd>→</kbd> taşı</span><span><kbd>↑</kbd> döndür</span><span><kbd>↓</kbd> hızlandır</span><span><kbd>Boşluk</kbd> yere indir</span></div>
         </div>
     </div>
 
+    <script src="oyun.js?v=1"></script>
     <script>
-        const canvas = document.getElementById('tetrisCanvas');
-        const ctx = canvas.getContext('2d');
-        const scoreEl = document.getElementById('score');
-        const bestScoreEl = document.getElementById('bestScore');
-        const overlay = document.getElementById('overlay');
-        const overlayText = document.getElementById('overlay-text');
-        const startBtn = document.getElementById('start-btn');
+        const SAT = 20, SUT = 12, B = 25, GEN = SUT * B, YUK = SAT * B;
+        const PARCA = [[[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]], [[2,0,0],[2,2,2],[0,0,0]], [[0,0,3],[3,3,3],[0,0,0]], [[4,4],[4,4]], [[0,5,5],[5,5,0],[0,0,0]], [[0,6,0],[6,6,6],[0,0,0]], [[7,7,0],[0,7,7],[0,0,0]]];
+        const RENK = [null, ['#7df3ff', '#19c6e6', '#0a7fa3'], ['#8fb2ff', '#3b6bff', '#1b3bb0'], ['#ffcf8a', '#ff8f1f', '#b85605'], ['#fff2a0', '#ffd11f', '#c28f00'], ['#a5ffb8', '#26d160', '#0c8a3b'], ['#dcb0ff', '#a24bff', '#6417bd'], ['#ffa3ad', '#ff3352', '#ad0f30']];
+        const parca = OYUN.parcalar();
+        let tahta, taslar = [], tas, siradaki, score = 0, satir = 0, seviye = 1, aralik = 1000, birikim = 0, durum = 'bekle', son = 0, silinen = [], sars = 0, iz = null, bitis = 0;
+        let best = OYUN.sakla('tetrisBest');
+        OYUN.skor('bestScore', best);
 
-        const ROWS = 20;
-        const COLS = 12;
-        const BLOCK_SIZE = 25;
-
-        const COLORS = [
-            null,
-            '#7fc7c2', 
-            '#7d9fd4', 
-            '#e79a5c', 
-            '#e0c463', 
-            '#8cc98a', 
-            '#b394d6', 
-            '#e08585'  
-        ];
-
-        const PIECES = [
-            [],
-            [[0,0,0,0], [1,1,1,1], [0,0,0,0], [0,0,0,0]], 
-            [[2,0,0], [2,2,2], [0,0,0]], 
-            [[0,0,3], [3,3,3], [0,0,0]], 
-            [[4,4], [4,4]], 
-            [[0,5,5], [5,5,0], [0,0,0]], 
-            [[0,6,0], [6,6,6], [0,0,0]], 
-            [[7,7,0], [0,7,7], [0,0,0]]  
-        ];
-
-        let board = [];
-        let score = 0;
-        let bestScore = localStorage.getItem('tetrisBest') || 0;
-        bestScoreEl.innerText = bestScore;
-
-        let dropCounter = 0;
-        let dropInterval = 1000;
-        let lastTime = 0;
-        let animationId;
-        let isGameOver = true;
-
-        const player = { pos: {x: 0, y: 0}, matrix: null };
-
-        function createMatrix(w, h) {
-            const matrix = [];
-            while (h--) { matrix.push(new Array(w).fill(0)); }
-            return matrix;
-        }
-
-        function collide(board, player) {
-            const m = player.matrix;
-            const o = player.pos;
-            for (let y = 0; y < m.length; ++y) {
-                for (let x = 0; x < m[y].length; ++x) {
-                    if (m[y][x] !== 0 &&
-                       (board[y + o.y] && board[y + o.y][x + o.x]) !== 0) {
-                        return true;
-                    }
-                }
-            }
-            return false;
-        }
-
-        function merge(board, player) {
-            player.matrix.forEach((row, y) => {
-                row.forEach((value, x) => {
-                    if (value !== 0) {
-                        board[y + player.pos.y][x + player.pos.x] = value;
-                    }
-                });
-            });
-        }
-
-        function drawMatrix(matrix, offset) {
-            matrix.forEach((row, y) => {
-                row.forEach((value, x) => {
-                    if (value !== 0) {
-                        ctx.fillStyle = COLORS[value];
-                        ctx.shadowBlur = 10;
-                        ctx.shadowColor = COLORS[value];
-                        ctx.fillRect((x + offset.x) * BLOCK_SIZE, (y + offset.y) * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
-                        
-                        ctx.shadowBlur = 0;
-                        ctx.strokeStyle = 'rgba(0,0,0,0.3)';
-                        ctx.lineWidth = 2;
-                        ctx.strokeRect((x + offset.x) * BLOCK_SIZE, (y + offset.y) * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
-                    }
-                });
-            });
-        }
-
-        function draw() {
-            ctx.fillStyle = "rgba(16, 15, 11, 1)";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.strokeStyle = "rgba(102, 136, 189, 0.05)";
-            ctx.lineWidth = 1;
-            for (let i = 0; i < COLS; i++) {
-                ctx.beginPath(); ctx.moveTo(i * BLOCK_SIZE, 0); ctx.lineTo(i * BLOCK_SIZE, canvas.height); ctx.stroke();
-            }
-            for (let i = 0; i < ROWS; i++) {
-                ctx.beginPath(); ctx.moveTo(0, i * BLOCK_SIZE); ctx.lineTo(canvas.width, i * BLOCK_SIZE); ctx.stroke();
-            }
-
-            ctx.strokeStyle = "rgba(239, 68, 68, 0.8)";
-            ctx.lineWidth = 2;
-            ctx.setLineDash([5, 5]);
-            ctx.beginPath();
-            ctx.moveTo(0, 2 * BLOCK_SIZE);
-            ctx.lineTo(canvas.width, 2 * BLOCK_SIZE);
-            ctx.stroke();
-            ctx.setLineDash([]); 
-
-            drawMatrix(board, {x: 0, y: 0});
-            // Sayfa ilk açıldığında henüz parça yok; oyun başlayınca doluyor.
-            if (player.matrix) drawMatrix(player.matrix, player.pos);
-        }
-
-        function playerDrop() {
-            player.pos.y++;
-            if (collide(board, player)) {
-                player.pos.y--;
-                merge(board, player);
-
-                if (player.pos.y < 2) {
-                    gameOver();
-                    return;
-                }
-
-                playerReset();
-                arenaSweep();
-                updateScore();
-            }
-            dropCounter = 0;
-        }
-
-        function playerMove(dir) {
-            player.pos.x += dir;
-            if (collide(board, player)) {
-                player.pos.x -= dir;
-            }
-        }
-
-        function playerRotate() {
-            const pos = player.pos.x;
-            let offset = 1;
-            rotate(player.matrix);
-            
-            while (collide(board, player)) {
-                player.pos.x += offset;
-                offset = -(offset + (offset > 0 ? 1 : -1));
-                if (offset > player.matrix[0].length) {
-                    rotate(player.matrix, -1); 
-                    player.pos.x = pos;
-                    return;
-                }
-            }
-        }
-
-        function rotate(matrix, dir = 1) {
-            for (let y = 0; y < matrix.length; ++y) {
-                for (let x = 0; x < y; ++x) {
-                    [matrix[x][y], matrix[y][x]] = [matrix[y][x], matrix[x][y]];
-                }
-            }
-            if (dir > 0) {
-                matrix.forEach(row => row.reverse());
-            } else {
-                matrix.reverse();
-            }
-        }
-
-        function arenaSweep() {
-            let rowCount = 1;
-            outer: for (let y = board.length - 1; y >= 0; --y) {
-                for (let x = 0; x < board[y].length; ++x) {
-                    if (board[y][x] === 0) continue outer;
-                }
-                const row = board.splice(y, 1)[0].fill(0);
-                board.unshift(row);
-                ++y;
-
-                score += rowCount * 100;
-                rowCount *= 2; 
-                
-                if(dropInterval > 200) dropInterval -= 20; 
-            }
-        }
-
-        function playerReset() {
-            const pieces = 'ILJOTSZ';
-            const type = pieces[pieces.length * Math.random() | 0];
-            player.matrix = PIECES['ILJOTSZ'.indexOf(type) + 1];
-            player.pos.y = 0;
-            player.pos.x = (Math.floor(COLS / 2)) - (Math.floor(player.matrix[0].length / 2));
-
-            if (collide(board, player)) {
-                gameOver();
-            }
-        }
-
-        function updateScore() {
-            scoreEl.innerText = score;
-            if (score > bestScore) {
-                bestScore = score;
-                localStorage.setItem('tetrisBest', bestScore);
-                bestScoreEl.innerText = bestScore;
-            }
-        }
-
-        function gameOver() {
-            isGameOver = true;
-            cancelAnimationFrame(animationId);
-            overlay.style.display = 'flex';
-            overlayText.innerText = 'OYUN BİTTİ';
-            startBtn.innerText = 'TEKRAR DENE';
-            stopMove(); // Oyun bitince basılı tutma hareketlerini tamamen durdur
-        }
-
-        function startGame() {
-            board = createMatrix(COLS, ROWS);
-            score = 0;
-            dropInterval = 1000;
-            updateScore();
-            playerReset();
-            overlay.style.display = 'none';
-            isGameOver = false;
-            lastTime = 0;
-            update();
-        }
-
-        function update(time = 0) {
-            if (isGameOver) return;
-            
-            const deltaTime = time - lastTime;
-            lastTime = time;
-            dropCounter += deltaTime;
-
-            if (dropCounter > dropInterval) {
-                playerDrop();
-            }
-
-            draw();
-            animationId = requestAnimationFrame(update);
-        }
-
-        // KLAVYE KONTROLLERİ
-        document.addEventListener('keydown', event => {
-            if (isGameOver) return;
-            if (event.keyCode === 37 || event.keyCode === 65) playerMove(-1); 
-            else if (event.keyCode === 39 || event.keyCode === 68) playerMove(1); 
-            else if (event.keyCode === 40 || event.keyCode === 83) playerDrop(); 
-            else if (event.keyCode === 38 || event.keyCode === 87) playerRotate(); 
+        // Her renk için parlak kesimli tek blok
+        const blok = RENK.map(r => r && OYUN.katman(B, B, (x) => {
+            const K = 5; x.fillStyle = r[1]; x.fillRect(.5, .5, B - 1, B - 1);
+            const yuz = (n, c) => { x.fillStyle = c; x.beginPath(); n.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.fill(); }, a = .5, z = B - .5;
+            yuz([[a, a], [z, a], [z - K, a + K], [a + K, a + K]], r[0]); yuz([[a, a], [a + K, a + K], [a + K, z - K], [a, z]], r[1]);
+            yuz([[a, z], [a + K, z - K], [z - K, z - K], [z, z]], r[2]); yuz([[z, a], [z, z], [z - K, z - K], [z - K, a + K]], r[2]);
+            const g = x.createLinearGradient(0, K, B, B - K); g.addColorStop(0, r[0]); g.addColorStop(.42, r[1]); g.addColorStop(1, r[1]); x.fillStyle = g; x.fillRect(K, K, B - 2 * K, B - 2 * K);
+            x.fillStyle = 'rgba(255,255,255,.75)'; x.fillRect(K + 1.5, K + 1.5, 5, 1.8); x.fillRect(K + 1.5, K + 1.5, 1.8, 5);
+        }));
+        const zemin = OYUN.katman(GEN, YUK, (x) => {
+            const g = x.createLinearGradient(0, 0, 0, YUK); g.addColorStop(0, '#1c1145'); g.addColorStop(1, '#0a0b26'); x.fillStyle = g; x.fillRect(0, 0, GEN, YUK);
+            for (let i = 0; i < SUT; i++) for (let j = 0; j < SAT; j++) { x.fillStyle = (i + j) % 2 ? 'rgba(255,255,255,.020)' : 'rgba(255,255,255,.045)'; x.fillRect(i * B + 1, j * B + 1, B - 2, B - 2); }
+            const k = x.createLinearGradient(0, 0, 0, 2 * B); k.addColorStop(0, 'rgba(255,51,82,.34)'); k.addColorStop(1, 'rgba(255,51,82,0)'); x.fillStyle = k; x.fillRect(0, 0, GEN, 2 * B);   // burada kalan taş oyunu bitirir
         });
+        const ctx = OYUN.kur(document.getElementById('tetrisCanvas'), GEN, YUK, () => ciz(0));
+        const sonTuval = document.getElementById('sonraki'), sctx = OYUN.kur(sonTuval, 120, 80, sonrakiCiz);
 
-        // ---------------- DOKUNMATİK KAYDIRMA (SWIPE) MANTIĞI ----------------
-        let touchStartX = 0;
-        let touchStartY = 0;
-
-        canvas.addEventListener('touchstart', function(e) {
-            touchStartX = e.changedTouches[0].screenX;
-            touchStartY = e.changedTouches[0].screenY;
-        }, {passive: false});
-
-        canvas.addEventListener('touchend', function(e) {
-            if (isGameOver) return;
-            
-            let touchEndX = e.changedTouches[0].screenX;
-            let touchEndY = e.changedTouches[0].screenY;
-            
-            let dx = touchEndX - touchStartX;
-            let dy = touchEndY - touchStartY;
-
-            if (Math.abs(dx) > Math.abs(dy)) {
-                if (Math.abs(dx) > 30) { 
-                    if (dx > 0) playerMove(1); 
-                    else playerMove(-1);       
-                }
-            } 
-            else {
-                if (Math.abs(dy) > 30) {
-                    if (dy > 0) playerDrop();  
-                } else {
-                    playerRotate();            
-                }
+        function yeniTas() { if (!taslar.length) { taslar = [0, 1, 2, 3, 4, 5, 6]; for (let i = 6; i; i--) { const j = Math.random() * (i + 1) | 0; [taslar[i], taslar[j]] = [taslar[j], taslar[i]]; } } return PARCA[taslar.pop()].map(r => r.slice()); }
+        const dolu = (m, X, Y) => m.some((r, y) => r.some((v, x) => v && (X + x < 0 || X + x >= SUT || Y + y >= SAT || (Y + y >= 0 && tahta[Y + y][X + x]))));
+        const herHucre = (m, X, Y, f) => m.forEach((r, y) => r.forEach((v, x) => { if (v) f(X + x, Y + y, v); }));
+        function cikar() { tas = { m: siradaki, x: (SUT >> 1) - (siradaki[0].length >> 1), y: 0 }; siradaki = yeniTas(); sonrakiCiz(); birikim = 0; if (dolu(tas.m, tas.x, tas.y)) bit(); }
+        function basla() {
+            tahta = Array.from({ length: SAT }, () => Array(SUT).fill(0)); taslar = []; siradaki = yeniTas(); score = satir = 0; seviye = 1; aralik = 1000; silinen = []; iz = null; parca.temizle();
+            OYUN.skor('score', 0); OYUN.skor('satir', 0); OYUN.skor('seviye', 1); OYUN.perde(); durum = 'oyun'; cikar();
+        }
+        function tasi(d) { if (durum === 'oyun' && !dolu(tas.m, tas.x + d, tas.y)) { tas.x += d; } }
+        function dondur() {
+            if (durum !== 'oyun') return;
+            const m = tas.m[0].map((_, i) => tas.m.map(r => r[i]).reverse());
+            for (const k of [[0, 0], [-1, 0], [1, 0], [-2, 0], [2, 0], [0, -1]]) if (!dolu(m, tas.x + k[0], tas.y + k[1])) { tas.m = m; tas.x += k[0]; tas.y += k[1]; OYUN.cal('don'); return; }
+        }
+        function indir(elle) {
+            if (durum !== 'oyun') return;
+            if (!dolu(tas.m, tas.x, tas.y + 1)) { tas.y++; birikim = 0; if (elle) { score++; OYUN.skor('score', score); } return; }
+            kon();
+        }
+        function birak() {
+            if (durum !== 'oyun') return;
+            const y0 = tas.y; while (!dolu(tas.m, tas.x, tas.y + 1)) tas.y++;
+            iz = { m: tas.m, x: tas.x, a: y0, b: tas.y, t: performance.now() }; sars = 1; score += (tas.y - y0) * 2; OYUN.skor('score', score); kon();
+        }
+        function kon() {
+            herHucre(tas.m, tas.x, tas.y, (x, y, v) => { if (y >= 0) tahta[y][x] = v; }); OYUN.cal('kon');
+            const d = []; tahta.forEach((r, y) => { if (r.every(v => v)) d.push(y); });
+            if (d.length) {
+                d.forEach(y => { tahta[y].forEach((v, x) => parca.at(x * B + 12, y * B + 12, [RENK[v][0], RENK[v][1]], 3, 150)); silinen.push({ y: y, t: performance.now() }); });
+                d.forEach(y => { tahta.splice(y, 1); tahta.unshift(Array(SUT).fill(0)); });
+                const p = [0, 100, 300, 500, 800][d.length] * seviye; score += p; satir += d.length;
+                parca.yazi(GEN / 2, d[0] * B, (d.length === 4 ? 'Tetris! ' : '') + '+' + p, '#fff', 26); OYUN.cal('sil');
+                const s = 1 + Math.floor(satir / 8); if (s > seviye) { seviye = s; aralik = Math.max(110, 1000 * Math.pow(.84, seviye - 1)); parca.yazi(GEN / 2, 150, 'Seviye ' + seviye, '#ffd84a', 34); OYUN.cal('altin'); }
+                OYUN.skor('score', score); OYUN.skor('satir', satir); OYUN.skor('seviye', seviye);
             }
-        }, {passive: false});
-
-        // ---------------- BUTONLARA BASILI TUTMA MANTIĞI (GHOST INTERVAL FİXLENDİ) ----------------
-        let moveInterval = null;
-        
-        function startMove(action) {
-            if (isGameOver) return;
-            clearInterval(moveInterval); // KRİTİK: Yeni dokunuşta eski hayalet döngüleri kesinlikle temizle!
-            action(); 
-            moveInterval = setInterval(() => {
-                if (!isGameOver) action();
-            }, 120); // Çok hızlı kaymaması için süreyi 120ms'ye çektim.
+            if (tahta[0].some(v => v) || tahta[1].some(v => v)) { tas = null; bit(); return; }
+            cikar();
+        }
+        function bit() {
+            durum = 'bitti'; bitis = performance.now(); birak1(); OYUN.cal('bitti');
+            const rekor = score > best; if (rekor) { best = score; OYUN.sakla('tetrisBest', best); OYUN.skor('bestScore', best); }
+            setTimeout(() => { if (durum === 'bitti') OYUN.perde({ baslik: 'Oyun bitti', puan: score, rekor: rekor, metin: satir + ' satır sildin, ' + seviye + '. seviyeye ulaştın.', dugme: 'Tekrar oyna' }); }, 600);
         }
 
-        function stopMove() {
-            clearInterval(moveInterval);
-            moveInterval = null;
-        }
-
-        const btnLeft = document.getElementById('btn-left');
-        const btnRight = document.getElementById('btn-right');
-        const btnDown = document.getElementById('btn-down');
-        const btnUp = document.getElementById('btn-up');
-
-        // Mobilde sağa, sola ve aşağı basılı tutmayı algıla
-        btnLeft.addEventListener('pointerdown', (e) => { e.preventDefault(); startMove(() => playerMove(-1)); });
-        btnRight.addEventListener('pointerdown', (e) => { e.preventDefault(); startMove(() => playerMove(1)); });
-        btnDown.addEventListener('pointerdown', (e) => { e.preventDefault(); startMove(playerDrop); });
-        
-        // Yukarı tuşu sadece döndürme yapar, bu yüzden basılı tutma gerekmez
-        btnUp.addEventListener('pointerdown', (e) => { e.preventDefault(); if(!isGameOver) playerRotate(); });
-
-        // Parmağı ekrandan çektiğinde döngüleri durdur
-        const stopEvents = ['pointerup', 'pointerleave', 'pointercancel'];
-        stopEvents.forEach(evt => {
-            btnLeft.addEventListener(evt, (e) => { e.preventDefault(); stopMove(); });
-            btnRight.addEventListener(evt, (e) => { e.preventDefault(); stopMove(); });
-            btnDown.addEventListener(evt, (e) => { e.preventDefault(); stopMove(); });
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            const k = { ArrowLeft: 1, KeyA: 1, ArrowRight: 2, KeyD: 2, ArrowDown: 3, KeyS: 3, ArrowUp: 4, KeyW: 4, Space: 5, Enter: 6 }[e.code || { 37: 'ArrowLeft', 38: 'ArrowUp', 39: 'ArrowRight', 40: 'ArrowDown', 32: 'Space', 13: 'Enter' }[e.keyCode]];
+            if (!k || e.target.className === 'ses') return;
+            e.preventDefault();
+            if (durum !== 'oyun') { if (k > 4 && !e.repeat && (durum === 'bekle' || performance.now() - bitis > 600)) basla(); return; }
+            if (k === 1) tasi(-1); if (k === 2) tasi(1); if (k === 3) indir(true); if (k === 4 && !e.repeat) dondur(); if (k === 5 && !e.repeat) birak();
         });
+        document.querySelector('.oyna').addEventListener('click', basla);
 
-        // Ekrana sağ tıklamayı engelle (telefondaki garip menülerin çıkmasını önler)
-        document.addEventListener('contextmenu', event => event.preventDefault());
+        // Dokunma: yana sürükle taşır, dokun döndürür, hızlı aşağı çek indirir
+        const alan = document.getElementById('tetrisCanvas'); let d0 = null;
+        alan.addEventListener('touchstart', (e) => { e.preventDefault(); const p = e.touches[0]; d0 = { x: p.clientX, y: p.clientY, X: p.clientX, Y: p.clientY, t: performance.now(), oynadi: false }; }, { passive: false });
+        alan.addEventListener('touchmove', (e) => {
+            e.preventDefault(); if (!d0) return; const p = e.touches[0], k = alan.clientWidth / SUT;
+            while (Math.abs(p.clientX - d0.x) > k) { const y = Math.sign(p.clientX - d0.x); tasi(y); d0.x += y * k; d0.oynadi = true; }
+            if (p.clientY - d0.y > k && performance.now() - d0.t > 220) { indir(true); d0.y += k; d0.oynadi = true; }
+        }, { passive: false });
+        alan.addEventListener('touchend', (e) => {
+            e.preventDefault(); if (!d0) return; const p = e.changedTouches[0], dy = p.clientY - d0.Y;
+            if (dy > 60 && performance.now() - d0.t < 260 && Math.abs(p.clientX - d0.X) < 50) birak(); else if (!d0.oynadi && Math.abs(dy) < 14) dondur();
+            d0 = null;
+        }, { passive: false });
+        // Düğmeye basılı tutunca tekrarlar
+        let tekrar = 0; const birak1 = () => { clearTimeout(tekrar); clearInterval(tekrar); };
+        const IS = { sol: () => tasi(-1), sag: () => tasi(1), don: dondur, in: () => indir(true), birak: birak };
+        document.querySelectorAll('.kol button').forEach(b => {
+            b.addEventListener('pointerdown', (e) => { e.preventDefault(); birak1(); const i = b.dataset.is; IS[i](); if (i !== 'don' && i !== 'birak') tekrar = setTimeout(() => { tekrar = setInterval(IS[i], 60); }, 190); });
+            ['pointerup', 'pointerleave', 'pointercancel'].forEach(o => b.addEventListener(o, birak1));
+        });
+        document.querySelector('.kol').addEventListener('contextmenu', e => e.preventDefault());
 
-        startBtn.addEventListener('click', startGame);
-        draw(); 
+        function sonrakiCiz() { sctx.clearRect(0, 0, 120, 80); if (!siradaki) return; const h = []; herHucre(siradaki, 0, 0, (x, y, v) => h.push([x, y, v])); const mx = Math.max(...h.map(k => k[0])) + 1 + Math.min(...h.map(k => k[0])), my = Math.max(...h.map(k => k[1])) + 1 + Math.min(...h.map(k => k[1])); h.forEach(k => sctx.drawImage(blok[k[2]], 60 + (k[0] - mx / 2) * 27, 40 + (k[1] - my / 2) * 27, 27, 27)); }
+        function ciz(dt) {
+            const t = performance.now();
+            ctx.save(); if (sars > 0) { if (!OYUN.AZ) ctx.translate(0, Math.sin(sars * 3.14) * 4); sars = Math.max(0, sars - dt * 7); }
+            ctx.drawImage(zemin, 0, 0, GEN, YUK);
+            if (tahta) tahta.forEach((r, y) => r.forEach((v, x) => { if (v) ctx.drawImage(blok[v], x * B, y * B, B, B); }));
+            if (iz && t - iz.t < 220) { const a = 1 - (t - iz.t) / 220; herHucre(iz.m, iz.x, 0, (x, y, v) => { const g = ctx.createLinearGradient(0, (iz.a + y) * B, 0, (iz.b + y) * B); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,' + a * .32 + ')'); ctx.fillStyle = g; ctx.fillRect(x * B, (iz.a + y) * B, B, (iz.b - iz.a) * B); }); }
+            if (tas && durum === 'oyun') {
+                let y = tas.y; while (!dolu(tas.m, tas.x, y + 1)) y++;
+                herHucre(tas.m, tas.x, y, (x, y, v) => { ctx.globalAlpha = .20; ctx.fillStyle = RENK[v][1]; ctx.fillRect(x * B + 1, y * B + 1, B - 2, B - 2); ctx.globalAlpha = .85; ctx.strokeStyle = RENK[v][0]; ctx.lineWidth = 1.5; ctx.strokeRect(x * B + 2, y * B + 2, B - 4, B - 4); ctx.globalAlpha = 1; });
+            }
+            if (tas) herHucre(tas.m, tas.x, tas.y, (x, y, v) => ctx.drawImage(blok[v], x * B, y * B, B, B));
+            silinen = silinen.filter(s => t - s.t < 300); silinen.forEach(s => { const k = 1 - (t - s.t) / 300; ctx.fillStyle = 'rgba(255,255,255,' + k * .9 + ')'; ctx.fillRect(GEN * (1 - k) / 2, s.y * B + B * (1 - k) / 2, GEN * k, B * k); });
+            parca.ciz(ctx, dt); ctx.restore();
+        }
+        // Açılışta tahta boş durmasın: örnek bir dizilim
+        tahta = Array.from({ length: SAT }, () => Array(SUT).fill(0));
+        ['220333005577', '202230055077', '111106666044', '556066333044', '055777212244'].forEach((r, i) => [...r].forEach((v, x) => { tahta[SAT - 5 + i][x] = +v; }));
+        siradaki = PARCA[5]; sonrakiCiz();
+        requestAnimationFrame(function f(z) { const ms = son ? Math.max(0, Math.min(200, z - son)) : 0; son = z; if (durum === 'oyun') { birikim += ms; if (birikim > aralik) { birikim = 0; indir(); } } ciz(Math.min(.05, ms / 1000)); requestAnimationFrame(f); });
     </script>
 </body>
 </html>

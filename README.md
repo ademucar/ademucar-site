@@ -10,11 +10,11 @@ Kendi geliştirdiğim **interaktif web oyunları** ve günlük hayatı kolaylaş
 
 | Oyun | Açıklama |
 |------|----------|
-| **Neon Snake** | Klasik yılan oyununun neon temalı modern yorumu |
-| **Neon Bird** | Boru engellerini aşarak yüksek skora ulaşılan minimalist kuş oyunu |
-| **Neon Tetris** | Neon çizgilerle tasarlanmış klasik blok birleştirme oyunu |
-| **Neon Wordle** | Türkçe kelime havuzuna sahip, deneme hakkı sınırlı kelime bulma oyunu |
-| **Neon Flagle** | Bayrak parçalarını açarak ülke tahmin edilen coğrafya oyunu |
+| **Snake** | Yedikçe uzayan klasik yılan oyunu |
+| **Flappy** | Kuşu boruların arasından geçirdiğin tek tuşluk oyun |
+| **Tetris** | Satır sildikçe hızlanan klasik blok oyunu |
+| **Wordle** | Türkçe kelime havuzuna sahip, deneme hakkı sınırlı kelime bulma oyunu |
+| **Flagle** | Bayrak parçalarını açarak ülke tahmin edilen coğrafya oyunu |
 | **Bir Kelime Bir İşlem** | Harflerden en uzun kelimeyi veya sayılarla hedefe ulaşmayı amaçlayan oyun |
 
 ## 🛠️ Araçlar
@@ -22,6 +22,7 @@ Kendi geliştirdiğim **interaktif web oyunları** ve günlük hayatı kolaylaş
 - **Çalışma Programı Oluştur** — kişiye özel çalışma planı hazırlama aracı
 - **Gano Hesapla** — ağırlıklı not ortalaması (GANO) hesaplama aracı
 - **Dönem Sayacı** — dönem sonuna / önemli tarihlere geri sayım
+- **Çark Çevir** — seçenekler arasından rastgele seçim yapan çark
 
 ---
 

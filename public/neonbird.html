@@ -4,80 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flappy | Adem Uçar</title>
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content="Kuşu boruların arasından geçir. Tek tuşla oynanan Flappy oyunu, bilgisayarda ve telefonda.">
+    <link rel="canonical" href="https://www.ademucar.com.tr/neonbird">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Adem Uçar">
+    <meta property="og:title" content="Flappy | Adem Uçar">
+    <meta property="og:description" content="Kuşu boruların arasından geçir. Tek tuşla oynanan Flappy oyunu, bilgisayarda ve telefonda.">
+    <meta property="og:url" content="https://www.ademucar.com.tr/neonbird">
+    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=1">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#f2ede3" />
-    <link rel="stylesheet" href="style.css?v=11">
-    <script src="tema.js?v=1"></script>
+    <meta name="theme-color" content="#0a0b0d" />
+    <link rel="stylesheet" href="style.css?v=13">
+    <script src="pencere.js?v=1"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="oyun.css?v=1">
     <style>
-        .content-container {
-            max-width: 500px;
-            text-align: center;
-        }
-
-        .score-panel {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            margin-bottom: 14px;
-        }
-
-        .score-box {
-            background: rgba(var(--zemin-panel-rgb), 0.7);
-            border: 1px solid rgba(var(--vurgu-rgb), 0.25);
-            border-radius: 3px;
-            padding: 8px 24px;
-            text-align: center;
-        }
-
-        .score-box-label {
-            font-size: 0.68rem;
-            color: var(--murekkep-silik);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            font-weight: 600;
-        }
-
-        .score-box-value {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--vurgu);
-            line-height: 1.2;
-        }
-
-        #flappyCanvas {
-            background: rgba(var(--zemin-koyu-rgb), 0.97);
-            border: 1.5px solid rgba(var(--vurgu-rgb), 0.35);
-            border-radius: 3px;
-            display: block;
-            margin: 0 auto;
-            /* Dar ekranda taşmasın: orantılı küçülür, iç çözünürlük aynı kalır */
-            max-width: 100%;
-            height: auto;
-            
-            touch-action: none;
-            cursor: pointer;
-        }
-
-        .game-hint {
-            margin-top: 12px;
-            color: var(--murekkep-silik);
-            font-size: 0.8rem;
-            font-weight: 300;
-        }
-
-        .game-hint strong {
-            color: var(--vurgu);
-            font-weight: 600;
-        }
+        .oyun { --pay: 152px; --oran: .6667; }
+        @media (pointer: coarse) { .oyun { --pay: 104px; } }
     </style>
 </head>
-<body>
+<body class="oyun tuval" style="--o: 255, 178, 62">
 
     <div class="background-wrapper">
         <header class="top-header">
@@ -114,274 +69,152 @@
                 <a href="https://github.com/ademucar" target="_blank"><i class="fab fa-github"></i></a>
                 <a href="https://medium.com/@ademucarr" target="_blank" aria-label="Medium" class="medium-link">M</a>
                 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ucaradem317@gmail.com" target="_blank" rel="noopener" aria-label="E-posta gönder"><i class="far fa-envelope"></i></a>
-                <button type="button" class="tema-dugme" id="temaDugme" aria-label="Gece moduna geç" title="Gece moduna geç"><i class="fas fa-moon" aria-hidden="true"></i></button>
             </div>
         </header>
 
         <div class="content-container">
-            <h1 class="page-title" style="letter-spacing: 4px; margin-bottom: 14px;">Flappy</h1>
-
-            <div class="score-panel">
-                <div class="score-box">
-                    <div class="score-box-label">Skor</div>
-                    <div class="score-box-value" id="currentScore">0</div>
-                </div>
-                <div class="score-box">
-                    <div class="score-box-label">En Yüksek</div>
-                    <div class="score-box-value" id="bestScore">0</div>
+            <h1 class="page-title">Flappy</h1>
+            <div class="skor">
+                <div class="ana"><span>Skor</span><b id="currentScore">0</b></div>
+                <div><span>En iyi</span><b id="bestScore">0</b></div>
+            </div>
+            <div class="alan">
+                <canvas id="flappyCanvas" aria-label="Flappy oyun alanı"></canvas>
+                <div class="perde acik">
+                    <div>
+                        <h2>Flappy</h2>
+                        <div class="puan" hidden></div>
+                        <div class="rekor" hidden>Yeni rekor</div>
+                        <p>Kanat çırp, sütunların arasından geç.</p>
+                        <button type="button" class="oyna">Uç</button>
+                    </div>
                 </div>
             </div>
-
-            <canvas id="flappyCanvas" width="320" height="480"></canvas>
-
-            <p class="game-hint">
-                <i class="fas fa-keyboard"></i> <strong>SPACE</strong> veya ekrana dokun &nbsp;·&nbsp;
-                <i class="fas fa-mobile-alt"></i> Mobil destekli
-            </p>
+            <div class="tuslar"><span><kbd>Boşluk</kbd> ya da tıkla</span></div>
         </div>
     </div>
 
+    <script src="oyun.js?v=1"></script>
     <script>
-        const canvas  = document.getElementById("flappyCanvas");
-        const ctx     = canvas.getContext("2d");
-        const scoreEl = document.getElementById("currentScore");
-        const bestEl  = document.getElementById("bestScore");
+        const canvas = document.getElementById('flappyCanvas');
+        const CW = 320, CH = 480, ZEMIN = CH - 44;
+        const YER = .15, ZIPLA = -4.2, AZAMI = 4, HIZ = 1.1, ARA = 156, EN = 54, ARALIK = 160, KR = 12, KX = 88;
+        const parca = OYUN.parcalar();
+        let kus = { y: 112, v: 0 }, sutun = [], sayac = 0, score = 0, durum = 'bekle', son = 0, yol = 0, kanat = 0, olum = 0, flas = 0;
+        let best = OYUN.sakla('flappyBest');
+        OYUN.skor('bestScore', best);
 
-        const CW = canvas.width;
-        const CH = canvas.height;
-
-        // ── Sabitler ────────────────────────────────────────────────
-        const GRAVITY      = 0.15;     
-        const JUMP_FORCE   = -4.2;     
-        const MAX_VELOCITY = 4;        
-        const PIPE_SPEED   = 1.1;      
-        const PIPE_GAP     = 160;      
-        const PIPE_WIDTH   = 46;       
-        const PIPE_INTERVAL= 160;      
-        const BIRD_R       = 12;
-        const BIRD_X       = 70;
-
-        // ── Durum ───────────────────────────────────────────────────
-        let bird, pipes, frame, score, bestScore, state, animId, lastTime;
-        // state: "idle" | "playing" | "dead"
-
-        bestScore = parseInt(localStorage.getItem("flappyBest") || "0");
-        bestEl.textContent = bestScore;
-
-        // ── Başlat ──────────────────────────────────────────────────
-        function init() {
-            cancelAnimationFrame(animId);
-            bird  = { y: CH / 2, vy: 0 };
-            pipes = [];
-            frame = 0;
-            score = 0;
-            state = "idle";
-            scoreEl.textContent = 0;
-            lastTime = performance.now();
-            loop(lastTime);
-        }
-
-        // ── Zıpla / etkileşim ───────────────────────────────────────
-        function interact() {
-            if (state === "idle") {
-                state = "playing";
-                bird.vy = JUMP_FORCE;
-            } else if (state === "playing") {
-                bird.vy = JUMP_FORCE;
-            } else if (state === "dead") {
-                init();
-            }
-        }
-
-        // Klavye
-        document.addEventListener("keydown", (e) => {
-            if (e.code === "Space") { e.preventDefault(); interact(); }
+        /* ---- Manzara: bir kez çizilen, uç uca eklenince dikişsiz katmanlar ---- */
+        const G = 640, dalga = (x, l) => l.reduce((s, k) => s + Math.sin(x / G * 6.28318 * k[0] + k[1]) * k[2], 0);
+        const gok = OYUN.katman(CW, CH, (x) => {
+            let g = x.createLinearGradient(0, 0, 0, ZEMIN);
+            [[0, '#1b1464'], [.34, '#5a2a9c'], [.62, '#e0457b'], [.82, '#ff8a4c'], [1, '#ffd36b']].forEach(k => g.addColorStop(k[0], k[1]));
+            x.fillStyle = g; x.fillRect(0, 0, CW, CH);
+            for (let i = 0; i < 60; i++) { x.fillStyle = 'rgba(255,255,255,' + (.25 + (i * 37 % 60) / 90) + ')'; x.beginPath(); x.arc(i * 97 % CW, i * 53 % 190, .5 + i % 3 * .4, 0, 7); x.fill(); }
+            g = x.createRadialGradient(212, 292, 20, 212, 292, 170); g.addColorStop(0, 'rgba(255,240,190,.85)'); g.addColorStop(.35, 'rgba(255,190,110,.34)'); g.addColorStop(1, 'rgba(255,150,90,0)');
+            x.fillStyle = g; x.fillRect(0, 90, CW, 390);
+            g = x.createLinearGradient(0, 240, 0, 345); g.addColorStop(0, '#fff6d0'); g.addColorStop(1, '#ffc24d'); x.fillStyle = g; x.beginPath(); x.arc(212, 292, 47, 0, 7); x.fill();
         });
-
-        // Dokunmatik & tıklama (pointerdown mobilde çok daha hızlı tepki verir)
-        canvas.addEventListener("pointerdown", (e) => { e.preventDefault(); interact(); });
-
-        // ── Boru oluştur ─────────────────────────────────────────────
-        function addPipe() {
-            const minTop = 50;
-            const maxTop = CH - PIPE_GAP - 50;
-            const top    = Math.floor(Math.random() * (maxTop - minTop)) + minTop;
-            pipes.push({ x: CW, top, passed: false });
-        }
-
-        // ── Çarpışma (daire - dikdörtgen) ────────────────────────────
-        function hitsPipe(p) {
-            const bx = BIRD_X;
-            const by = bird.y;
-            const nearX = Math.max(p.x, Math.min(bx, p.x + PIPE_WIDTH));
-            const nearYt = Math.max(0,          Math.min(by, p.top));
-            const nearYb = Math.max(p.top + PIPE_GAP, Math.min(by, CH));
-
-            const distT = Math.hypot(bx - nearX, by - nearYt);
-            const distB = Math.hypot(bx - nearX, by - nearYb);
-            return distT < BIRD_R || distB < BIRD_R;
-        }
-
-        // ── Update (Delta Time Entegre Edildi) ───────────────────────
-        function update(dt) {
-            if (state !== "playing") return;
-
-            // Fiziği kare hızına (dt) göre hesapla (Cihaz ne kadar yavaşsa dt o kadar artar)
-            bird.vy = Math.min(bird.vy + (GRAVITY * dt), MAX_VELOCITY);
-            bird.y += bird.vy * dt;
-
-            // Tavan / zemin
-            if (bird.y - BIRD_R <= 0 || bird.y + BIRD_R >= CH) {
-                die(); return;
-            }
-
-            // Yeni boru zamanlayıcısı
-            frame += dt;
-            if (frame >= PIPE_INTERVAL) {
-                addPipe();
-                frame -= PIPE_INTERVAL; // Kesin zamanlama için sıfırlamak yerine çıkarıyoruz
-            }
-
-            // Boru güncelle
-            for (let i = pipes.length - 1; i >= 0; i--) {
-                const p = pipes[i];
-                p.x -= PIPE_SPEED * dt;
-
-                if (hitsPipe(p)) { die(); return; }
-
-                if (!p.passed && BIRD_X > p.x + PIPE_WIDTH) {
-                    p.passed = true;
-                    score++;
-                    scoreEl.textContent = score;
-                    if (score > bestScore) {
-                        bestScore = score;
-                        localStorage.setItem("flappyBest", bestScore);
-                        bestEl.textContent = bestScore;
-                    }
-                }
-
-                if (p.x + PIPE_WIDTH < 0) pipes.splice(i, 1);
-            }
-        }
-
-        function die() {
-            state = "dead";
-        }
-
-        // ── Çizim ────────────────────────────────────────────────────
-        function draw() {
-            // Arkaplan
-            ctx.fillStyle = "rgba(16, 15, 11, 0.97)";
-            ctx.fillRect(0, 0, CW, CH);
-
-            // Izgara
-            ctx.strokeStyle = "rgba(102, 136, 189, 0.05)";
-            ctx.lineWidth = 0.5;
-            for (let x = 0; x < CW; x += 20) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,CH); ctx.stroke(); }
-            for (let y = 0; y < CH; y += 20) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(CW,y); ctx.stroke(); }
-
-            // Borular
-            pipes.forEach(p => {
-                // Gövde
-                ctx.fillStyle = "#33453a";
-                ctx.fillRect(p.x, 0, PIPE_WIDTH, p.top);
-                ctx.fillRect(p.x, p.top + PIPE_GAP, PIPE_WIDTH, CH - p.top - PIPE_GAP);
-
-                // Kenar çizgisi
-                ctx.strokeStyle = "rgba(102, 136, 189,0.2)";
-                ctx.lineWidth = 1;
-                ctx.strokeRect(p.x, 0, PIPE_WIDTH, p.top);
-                ctx.strokeRect(p.x, p.top + PIPE_GAP, PIPE_WIDTH, CH - p.top - PIPE_GAP);
-
-                // Başlık şeritler
-                ctx.fillStyle = "#6688bd";
-                ctx.fillRect(p.x - 3, p.top - 6, PIPE_WIDTH + 6, 6);
-                ctx.fillRect(p.x - 3, p.top + PIPE_GAP, PIPE_WIDTH + 6, 6);
+        const bulut = OYUN.katman(G, 170, (x) => {
+            [[40, 60, 1], [230, 110, .7], [400, 40, 1.15], [560, 120, .8]].forEach(b => { x.fillStyle = 'rgba(255,214,226,.62)'; x.beginPath(); [[0, 0, 17], [20, -9, 21], [44, -4, 18], [64, 2, 12]].forEach(k => { x.moveTo(b[0] + k[0] * b[2], b[1]); x.arc(b[0] + k[0] * b[2], b[1] + k[1] * b[2], k[2] * b[2], 0, 7); }); x.rect(b[0] - 10 * b[2], b[1], 80 * b[2], 14 * b[2]); x.fill(); });
+        });
+        function sira(renk, ust, l, agac) {
+            return OYUN.katman(G, CH, (x) => {
+                const g = x.createLinearGradient(0, ust - 60, 0, ZEMIN); g.addColorStop(0, renk[0]); g.addColorStop(1, renk[1]); x.fillStyle = g;
+                x.beginPath(); x.moveTo(0, CH); for (let i = 0; i <= G; i += 2) x.lineTo(i, ust - dalga(i, l)); x.lineTo(G, CH); x.fill();
+                if (agac) for (let i = 6; i < G - 6; i += 11 + i * 7 % 13) { const y = ust - dalga(i, l) + 3, b = agac * (.7 + i * 31 % 10 / 14); x.beginPath(); for (let k = 0; k < 3; k++) { const w = b * (.34 - k * .08), z = y - b * k * .27; x.moveTo(i - w, z); x.lineTo(i, z - b * .46); x.lineTo(i + w, z); } x.fill(); }
             });
+        }
+        const katmanlar = [[sira(['#8d3a92', '#d9587f'], 318, [[2, 0, 26], [5, 1, 13], [11, 2, 6]]), .10], [sira(['#4a2279', '#8a3480'], 362, [[3, 2, 20], [7, .5, 9]], 22), .24], [sira(['#1d1250', '#35195f'], 406, [[2, 4, 12], [5, 1, 8]], 38), .46]];
+        const toprak = OYUN.katman(48, 44, (x) => {
+            x.fillStyle = '#5a2f1c'; x.fillRect(0, 0, 48, 44); x.fillStyle = '#74401f'; x.fillRect(0, 12, 48, 12); x.fillStyle = '#8a4e24'; [[6, 18, 8], [26, 30, 11], [38, 17, 6]].forEach(k => x.fillRect(k[0], k[1], k[2], 4));
+            x.fillStyle = '#3fbf5a'; x.fillRect(0, 0, 48, 9); x.beginPath(); for (let i = 0; i < 48; i += 8) { x.moveTo(i, 8); x.lineTo(i + 4, 15); x.lineTo(i + 8, 8); } x.fill(); x.fillStyle = '#8df06f'; x.fillRect(0, 0, 48, 3);
+        });
+        // Sütun: metal parlaklığı ve bilezikli ağız
+        const govde = OYUN.katman(EN, 8, (x) => { const g = x.createLinearGradient(0, 0, EN, 0); [[0, '#0b5e6b'], [.14, '#19b8a6'], [.3, '#a9ffe6'], [.42, '#27cdb4'], [.78, '#0e8a8a'], [1, '#074552']].forEach(k => g.addColorStop(k[0], k[1])); x.fillStyle = g; x.fillRect(0, 0, EN, 8); });
+        const agiz = OYUN.katman(EN + 12, 26, (x) => { const g = x.createLinearGradient(0, 0, EN + 12, 0); [[0, '#0d6d78'], [.13, '#22d0b9'], [.3, '#d8fff4'], [.42, '#38e2c6'], [.8, '#0f9490'], [1, '#085060']].forEach(k => g.addColorStop(k[0], k[1])); x.fillStyle = g; x.fillRect(0, 0, EN + 12, 26); x.strokeStyle = '#04303a'; x.lineWidth = 2.4; x.strokeRect(1.2, 1.2, EN + 9.6, 23.6); });
+        const ctx = OYUN.kur(canvas, CW, CH, () => ciz(0));
 
-            // Kuş
-            const tilt = Math.max(-0.5, Math.min(bird.vy * 0.08, 1.0));
-            ctx.save();
-            ctx.translate(BIRD_X, bird.y);
-            ctx.rotate(tilt);
+        function basla() { kus = { y: 215, v: ZIPLA }; sutun = []; sayac = ARALIK * .55; score = 0; parca.temizle(); OYUN.skor('currentScore', 0); OYUN.perde(); durum = 'oyun'; kanat = 1; OYUN.cal('zipla'); }
+        function bas() {
+            if (durum === 'oyun') { kus.v = ZIPLA; kanat = 1; OYUN.cal('zipla'); parca.at(KX - 10, kus.y + 8, ['rgba(255,255,255,.8)'], 3, 40, 2.4); }
+            else if (durum === 'bekle' || performance.now() - olum > 750) basla();
+        }
+        document.addEventListener('keydown', (e) => { if ((e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'Enter') && e.target.className !== 'ses') { e.preventDefault(); if (!e.repeat) bas(); } });
+        document.querySelector('.alan').addEventListener('pointerdown', (e) => { e.preventDefault(); bas(); });
 
-            // Glow
-            ctx.shadowBlur  = 18;
-            ctx.shadowColor = "#6688bd";
-            ctx.fillStyle   = "#6688bd";
-            ctx.beginPath();
-            ctx.arc(0, 0, BIRD_R, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.shadowBlur = 0;
+        function carpti(p) {                                       // daire ile dikdörtgen
+            const x = Math.max(p.x, Math.min(KX, p.x + EN)), d = KX - x;
+            return Math.hypot(d, kus.y - Math.min(kus.y, p.ust)) < KR || Math.hypot(d, kus.y - Math.max(kus.y, p.ust + ARA)) < KR;
+        }
+        function ol() {
+            durum = 'bitti'; olum = performance.now(); flas = 1; kus.v = Math.min(kus.v, -1.5); OYUN.cal('bitti');
+            parca.at(KX, kus.y, ['#ffd84a', '#ff8a1f', '#fff'], 22, 170);
+            const rekor = score > best;
+            if (rekor) { best = score; OYUN.sakla('flappyBest', best); OYUN.skor('bestScore', best); }
+            setTimeout(() => { if (durum === 'bitti') OYUN.perde({ baslik: score >= 30 ? 'Altın madalya' : score >= 15 ? 'Gümüş madalya' : score >= 5 ? 'Bronz madalya' : 'Oyun bitti', puan: score, rekor: rekor, metin: score < 5 ? 'Bronz madalya 5 puanda.' : score < 15 ? 'Gümüş madalya 15 puanda.' : score < 30 ? 'Altın madalya 30 puanda.' : 'Bundan iyisi zor.', dugme: 'Tekrar uç' }); }, 700);
+        }
+        function ilerle(dt) {
+            kanat = Math.max(0, kanat - dt * .035);
+            if (durum === 'bekle') { kus.y = 112 + Math.sin(performance.now() / 320) * 6; yol += HIZ * dt; if (!kanat) kanat = 1; return; }
+            kus.v = Math.min(kus.v + YER * dt, durum === 'bitti' ? 7 : AZAMI); kus.y += kus.v * dt;
+            if (durum === 'bitti') { kus.y = Math.min(kus.y, ZEMIN - KR + 3); return; }
+            yol += HIZ * dt;
+            if (kus.y - KR <= 0 || kus.y + KR >= ZEMIN) { ol(); return; }
+            sayac += dt;
+            if (sayac >= ARALIK) { sayac -= ARALIK; sutun.push({ x: CW + 10, ust: 54 + Math.random() * (ZEMIN - ARA - 108), gecti: false }); }
+            for (const p of sutun) {
+                p.x -= HIZ * dt;
+                if (carpti(p)) { ol(); return; }
+                if (!p.gecti && KX > p.x + EN) { p.gecti = true; score++; OYUN.skor('currentScore', score); OYUN.cal('puan'); parca.at(KX + 6, kus.y, ['#fff3b0', '#ffd84a'], 8, 90, 2.4); }
+            }
+            sutun = sutun.filter(p => p.x > -EN - 20);
+        }
 
-            // Göz
-            ctx.fillStyle = "#15140f";
-            ctx.beginPath();
-            ctx.arc(5, -3, 3, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = "#ffffff";
-            ctx.beginPath();
-            ctx.arc(6, -4, 1.2, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Kanat
-            ctx.fillStyle = "rgba(102, 136, 189, 0.7)";
-            ctx.beginPath();
-            ctx.ellipse(-4, 4, 7, 4, 0.3, 0, Math.PI * 2);
-            ctx.fill();
-
+        function kaydir(t, hiz, y, h) { const x = -(yol * hiz % G); ctx.drawImage(t, x, y, G, h); if (x + G < CW) ctx.drawImage(t, x + G, y, G, h); }
+        function sutunCiz(p) {
+            const x = Math.round(p.x * 2) / 2;
+            ctx.drawImage(govde, x, 0, EN, p.ust - 20); ctx.drawImage(govde, x, p.ust + ARA + 20, EN, ZEMIN - p.ust - ARA - 20);
+            ctx.fillStyle = '#04303a'; [x - 1, x + EN - 1].forEach(k => { ctx.fillRect(k, 0, 2, p.ust - 20); ctx.fillRect(k, p.ust + ARA + 20, 2, ZEMIN - p.ust - ARA - 20); });
+            ctx.drawImage(agiz, x - 6, p.ust - 26, EN + 12, 26); ctx.drawImage(agiz, x - 6, p.ust + ARA, EN + 12, 26);
+        }
+        function kusCiz() {
+            const k = Math.sin(kanat * Math.PI * 1.5) * .9;
+            ctx.save(); ctx.translate(KX, kus.y); ctx.rotate(durum === 'bitti' ? 1.15 : Math.max(-.42, Math.min(kus.v * .10, .85))); ctx.scale(1.12, 1.12);
+            ctx.lineJoin = ctx.lineCap = 'round'; ctx.strokeStyle = '#2a0f2e'; ctx.lineWidth = 1.8;
+            const boya = (r) => { ctx.fillStyle = r; ctx.fill(); ctx.stroke(); };
+            ctx.beginPath(); ctx.moveTo(-10, -2); ctx.lineTo(-21, -7); ctx.lineTo(-18, -1); ctx.lineTo(-22, 4); ctx.lineTo(-9, 5); ctx.closePath(); boya('#e0562a');
+            const g = ctx.createLinearGradient(0, -13, 0, 13); g.addColorStop(0, '#ffe066'); g.addColorStop(.55, '#ffb21f'); g.addColorStop(1, '#ff7a2a');
+            ctx.beginPath(); ctx.ellipse(0, 0, 14.5, 12.2, 0, 0, 7); boya(g);
+            ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, 13.6, 11.3, 0, 0, 7); ctx.clip(); ctx.fillStyle = '#fff3d6'; ctx.beginPath(); ctx.ellipse(4, 9.5, 11, 7.5, -.2, 0, 7); ctx.fill(); ctx.restore();
+            ctx.beginPath(); ctx.moveTo(-2, -11.5); ctx.quadraticCurveTo(-5, -18, -9, -17); ctx.quadraticCurveTo(-6, -13, -6.5, -10.5); boya('#e0562a');
+            ctx.beginPath(); ctx.moveTo(12, -2.5); ctx.quadraticCurveTo(21, -2.5, 23.5, 1.4); ctx.quadraticCurveTo(18, 3.4, 11.5, 2.6); ctx.closePath(); boya('#ff5a2a');
+            ctx.beginPath(); ctx.moveTo(11.5, 2.6); ctx.quadraticCurveTo(17, 3.6, 19.5, 3.6); ctx.quadraticCurveTo(16, 7, 10.4, 5.6); ctx.closePath(); boya('#d63a1c');
+            ctx.beginPath(); ctx.arc(6.6, -4.4, 4.7, 0, 7); boya('#fff');
+            ctx.fillStyle = '#1c0a20'; if (durum === 'bitti') { ctx.lineWidth = 1.7; ctx.beginPath(); ctx.moveTo(4.6, -6.4); ctx.lineTo(8.8, -2.4); ctx.moveTo(8.8, -6.4); ctx.lineTo(4.6, -2.4); ctx.stroke(); } else { ctx.beginPath(); ctx.arc(8.2, -4.2, 2.4, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(9, -5.1, .9, 0, 7); ctx.fill(); }
+            // Kanat: üç tüylü, omuzdan döner
+            ctx.translate(-2, 1); ctx.rotate(-k * 1.05); ctx.lineWidth = 1.7;
+            ctx.beginPath(); ctx.moveTo(4.5, -2); ctx.quadraticCurveTo(-3, -6, -14, -1); ctx.quadraticCurveTo(-11, 1.4, -13, 4); ctx.quadraticCurveTo(-9, 4.2, -9, 7.4); ctx.quadraticCurveTo(0, 8.4, 4.5, 2.4); ctx.closePath(); boya('#fff');
+            ctx.strokeStyle = 'rgba(42,15,46,.4)'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(-2, 1); ctx.lineTo(-9, 1.6); ctx.moveTo(-1, 3.6); ctx.lineTo(-6, 5); ctx.stroke();
             ctx.restore();
-
-            // Overlay: idle
-            if (state === "idle") {
-                ctx.fillStyle = "rgba(0,0,0,0.5)";
-                ctx.fillRect(0, 0, CW, CH);
-                ctx.textAlign = "center";
-                ctx.fillStyle = "#e8e0cd";
-                ctx.font = "700 18px var(--yazi)";
-                ctx.fillText("Başlamak için dokun", CW / 2, CH / 2 - 12);
-                ctx.fillStyle = "rgba(164, 155, 133,0.65)";
-                ctx.font = "400 13px var(--yazi)";
-                ctx.fillText("veya SPACE tuşuna bas", CW / 2, CH / 2 + 14);
-                ctx.textAlign = "left";
-            }
-
-            // Overlay: dead
-            if (state === "dead") {
-                ctx.fillStyle = "rgba(0,0,0,0.62)";
-                ctx.fillRect(0, 0, CW, CH);
-                ctx.textAlign = "center";
-                ctx.fillStyle = "#e8e0cd";
-                ctx.font = "700 22px var(--yazi)";
-                ctx.fillText("OYUN BİTTİ", CW / 2, CH / 2 - 30);
-                ctx.fillStyle = "#6688bd";
-                ctx.font = "700 28px var(--yazi)";
-                ctx.fillText(score + " puan", CW / 2, CH / 2 + 10);
-                ctx.fillStyle = "rgba(164, 155, 133,0.65)";
-                ctx.font = "400 13px var(--yazi)";
-                ctx.fillText("Tekrar oynamak için dokun veya SPACE", CW / 2, CH / 2 + 44);
-                ctx.textAlign = "left";
-            }
         }
-
-        // ── Ana döngü (Zaman Denetleyicisi Eklendi) ────────────────────
-        function loop(timestamp) {
-            if (!timestamp) timestamp = performance.now();
-            
-            // 144Hz referans alınarak dt (zaman farkı) hesaplanır
-            let dt = (timestamp - lastTime) / 6.944; 
-            lastTime = timestamp;
-
-            
-            if (dt > 3) dt = 3; 
-
-            update(dt);
-            draw();
-            animId = requestAnimationFrame(loop);
+        function ciz(dt) {
+            const s = durum === 'bitti' ? Math.max(0, 1 - (performance.now() - olum) / 300) * 6 : 0;
+            ctx.save(); if (s && !OYUN.AZ) ctx.translate((Math.random() - .5) * s, (Math.random() - .5) * s);
+            ctx.drawImage(gok, 0, 0, CW, CH); kaydir(bulut, .06, 60, 170);
+            katmanlar.forEach(k => kaydir(k[0], k[1], 0, CH));
+            sutun.forEach(sutunCiz);
+            for (let x = -(yol % 48); x < CW; x += 48) ctx.drawImage(toprak, x, ZEMIN, 48.5, 44);
+            parca.ciz(ctx, dt); kusCiz();
+            if (durum === 'oyun') { ctx.font = "700 46px -apple-system, 'SF Pro Display', Inter, sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = '#2a0f3e'; ctx.strokeText(score, CW / 2, 54); ctx.fillStyle = '#fff'; ctx.fillText(score, CW / 2, 54); }
+            if (flas > 0) { ctx.fillStyle = 'rgba(255,255,255,' + flas * .7 + ')'; ctx.fillRect(-9, -9, CW + 18, CH + 18); flas -= dt * 5; }
+            ctx.restore();
         }
-
-        // ── Başlat ───────────────────────────────────────────────────
-        init();
+        requestAnimationFrame(function f(z) {
+            const ms = son ? Math.max(0, Math.min(21, z - son)) : 0; son = z;
+            ilerle(ms / 6.944);                                    // hız ekranın yenileme hızından bağımsız (144 Hz referans)
+            ciz(ms / 1000); requestAnimationFrame(f);
+        });
     </script>
 </body>
 </html>

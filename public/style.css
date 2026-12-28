@@ -1,103 +1,51 @@
 /* ============================================================
-   RİZOGRAF TEMASI — aydınlık (varsayılan) ve gece
-   İki mürekkep: mavi (metin ve vurgu) + kırmızı (ikinci baskı).
-   Düz yüzeyler, keskin köşeler, kaydırılmış sert gölgeler.
+   ORTAK STİL
+   Arayüz nötr gridir; renk projelerin görsellerinden gelir.
    Renkler YALNIZCA aşağıdaki değişkenlerden gelir; sayfalar da
    bu değişkenleri kullanır. Temayı değiştirmek için burası yeter.
    ============================================================ */
 
 :root {
-    /* Kağıt */
-    --zemin:        #f2ede3;
-    --zemin-panel:  #f8f4eb;
-    --zemin-koyu:   #e8e1d2;
-    --zemin-satir:  #ece6d9;
+    --zemin:        #0a0b0d;
+    --zemin-panel:  #131417;
+    --zemin-koyu:   #050607;
+    --zemin-satir:  #1a1c20;
 
-    /* Mürekkep (metin) */
-    --murekkep:       #1d2a5a;
-    --murekkep-orta:  #44507c;
-    --murekkep-silik: #5f6585;
+    --murekkep:       #ffffff;
+    --murekkep-orta:  #c3c5ca;
+    --murekkep-silik: #92959c;
 
-    /* Mavi mürekkep: vurgu, kenar, dolgu */
-    --vurgu:        #2b4ea8;
-    --vurgu-parlak: #1f3c8a;
-    --vurgu-koyu:   #2b4ea8;   /* dolgulu düğmelerin zemini */
-    --dolgu-metin:  #f8f4eb;   /* dolgulu düğmelerin yazısı */
+    --vurgu:        #5c9dff;   /* bağlantı, sayı, etkin çizgi */
+    --vurgu-parlak: #93beff;
+    --vurgu-koyu:   #ffffff;   /* dolgulu düğmelerin zemini */
+    --dolgu-metin:  #0a0b0d;   /* dolgulu düğmelerin yazısı */
+    --secili:       #262930;   /* seçili satır */
 
-    /* Kırmızı mürekkep: ikinci baskı (gölge, kayık başlık, çizgi) */
-    --ikinci:       #ff4f3f;
-    --golge:        rgba(255, 79, 63, 0.55);
+    --ikinci:       #ff6a3d;   /* ikinci renk */
 
-    /* Durum renkleri (sayaçlar, uyarılar): açık kağıtta okunacak koyulukta */
-    --basari:       #2a6e42;
-    --uyari:        #8f5c06;
-    --tehlike:      #c4321f;
-    --basari-rgb:   42, 110, 66;
-    --uyari-rgb:    143, 92, 6;
-    --tehlike-rgb:  196, 50, 31;
+    --basari:       #4fc97a;
+    --uyari:        #f0b43c;
+    --tehlike:      #ff7a66;
+    --basari-rgb:   79, 201, 122;
+    --uyari-rgb:    240, 180, 60;
+    --tehlike-rgb:  255, 122, 102;
 
-    /* Kenar ve çizgi tonları */
-    --kenar:        #d6cdbb;
-    --kenar-guclu:  #c4b9a3;
-    --cizgi:        rgba(29, 42, 90, 0.14);
-    --cizgi-guclu:  rgba(29, 42, 90, 0.30);
+    --kenar:        #282b31;
+    --kenar-guclu:  #3c4048;
+    --cizgi:        rgba(255, 255, 255, 0.10);
+    --cizgi-guclu:  rgba(255, 255, 255, 0.20);
 
     /* Saydamlıklı kullanım için renk kanalları: rgba(var(--x-rgb), .2) */
-    --vurgu-rgb:       43, 78, 168;
-    --murekkep-rgb:    29, 42, 90;
-    --zemin-panel-rgb: 248, 244, 235;
-    --zemin-koyu-rgb:  232, 225, 210;
-    --zemin-satir-rgb: 236, 230, 217;
-    --ikinci-rgb:      255, 79, 63;
+    --vurgu-rgb:       92, 157, 255;
+    --murekkep-rgb:    255, 255, 255;
+    --zemin-panel-rgb: 19, 20, 23;
+    --zemin-koyu-rgb:  5, 6, 7;
+    --zemin-satir-rgb: 26, 28, 32;
+    --ikinci-rgb:      255, 106, 61;
 
-    /* Baskı grenı yoğunluğu */
-    --gren: 0.07;
-
-    --yazi: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    /* Apple cihazlarda sistemdeki SF Pro, diğerlerinde ona en yakın açık yazı tipi Inter */
+    --yazi: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif;
     --kose: 0px;
-
-    color-scheme: light;
-}
-
-/* Gece: aynı iki mürekkep, koyu kağıda basılmış gibi */
-:root[data-tema="gece"] {
-    --zemin:        #14161e;
-    --zemin-panel:  #1b1e29;
-    --zemin-koyu:   #0f1117;
-    --zemin-satir:  #1f2330;
-
-    --murekkep:       #ece5d6;
-    --murekkep-orta:  #b5ae9f;
-    --murekkep-silik: #8a867c;
-
-    --vurgu:        #7f9cf0;
-    --vurgu-parlak: #a6bcf6;
-    --vurgu-koyu:   #3a5bc7;
-    --dolgu-metin:  #f2ede3;
-
-    --ikinci:       #ff6a52;
-    --golge:        rgba(255, 106, 82, 0.5);
-
-    --basari:       #7fbf8f;
-    --uyari:        #e0b04a;
-    --tehlike:      #ff8a75;
-    --basari-rgb:   127, 191, 143;
-    --uyari-rgb:    224, 176, 74;
-    --tehlike-rgb:  255, 138, 117;
-
-    --kenar:        #2a2e3d;
-    --kenar-guclu:  #383d51;
-    --cizgi:        rgba(236, 229, 214, 0.13);
-    --cizgi-guclu:  rgba(236, 229, 214, 0.28);
-
-    --vurgu-rgb:       127, 156, 240;
-    --murekkep-rgb:    236, 229, 214;
-    --zemin-panel-rgb: 27, 30, 41;
-    --zemin-koyu-rgb:  15, 17, 23;
-    --zemin-satir-rgb: 31, 35, 48;
-    --ikinci-rgb:      255, 106, 82;
-
-    --gren: 0.05;
 
     color-scheme: dark;
 }
@@ -141,7 +89,7 @@ body, html {
 ::selection { background: var(--vurgu-koyu); color: var(--dolgu-metin); }
 
 /* ============================================================
-   ZEMİN — kağıt ve baskı greni
+   ZEMİN
    ============================================================ */
 .background-wrapper {
     width: 100%;
@@ -151,22 +99,6 @@ body, html {
     overflow: hidden;
 }
 
-/* Rizograf greni: iki kaydırılmış nokta katmanı */
-.background-wrapper::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: var(--gren);
-    background-image:
-        radial-gradient(var(--murekkep) 0.7px, transparent 0.9px),
-        radial-gradient(var(--ikinci) 0.6px, transparent 0.8px);
-    background-size: 4px 4px, 5px 5px;
-    background-position: 0 0, 2px 1px;
-}
-
-/* İçerik grenin üstünde kalsın */
 .top-header {
     position: relative;
     z-index: 100;
@@ -185,7 +117,7 @@ body, html {
     align-items: center;
     padding: 18px 40px;
     background: var(--zemin-koyu);
-    border-bottom: 2px solid var(--vurgu);
+    border-bottom: 1px solid var(--cizgi-guclu);
 }
 
 .nav-menu {
@@ -207,7 +139,7 @@ body, html {
     text-transform: uppercase;
     padding: 10px 16px;
     background: transparent;
-    border: 1.5px solid rgba(var(--vurgu-rgb), 0.45);
+    border: 1px solid rgba(var(--vurgu-rgb), 0.45);
     border-radius: 0;
     transition: color .15s, border-color .15s, background .15s, box-shadow .15s, transform .15s;
 }
@@ -218,8 +150,6 @@ body, html {
     color: var(--dolgu-metin);
     background: var(--vurgu-koyu);
     border-color: var(--vurgu-koyu);
-    box-shadow: 3px 3px 0 var(--ikinci);
-    transform: translate(-1px, -1px);
 }
 
 /* --- Açılır menü --- */
@@ -246,9 +176,8 @@ body, html {
     position: absolute;
     background-color: var(--zemin-panel);
     min-width: 250px;
-    border: 1.5px solid var(--vurgu);
+    border: 1px solid var(--cizgi-guclu);
     border-radius: 0;
-    box-shadow: 5px 5px 0 var(--golge);
     z-index: 1000;
     top: 100%;
     left: 50%;
@@ -335,34 +264,6 @@ body, html {
     top: 1px;
 }
 
-/* Gece / gündüz düğmesi */
-.tema-dugme {
-    width: 38px;
-    height: 38px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    color: var(--vurgu);
-    border: 1.5px solid rgba(var(--vurgu-rgb), 0.45);
-    border-radius: 0;
-    font-size: 0.95rem;
-    cursor: pointer;
-    transition: color .15s, background .15s, border-color .15s, box-shadow .15s, transform .15s;
-}
-
-.tema-dugme:hover {
-    color: var(--dolgu-metin);
-    background: var(--vurgu-koyu);
-    border-color: var(--vurgu-koyu);
-    box-shadow: 3px 3px 0 var(--ikinci);
-    transform: translate(-1px, -1px);
-}
-
-.tema-dugme:focus-visible {
-    outline: 2px solid var(--ikinci);
-    outline-offset: 2px;
-}
 
 /* ============================================================
    HERO
@@ -385,7 +286,6 @@ body, html {
     line-height: 1.05;
     margin-bottom: 14px;
     color: var(--vurgu);
-    text-shadow: 0.06em 0.06em 0 var(--ikinci);
 }
 
 .hero-text p {
@@ -446,9 +346,8 @@ body, html {
     letter-spacing: -0.3px;
     text-transform: uppercase;
     color: var(--vurgu);
-    text-shadow: 0.06em 0.06em 0 var(--ikinci);
     padding-bottom: 14px;
-    border-bottom: 2px solid var(--vurgu);
+    border-bottom: 1px solid var(--cizgi-guclu);
 }
 
 /* ============================================================
@@ -475,8 +374,7 @@ body, html {
     background: var(--zemin-panel);
     padding: 22px;
     border-radius: 0;
-    border: 1.5px solid var(--vurgu);
-    box-shadow: 5px 5px 0 var(--golge);
+    border: 1px solid var(--cizgi-guclu);
 }
 
 .detail-box h3 {
@@ -487,7 +385,7 @@ body, html {
     text-transform: uppercase;
     margin-bottom: 16px;
     padding-bottom: 10px;
-    border-bottom: 1.5px solid var(--cizgi-guclu);
+    border-bottom: 1px solid var(--cizgi-guclu);
     display: flex;
     align-items: center;
     gap: 9px;
@@ -500,7 +398,7 @@ body, html {
     margin-bottom: 13px;
     font-size: 0.86rem;
     color: var(--murekkep-orta);
-    border-left: 3px solid var(--ikinci);
+    border-left: 1px solid var(--cizgi-guclu);
     padding-left: 12px;
     border-radius: 0;
     line-height: 1.65;
@@ -528,7 +426,7 @@ body, html {
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    border: 1.5px solid rgba(var(--vurgu-rgb), 0.45);
+    border: 1px solid rgba(var(--vurgu-rgb), 0.45);
 }
 
 /* ============================================================
@@ -544,20 +442,17 @@ body, html {
 .project-card {
     position: relative;
     background: var(--zemin-panel);
-    border: 1.5px solid var(--vurgu);
+    border: 1px solid var(--cizgi-guclu);
     border-radius: 0;
     padding: 22px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 5px 5px 0 var(--golge);
     transition: transform .15s ease, box-shadow .15s ease;
 }
 
 /* Basılınca kart yerine oturur, ikinci baskı belirginleşir */
 .project-card:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 7px 7px 0 var(--ikinci);
 }
 
 .project-header {
@@ -566,7 +461,7 @@ body, html {
     align-items: center;
     margin-bottom: 16px;
     padding-bottom: 12px;
-    border-bottom: 1.5px solid var(--cizgi-guclu);
+    border-bottom: 1px solid var(--cizgi-guclu);
 }
 
 .folder-icon {
@@ -603,7 +498,7 @@ body, html {
     display: flex;
     align-items: center;
     padding-top: 12px;
-    border-top: 1.5px solid var(--cizgi-guclu);
+    border-top: 1px solid var(--cizgi-guclu);
 }
 
 .language-tag {
@@ -633,9 +528,6 @@ body, html {
    ============================================================ */
 @media (max-width: 768px) {
     body, html { overflow-y: auto; }
-
-    /* Mobilde gren kapalı: performans */
-    .background-wrapper::before { display: none; }
 
     .top-header {
         flex-direction: column;
@@ -681,7 +573,7 @@ body, html {
     }
 
     .detail-box,
-    .project-card { box-shadow: 4px 4px 0 var(--golge); }
+    .project-card { }
 
     .projects-grid { grid-template-columns: 1fr; }
 
@@ -689,3 +581,138 @@ body, html {
 
     .contact-details p { font-size: 0.78rem; }
 }
+
+
+/* ============================================================
+   UYGULAMA DÜZENİ — yan menü + içerik (Projeler, Hakkımda)
+   ============================================================ */
+.uygulama { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 26px; align-items: start; }
+.yan-menu { display: flex; flex-direction: column; gap: 3px; position: sticky; top: 0; }
+.yan-menu button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-align: left;
+    color: var(--murekkep);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: background .14s, color .14s;
+}
+.yan-menu button i { width: 18px; text-align: center; font-size: .85em; color: var(--murekkep-silik); }
+.yan-menu button .adet { margin-left: auto; font-size: 0.78rem; color: var(--murekkep-silik); font-variant-numeric: tabular-nums; }
+.yan-menu button:hover { background: var(--zemin-koyu); }
+.yan-menu button[aria-pressed="true"],
+.yan-menu button[aria-selected="true"] { background: var(--secili); font-weight: 600; }
+.yan-menu button[aria-pressed="true"] :is(i, .adet),
+.yan-menu button[aria-selected="true"] i { color: inherit; }
+.yan-menu button:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+    .uygulama { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .yan-menu { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; }
+    .yan-menu button { border: 1px solid var(--cizgi-guclu); min-height: 42px; gap: 8px; }
+    .yan-menu button .adet { margin-left: 2px; }
+}
+
+/* ============================================================
+   MASAÜSTÜ PENCERESİ İÇİNDE (pencere.js 'pencerede' sınıfını ekler)
+   Menü ve sayfa başlığı pencerenin kendisinde olduğu için gizlenir,
+   içerik ortada yüzmek yerine pencereyi doldurur.
+   ============================================================ */
+.pencerede .top-header { display: none; }
+.pencerede .background-wrapper { overflow: visible; }
+
+.pencerede .content-container {
+    position: relative;
+    top: 0;
+    left: 0;
+    transform: none;
+    width: 100%;
+    max-width: 1180px !important;
+    max-height: none;
+    margin: 0 auto;
+    padding: 22px 24px 28px !important;
+    overflow: visible !important;
+}
+/* Başlık pencere çubuğunda yazıyor; ekran okuyucu için sayfada kalır */
+.pencerede .page-title,
+.pencerede .game-title,
+.pencerede .contact-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Oyunlar: skor üstte ince bir şerit, oyun alanı pencereyle büyür */
+.pencerede .score-panel,
+.pencerede .score-board { gap: 0; margin: 0 0 12px; width: auto; align-self: center; border: 1px solid var(--cizgi-guclu); }
+.pencerede .score-box { background: transparent; border: 0; border-radius: 0; padding: 6px 22px; min-width: 104px; }
+.pencerede .score-box + .score-box { border-left: 1px solid var(--cizgi-guclu); }
+.pencerede :is(.score-box-label, .score-title) { font-size: 0.74rem; font-weight: 500; letter-spacing: 0; text-transform: none; margin: 0; color: var(--murekkep-silik); }
+.pencerede :is(.score-box-value, .score-value) { font-size: 1.3rem; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.pencerede .game-hint { font-size: 0.78rem; font-weight: 400; margin-top: 10px; }
+.pencerede .game-wrapper { margin-top: 0; padding: 18px 20px 20px; }
+.pencerede a.back-btn { display: none; }
+
+/* Telefonda dokunma, bilgisayarda klavye: diğerinin düğmesi ve ipucu görünmesin */
+.game-hint .klavye { display: none; }
+@media (hover: hover) and (pointer: fine) {
+    .game-hint .klavye { display: inline; }
+    .game-hint .dokunma { display: none; }
+    .pencerede :is(.dpad, .mobile-controls) { display: none; }
+}
+
+@media (max-width: 640px) {
+    .pencerede .content-container { padding: 16px 16px 24px !important; }
+}
+
+/* Pencere içeriği açılırken hafifçe yerine oturur */
+@media (prefers-reduced-motion: no-preference) {
+    .pencerede .content-container > * { animation: icerikGel .42s cubic-bezier(.2, .9, .25, 1) .06s backwards; }
+    .pencerede .content-container > .modal { animation: none; }
+}
+@keyframes icerikGel { from { opacity: 0; transform: translateY(12px); } }
+
+/* ---- Pencere içinde sade yazı: aralıklı büyük harf, yuvarlak köşe ve parlama yok ---- */
+.pencerede :is(button, input, select, textarea, canvas, table, div, span) { border-radius: 0 !important; }
+.pencerede .content-container :is(button, label, h2, h3, div, span, p),
+.pencerede .game-wrapper :is(button, div, p) { letter-spacing: normal; }
+.pencerede :is(.oyun-baslik) { display: none; }
+.pencerede :is(.btn-calc, .btn-guess, .gonder-btn, .brm, .et) { text-transform: none; }
+
+.pencerede .game-hint { margin-top: 18px; font-size: 0.85rem; color: var(--murekkep-orta); }
+
+/* Ana eylem düğmeleri tek tip */
+.pencerede :is(.difficulty-btn, .start-btn, .btn-restart, .btn-calc, .btn-guess, .gonder-btn, .btn-download) { font-weight: 700; }
+.pencerede .difficulty-btn { background: transparent; color: var(--murekkep); border: 1px solid var(--cizgi-guclu); font-size: 1.05rem; font-weight: 600; padding: 15px 24px; transition: background .18s, border-color .18s; }
+.pencerede .difficulty-btn:hover:not(:disabled) { background: var(--secili); color: var(--murekkep); border-color: var(--murekkep-silik); transform: none; }
+.pencerede :is(button, a):hover { transform: none; }
+.pencerede :is(button, input, select, textarea, div):not(.flag-container) { box-shadow: none; }
+
+/* Başlangıç ekranları pencerenin ortasında dursun */
+.pencerede #start-screen { max-width: 360px; min-height: calc(100vh - 50px); margin: 0 auto; justify-content: center; }
+
+/* Alçak pencere (küçük dizüstü): kenar boşlukları kısılır, oyun kaydırmadan sığar */
+@media (max-height: 580px) and (min-width: 401px) {
+    .pencerede .content-container { padding-top: 12px !important; padding-bottom: 14px !important; }
+    .pencerede .game-wrapper { padding-top: 12px; padding-bottom: 12px; }
+    .pencerede :is(.score-panel, .score-board) { margin-bottom: 8px; }
+    .pencerede .oyun-ipucu { display: none; }
+}
+
+/* Çizgi simgeler (simgeler.svg) */
+.ik { width: 1.25em; height: 1.25em; flex: none; display: block; }
+
+/* iPhone, yazısı 16 pikselden küçük kutulara dokununca sayfayı yakınlaştırmasın */
+@media (pointer: coarse) { input, select, textarea { font-size: max(16px, 1em) !important; } }

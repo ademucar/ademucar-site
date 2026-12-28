@@ -4,16 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>İletişim | Adem Uçar</title>
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content="Adem Uçar'a e-posta, LinkedIn, GitHub veya Instagram üzerinden ulaş.">
+    <link rel="canonical" href="https://www.ademucar.com.tr/iletisim">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Adem Uçar">
+    <meta property="og:title" content="İletişim | Adem Uçar">
+    <meta property="og:description" content="Adem Uçar'a e-posta, LinkedIn, GitHub veya Instagram üzerinden ulaş.">
+    <meta property="og:url" content="https://www.ademucar.com.tr/iletisim">
+    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=1">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#f2ede3" />
-    <link rel="stylesheet" href="style.css?v=11">
-    <script src="tema.js?v=1"></script>
+    <meta name="theme-color" content="#0a0b0d" />
+    <link rel="stylesheet" href="style.css?v=13">
+    <script src="pencere.js?v=1"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
+    <style>
+        .posta { max-width: 680px; display: flex; flex-direction: column; }
+        .pencerede .posta { max-width: none !important; min-height: 100vh; padding: 6px 0 0 !important; }
+        .posta .satir { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 22px; border-bottom: 1.5px solid var(--cizgi-guclu); }
+        .posta .et { width: 44px; font-size: 0.88rem; color: var(--murekkep-silik); }
+        .posta .adres { flex: 1; min-width: 0; font-weight: 700; color: var(--vurgu); overflow-wrap: anywhere; }
+        .posta input { flex: 1; min-width: 0; height: 50px; font-size: 1rem; color: var(--murekkep); background: transparent; border: 0; outline: none; }
+        .posta .satir:focus-within { border-bottom-color: var(--vurgu); }
+        .posta textarea { flex: 1; min-height: 200px; padding: 20px 22px; font-size: 1rem; line-height: 1.7; color: var(--murekkep); background: var(--zemin-panel); border: 0; border-bottom: 1.5px solid var(--cizgi-guclu); outline: none; resize: none; }
+        .posta textarea:focus { background: var(--zemin-satir); }
+        .posta ::placeholder { color: var(--murekkep-silik); opacity: 1; }
+        .posta .gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        .posta .kopyala { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; font-size: 0.84rem; font-weight: 500; color: var(--vurgu); background: transparent; border: 1.5px solid rgba(var(--vurgu-rgb), .45); cursor: pointer; transition: background .15s, color .15s; }
+        @media (max-width: 480px) {   /* adres tek satırda kalsın diye düğme simgeye iner, kopyalayınca yazısı çıkar */
+            .posta .satir { gap: 10px; padding: 0 16px; } .posta .et { width: 38px; }
+            .posta .adres { font-size: min(.95rem, 4.2vw); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .posta .kopyala { min-width: 44px; height: 40px; justify-content: center; } .posta .kopyala span:not(.oldu) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        }
+        .posta .kopyala:hover { background: var(--vurgu-koyu); color: var(--dolgu-metin); }
+        .posta .alt { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 22px 20px; }
+        .posta .alt a { font-size: 0.88rem; font-weight: 500; color: var(--vurgu); }
+        .posta .alt .ana { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px; font-weight: 700; text-decoration: none; background: var(--vurgu-koyu); color: var(--dolgu-metin); transition: transform .12s, box-shadow .12s; }
+        .posta .alt .ana:hover {  }
+        .posta .kanallar { display: flex; gap: 4px; margin-left: auto; }
+        .posta .kanallar a { width: 40px; height: 40px; display: grid; place-items: center; font-size: 1.05rem; color: var(--murekkep-orta); text-decoration: none; }
+        .posta .kanallar a:hover { color: var(--ikinci); }
+        .posta :is(a, button):focus-visible { outline: 2px solid var(--ikinci); outline-offset: 2px; }
+    </style>
 </head>
 <body>
 
@@ -55,17 +95,56 @@
                 <a href="https://github.com/ademucar" target="_blank"><i class="fab fa-github"></i></a>
                 <a href="https://medium.com/@ademucarr" target="_blank" aria-label="Medium" class="medium-link">M</a>
                 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ucaradem317@gmail.com" target="_blank" rel="noopener" aria-label="E-posta gönder"><i class="far fa-envelope"></i></a>
-                <button type="button" class="tema-dugme" id="temaDugme" aria-label="Gece moduna geç" title="Gece moduna geç"><i class="fas fa-moon" aria-hidden="true"></i></button>
             </div>
         </header>
 
-        <div class="hero-text">
-            <h1 class="contact-title">İLETİŞİM</h1>
-            <div class="contact-details">
-                <p>E-posta: <span class="contact-data">ucaradem317@gmail.com</span></p>
+        <div class="content-container posta">
+            <h1 class="contact-title">İletişim</h1>
+            <div class="satir">
+                <span class="et">Kime</span>
+                <span class="adres" id="adres">ucaradem317@gmail.com</span>
+                <button type="button" class="kopyala" id="kopyala"><i class="far fa-copy" aria-hidden="true"></i><span aria-live="polite">Kopyala</span></button>
+            </div>
+            <div class="satir">
+                <label class="et" for="konu">Konu</label>
+                <input type="text" id="konu" autocomplete="off" placeholder="Ne hakkında yazıyorsun?">
+            </div>
+            <label class="gizli" for="mesaj">Mesaj</label>
+            <textarea id="mesaj" placeholder="Mesajını buraya yaz. Gmail'de aç dediğinde taslak olarak hazır gelir, göndermeden önce bir kez daha bakabilirsin."></textarea>
+            <div class="alt">
+                <a class="ana" id="gmail" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ucaradem317@gmail.com"><i class="fas fa-paper-plane" aria-hidden="true"></i>Gmail'de aç</a>
+                <a id="mailto" target="_top" href="mailto:ucaradem317@gmail.com">E-posta uygulamasında aç</a>
+                <span class="kanallar">
+                    <a href="https://www.linkedin.com/in/adem-u%C3%A7ar-39501731a/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com/ademucar" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.instagram.com/ademucarr_/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+                </span>
             </div>
         </div>
     </div>
 
+    <script>
+        (function () {
+            var ADRES = 'ucaradem317@gmail.com';
+            var konu = document.getElementById('konu'), mesaj = document.getElementById('mesaj');
+
+            // Yazılanlar bağlantılara taşınır; site hiçbir şeyi kaydetmez ya da göndermez
+            function guncelle() {
+                var k = encodeURIComponent(konu.value), m = encodeURIComponent(mesaj.value);
+                document.getElementById('gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + ADRES + '&su=' + k + '&body=' + m;
+                document.getElementById('mailto').href = 'mailto:' + ADRES + '?subject=' + k + '&body=' + m;
+            }
+            konu.addEventListener('input', guncelle);
+            mesaj.addEventListener('input', guncelle);
+
+            document.getElementById('kopyala').addEventListener('click', function () {
+                var yazi = this.querySelector('span');
+                function bildir(t) { yazi.textContent = t; yazi.className = 'oldu'; setTimeout(function () { yazi.textContent = 'Kopyala'; yazi.className = ''; }, 1800); }
+                function sec() { getSelection().selectAllChildren(document.getElementById('adres')); bildir('Seçildi'); }
+                if (navigator.clipboard) navigator.clipboard.writeText(ADRES).then(function () { bildir('Kopyalandı'); }, sec);
+                else sec();
+            });
+        })();
+    </script>
 </body>
 </html>
