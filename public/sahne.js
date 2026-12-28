@@ -8,10 +8,13 @@
 var SAHNE = (function () {
     var AZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var DAR = matchMedia('(max-width: 760px), (max-width: 900px) and (orientation: portrait)');
+    // Telefon ve tablet: arka plan bir kez çizilip resim gibi durur (küp ve ağ yok), yalnızca halka çizilir;
+    // halka durunca çizim de tamamen durur
+    var HAFIF = matchMedia('(max-width: 760px), (max-width: 900px) and (orientation: portrait), (orientation: landscape) and (max-height: 460px), (hover: none) and (pointer: coarse)');
     var YATAY = matchMedia('(orientation: landscape) and (max-height: 460px)');   // simgeler solda yalnız burada
     var YAZI = "-apple-system, 'SF Pro Display', Inter, sans-serif";
     var UZAK = 4.1;                       // kameranın halka merkezine uzaklığı (yarıçap = 1)
-    var kap, tuval, gl, W = 1, H = 1, F = 1, egim = .33, kay = 0;
+    var kap, tuval, arka, gl, W = 1, H = 1, F = 1, egim = .33, kay = 0;
     var projeler = [], n = 0, adim = 1, yari = .3, boy = .37, on = -1, secince, acinca;
     var aci = 0, hedef = 0, suru = 0, gecen = 0, kare = 0, once = 0, etkin = false, durdu = false, bekle = false, sayac = 0, akis = 3.2;   // akis: halkanın dönüş çabukluğu
     var bak = { x: 0, y: 0, hx: 0, hy: 0 }, ustunde = -1, kalkis = [], dugme = [];
@@ -297,9 +300,9 @@ var SAHNE = (function () {
         return new Float32Array(v);
     }
 
-    function arkaCiz() {
+    function arkaCiz(durgun) {
         // Halkanın dönüşü ve fare bakışı çevirir; her şey uzaklığına göre farklı kayar
-        var yan = .10 * Math.sin(gecen * .01 - aci * .2) + bak.x * .7, dik = bak.y * .6, k = .82, gx = W > H ? k : Math.max(.5, k * W / H), gy = gx * H / W;
+        var yan = durgun ? 0 : .10 * Math.sin(gecen * .01 - aci * .2) + bak.x * .7, dik = bak.y * .6, k = .82, gx = W > H ? k : Math.max(.5, k * W / H), gy = gx * H / W;
         function hazirla(p, d) {
             gl.useProgram(p.q); gl.bindVertexArray(d);
             gl.uniform4f(p.v, yan, dik, gx, gy); gl.uniform1f(p.g, giris);
@@ -309,19 +312,33 @@ var SAHNE = (function () {
         }
         hazirla(zeminP, kareV); gl.disable(gl.BLEND); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.enable(gl.BLEND);
         hazirla(yuzeyP, yuzeyV); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        if (n) altlik();
-        hazirla(telP, telV);
-        gl.uniform3f(telP.e, W, H, 2);
-        gl.bindBuffer(gl.ARRAY_BUFFER, telB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, teller(gx, gy, yan));
-        gl.drawArrays(gl.TRIANGLES, 0, (TEL_SAYI - 19) * 6);
-        gl.uniform3f(telP.e, W, H, 6);                          // düğümler: kısa ve kalın
-        gl.drawArrays(gl.TRIANGLES, (TEL_SAYI - 19) * 6, 19 * 6);
+        if (!durgun) {
+            if (n) altlik();
+            hazirla(telP, telV);
+            gl.uniform3f(telP.e, W, H, 2);
+            gl.bindBuffer(gl.ARRAY_BUFFER, telB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, teller(gx, gy, yan));
+            gl.drawArrays(gl.TRIANGLES, 0, (TEL_SAYI - 19) * 6);
+            gl.uniform3f(telP.e, W, H, 6);                          // düğümler: kısa ve kalın
+            gl.drawArrays(gl.TRIANGLES, (TEL_SAYI - 19) * 6, 19 * 6);
+        }
         hazirla(yaziP, yaziV); gl.bindTexture(gl.TEXTURE_2D, yaziD); gl.drawArrays(gl.TRIANGLES, 0, yaziN);
         gl.useProgram(tozP.q); gl.bindVertexArray(tozV);
         gl.uniform4f(tozP.b, yan, dik, gx, gy); gl.uniform4fv(tozP.h, halka);
         gl.bindTexture(gl.TEXTURE_2D, sembolD);
         gl.uniform3f(tozP.s, tuval.width / W, giris, gecen);
         gl.drawArrays(gl.POINTS, 0, TOZ);
+    }
+    // Hafif kipte arka planın fotoğrafı: halkanın altındaki ikinci tuvalde durur
+    function arkaFoto() {
+        if (!HAFIF.matches) { if (arka) { arka.remove(); arka = null; } return; }
+        if (!arka) { arka = document.createElement('canvas'); arka.className = 'sahne-arka'; arka.setAttribute('aria-hidden', 'true'); kap.insertBefore(arka, tuval); }
+        arka.width = tuval.width; arka.height = tuval.height;
+        var g = giris;
+        giris = 1;
+        gl.viewport(0, 0, tuval.width, tuval.height); gl.clear(gl.COLOR_BUFFER_BIT);
+        arkaCiz(true);
+        arka.getContext('2d').drawImage(tuval, 0, 0);
+        giris = g;
     }
     // Bağlı dokuya mipmap ve eğik bakışta netlik
     function dokuAyar() {
@@ -353,9 +370,13 @@ var SAHNE = (function () {
     }
     // Kart yüzü: görsel + alttan koyulaşan zemin + ad
     function doku(pr) {
-        var c = document.createElement('canvas'), x = c.getContext('2d'), G = 1120, Y = 700;
-        c.width = G; c.height = Y;
+        var c = document.createElement('canvas'), x = c.getContext('2d'), G = 1120, Y = 700, o = HAFIF.matches ? .7 : 1;
+        c.width = G * o; c.height = Y * o;
+        x.scale(o, o);
         pr.doku = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, pr.doku);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([14, 19, 38, 255]));
+        dokuAyar();
         function yaz(resim) {
             x.fillStyle = '#111317'; x.fillRect(0, 0, G, Y);
             if (resim) x.drawImage(resim, 0, 0, G, Y);
@@ -372,13 +393,18 @@ var SAHNE = (function () {
             gl.bindTexture(gl.TEXTURE_2D, pr.doku);
             gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
             dokuAyar();
-            if (!kare) ciz();
+            tazele();
         }
-        yaz(null);
-        var r = pr.resim ? new Image() : null;
-        if (r) { r.onload = function () { yaz(r); }; r.src = pr.resim; }
-        document.fonts.load('600 60px Inter').then(function () { yaz(r && r.complete && r.naturalWidth ? r : null); });
+        if (!HAFIF.matches) yaz(null);
+        var resim = pr.resim ? new Image() : null, hazir = Promise.resolve(null);
+        if (resim) { resim.src = pr.resim; hazir = resim.decode().then(function () { return resim; }, function () { return null; }); }
+        var yazi = Promise.race([document.fonts.load('600 60px Inter').catch(function () { }), new Promise(function (t) { setTimeout(t, 1500); })]);
+        Promise.all([hazir, yazi]).then(function (h) { sirala(function () { yaz(h[0]); }); });
     }
+
+    var sirada = [];
+    function sirala(is) { sirada.push(is); if (sirada.length === 1) requestAnimationFrame(siradaki); }
+    function siradaki() { sirada[0](); sirada.shift(); if (sirada.length) requestAnimationFrame(siradaki); }
 
     function mod(a, b) { return ((a % b) + b) % b; }
     function fark(a) { return mod(a + Math.PI, Math.PI * 2) - Math.PI; }
@@ -405,7 +431,8 @@ var SAHNE = (function () {
         egim = e1;
         var tepe = izdusum(Math.PI, boy / 2)[1], dip = izdusum(0, -boy / 2 - BOSLUK, 1.25)[1];
         halka = n ? [.5, 1 - (tepe + dip) / 2 / H, F * 1.16 / Math.sqrt(UZAK * UZAK - 1) / W, (dip - tepe) / 2 / H] : [.5, .5, .001, .001];
-        if (!kare) ciz();
+        arkaFoto();
+        if (!kare || arka) ciz();
     }
     function kamera(P) {
         gl.uniform4f(P.k, F * 2 / W, F * 2 / H, UZAK, kay);
@@ -486,7 +513,7 @@ var SAHNE = (function () {
         if (!gl) return;
         gl.viewport(0, 0, tuval.width, tuval.height);
         gl.clear(gl.COLOR_BUFFER_BIT);
-        arkaCiz();
+        if (!arka) arkaCiz(); else if (n) altlik();
         if (!n) return;
         kartlar(false);
         kartlar(true);
@@ -494,13 +521,12 @@ var SAHNE = (function () {
 
     function dongu(t) {
         kare = requestAnimationFrame(dongu);
-        if (DAR.matches && t - once < 30) return;                 // telefonda pil harcama
-        var ara = t - once, dt = Math.min(.05, ara / 1000);
+        var ara = Math.max(0, t - once), dt = Math.min(.05, ara / 1000);
         // Cihaz yetişemiyorsa çözünürlük kademe kademe iner (45 karenin ortalamasına bakılır)
         if (ara < 200) { sureT += ara; sureN++; }
-        if (sureN === 45) { if (sureT / 45 > (DAR.matches ? 48 : 28) && kalite > .6) { kalite *= .78; olc(); } sureT = sureN = 0; }
+        if (sureN === 45) { if (sureT / 45 > (HAFIF.matches ? 40 : 28) && kalite > .6) { kalite *= .78; olc(); } sureT = sureN = 0; }
         once = t;
-        gecen += dt * .35;                                        // arka plan ağır akar
+        if (!arka) gecen += dt * .35;                                        // arka plan ağır akar
         giris = Math.min(1, giris + Math.min(.5, ara / 1000) * 1.1);   // gerçek süreyle: yavaş cihaz karanlıkta beklemesin
         if (!suru) aci += (hedef - aci) * (1 - Math.exp(-dt * akis));
         bak.x += (bak.hx - bak.x) * (1 - Math.exp(-dt * 1.8));
@@ -508,7 +534,12 @@ var SAHNE = (function () {
         for (var i = 0; i < n; i++) kalkis[i] += ((i === ustunde ? 1 : 0) - kalkis[i]) * (1 - Math.exp(-dt * 9));
         ondeki();
         ciz();
+        if (arka && !suru && giris === 1 && Math.abs(hedef - aci) < .0006 && !kalkis.some(function (k, i) { return Math.abs((i === ustunde ? 1 : 0) - k) > .01; })) {
+            aci = hedef; cancelAnimationFrame(kare); kare = 0;    // hafif kip: hareket bitti, çizim de bitsin
+        }
     }
+    function uyan() { if (!kare) { once = performance.now(); kare = requestAnimationFrame(dongu); } }
+    function tazele() { if (kare) return; if (etkin && !AZ) uyan(); else { ondeki(); ciz(); } }
     function ondeki() {
         if (!n) return;
         var y = mod(Math.round(-aci / adim), n);
@@ -517,7 +548,7 @@ var SAHNE = (function () {
         dugme.forEach(function (d, j) { d.tabIndex = j === on ? 0 : -1; });
         secince(projeler[on]);
     }
-    function hemen() { if (AZ || !etkin) { aci = hedef; ondeki(); ciz(); } }
+    function hemen() { if (AZ || !etkin) { aci = hedef; ondeki(); ciz(); } else uyan(); }
     function git(kac) { hedef = (Math.round(hedef / adim) - kac) * adim; sayac = 0; akis = 3.2; hemen(); }
     function sira(i) { var f = mod(i - mod(Math.round(-hedef / adim), n), n); git(f > n / 2 ? f - n : f); }
 
@@ -540,7 +571,7 @@ var SAHNE = (function () {
             hiz = hiz * .6 + f / dt * .4;
             xs = e.clientX; son = e.timeStamp; sayac = 0;
             aci += f; hedef = aci;
-            if (!kare) { ondeki(); ciz(); }
+            tazele();
         });
         function birak(e) {
             if (x0 === undefined) return;
@@ -563,12 +594,14 @@ var SAHNE = (function () {
         kap.addEventListener('pointermove', function (e) {
             if (e.pointerType !== 'mouse' || suru) return;
             var k = konum(e);
+            var eski = ustunde;
             ustunde = altinda(k[0], k[1]);
+            if (ustunde !== eski) tazele();
             kap.style.cursor = ustunde >= 0 ? 'pointer' : '';
             bekle = ustunde >= 0;
-            if (!AZ) { bak.hx = -(k[0] / W - .5) * .035; bak.hy = (k[1] / H - .5) * .02; }
+            if (!AZ && !arka) { bak.hx = -(k[0] / W - .5) * .035; bak.hy = (k[1] / H - .5) * .02; }
         });
-        kap.addEventListener('pointerleave', function () { ustunde = -1; bekle = false; bak.hx = bak.hy = 0; });
+        kap.addEventListener('pointerleave', function () { ustunde = -1; bekle = false; bak.hx = bak.hy = 0; tazele(); });
         var birikim = 0, sonTeker = 0;
         kap.addEventListener('wheel', function (e) {
             if (e.ctrlKey) return;
@@ -590,7 +623,7 @@ var SAHNE = (function () {
         });
         // Kimse dokunmuyorsa arada bir, ağır ağır sıradaki proje öne gelir
         if (!AZ) setInterval(function () {
-            if (!etkin || bekle || durdu || document.hidden || x0 !== undefined || kap.querySelector(':focus-visible')) { sayac = 0; return; }
+            if (arka || !etkin || bekle || durdu || document.hidden || x0 !== undefined || kap.querySelector(':focus-visible')) { sayac = 0; return; }
             if (++sayac >= 14) { git(1); akis = 1.1; }
         }, 1000);
     }
@@ -650,7 +683,7 @@ var SAHNE = (function () {
             if (!gl || d === etkin) return;
             if (AZ) { ciz(); return; }
             etkin = d;
-            if (d) { once = performance.now(); kare = requestAnimationFrame(dongu); } else { cancelAnimationFrame(kare); kare = 0; }
+            if (d) uyan(); else { cancelAnimationFrame(kare); kare = 0; }
         },
         duraklat: function (d) { durdu = d; }
     };

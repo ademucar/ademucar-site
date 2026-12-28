@@ -12,6 +12,7 @@
 
     var AZ = matchMedia('(prefers-reduced-motion: reduce)');
     var DAR = matchMedia('(max-width: 760px), (max-width: 900px) and (orientation: portrait), (orientation: landscape) and (max-height: 460px)');   // telefon ve dik tablet
+    var HAFIF = matchMedia('(max-width: 760px), (max-width: 900px) and (orientation: portrait), (orientation: landscape) and (max-height: 460px), (hover: none) and (pointer: coarse)');   // telefon ve tablet: ağır efektler kapalı
     var EGRI = 'cubic-bezier(.22,.7,.2,1)';
     // Yerel basit sunucular uzantısız adresi tanımaz; Vercel tanır
     var UZANTI = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '.html' : '';
@@ -125,7 +126,7 @@
         var tam = { transform: 'none', opacity: 1 };
         p.el.style.willChange = 'transform';
         var an = p.el.animate(geri ? [tam, kucuk] : [kucuk, tam],
-            { duration: geri ? 220 : 420, easing: geri ? 'ease-in' : EGRI });
+            { duration: geri ? 200 : HAFIF.matches ? 300 : 420, easing: geri ? 'ease-in' : EGRI });
         function son() { p.el.style.willChange = ''; if (bitince) { bitince(); bitince = null; } }
         an.onfinish = an.oncancel = son;
         setTimeout(son, geri ? 290 : 500);   // sekme arkadayken bitiş olayı gelmeyebilir
@@ -204,6 +205,7 @@
     }
     function oynat(p, hedef, geri, bitince) {
         if (p.ucus) p.ucus();          // önceki hareket sürüyorsa hemen bitsin
+        if (HAFIF.matches) { ucur(p, hedef, geri, bitince); return; }   // telefonda tek parça, hafif büyüme
         var el = p.el, dolu = el.classList.contains('yuklendi');
         function son() { p.ucus = null; el.classList.remove('soluyor'); if (p.yuklu) el.classList.add('yuklendi'); if (bitince) bitince(); }
         el.classList.remove('yuklendi');

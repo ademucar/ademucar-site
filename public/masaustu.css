@@ -33,7 +33,8 @@ body.masaustu :focus-visible { outline: 2px solid var(--vurgu); outline-offset: 
 .vitrin { position: absolute; inset: 0; }
 .sahne { --alt: 176px; position: absolute; inset: 0; touch-action: pan-y; cursor: grab; }   /* --alt: Dock'a ve düzleme bırakılan yer */
 .sahne.tutulu { cursor: grabbing !important; }
-.sahne canvas { display: block; width: 100%; height: 100%; }
+.sahne canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.sahne-arka { opacity: 0; animation: gec .5s forwards; }
 .sahne:has(:focus-visible) { outline: 2px solid var(--vurgu); outline-offset: -3px; }
 .gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; padding: 0; }
 
@@ -293,6 +294,10 @@ body.masaustu .baslat-gruplar a:focus-visible { outline-offset: -2px; }
 #sagTik button { width: 100%; height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: var(--murekkep); font-size: .88rem; font-weight: 500; text-align: left; cursor: pointer; }
 #sagTik button:focus-visible { background: var(--secili); outline: none; }
 @media (hover: hover) { #sagTik button:hover { background: var(--secili); outline: none; } }
+
+/* Tablet: bulanık cam yerine düz renk (bulanıklık her karede yeniden hesaplanır) */
+@media (hover: none) and (pointer: coarse) { .menu-cubugu, .dock { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .menu-cubugu { background: #10172f; } }
 
 /* ============================================================
    TELEFON: halka üstte, simgeler altta, uygulamalar tam ekran.

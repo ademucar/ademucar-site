@@ -10,7 +10,7 @@ var OYUN = (function () {
     function kur(tuval, W, H, yenile) {
         var ctx = tuval.getContext('2d');
         function olc() {
-            var k = tuval.clientWidth ? Math.min(3, Math.max(1, tuval.clientWidth / W * (window.devicePixelRatio || 1))) : 2;
+            var k = tuval.clientWidth ? Math.min(2, Math.max(1, tuval.clientWidth / W * (window.devicePixelRatio || 1))) : 2;
             var g = Math.round(W * k), y = Math.round(H * k);
             if (tuval.width !== g || tuval.height !== y) { tuval.width = g; tuval.height = y; }
             ctx.setTransform(g / W, 0, 0, y / H, 0, 0);
