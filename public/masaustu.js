@@ -18,13 +18,20 @@
 
     /* ---------- Uygulama listesi ---------- */
     var uyg = {}, sira = [];
-    function ik(ad) { return '<svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#' + ad + '"/></svg>'; }
+    // Çizimi olan uygulama kendi simgesini, gerisi (proje pencereleri, bağlantılar) çizgi simgeyi alır
+    function ik(ad) {
+        if (SIMGE.varMi(ad)) return SIMGE.ciz(ad);
+        return cizgi(ad);
+    }
+    function cizgi(ad) { return '<svg class="ik" aria-hidden="true"><use href="/simgeler.svg?v=1#' + ad + '"/></svg>'; }
     document.querySelectorAll('#simgeler .simge, #klasorler .simge').forEach(function (a) {
         var b = a.dataset.boyut.split('x'), kl = a.closest('[data-klasor]');
-        a.draggable = false;
+        a.draggable = false;   // simgeler yerinden oynamaz
+        var k = a.querySelector('.karo');
+        k.innerHTML = ik(k.dataset.ikon);
         var u = {
             id: a.dataset.ac, ad: a.querySelector('.ad').textContent, simge: a, href: a.getAttribute('href'),
-            ikon: a.querySelector('use').getAttribute('href').split('#')[1],
+            ikon: k.dataset.ikon,
             grup: a.dataset.grup || (kl && kl.dataset.grup), klasor: kl && kl.dataset.klasor,
             g: +b[0], y: +b[1]
         };
@@ -42,15 +49,17 @@
         sira.forEach(function (u) {
             if (u.klasor !== id) return;
             var a = u.simge.cloneNode(true);
+            egil(a);
             a.addEventListener('click', function (e) {
                 if (e.ctrlKey || e.metaKey || e.shiftKey) return;
                 e.preventDefault();
-                ac(u.id, a);
+                ac(u.id, a.querySelector('.karo'));
             });
             g.appendChild(a);
         });
         govde.appendChild(g);
     }
+    uyg.araclar.klasorMu = uyg.oyunlar.klasorMu = true;
     uyg.araclar.kur = uyg.oyunlar.kur = function (govde) { klasorKur(govde, this.id); };
     function baglar(p, kutu) {
         kutu.textContent = '';
@@ -122,6 +131,76 @@
         an.onfinish = an.oncancel = son;
         setTimeout(son, geri ? 290 : 500);   // sekme arkadayken bitiş olayı gelmeyebilir
     }
+
+    /* Klasör penceresi Mac'teki gibi klasörün ağzından süzülerek çıkar, kapanınca aynı yoldan
+       geri çekilir. Pencere ince şeritlere bölünür; her şerit huninin o yerdeki enine sıkışır. */
+    function yumusak(t) { return t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t); }
+    function lamba(p, hedef, geri, bitince) {
+        var a = p.el.getBoundingClientRect(), b = hedef && hedef.getBoundingClientRect();
+        if (AZ.matches || document.hidden || !b || !b.width) { ucur(p, hedef, geri, bitince); return; }
+        // Hedef pencerenin hangi yanındaysa huni o yana daralır
+        var bx = b.left + b.width / 2, by = b.top + b.height / 2;
+        var yan = bx < a.left ? 'sol' : bx > a.right ? 'sag' : by < a.top ? 'ust' : 'alt', yatay = yan === 'sol' || yan === 'sag';
+        var yon = yan === 'sol' || yan === 'ust' ? -1 : 1;
+        // u: hedefe doğru artan eksen, c: ona dik eksen
+        var U0 = yatay ? (yon > 0 ? a.left : -a.right) : (yon > 0 ? a.top : -a.bottom), boyU = yatay ? a.width : a.height, U1 = U0 + boyU;
+        var Ut = yon * (yatay ? bx : by), c0 = yatay ? a.top : a.left, enC = yatay ? a.height : a.width;
+        var h0 = (yatay ? by : bx) - (yatay ? b.height : b.width) * .36, hEn = (yatay ? b.height : b.width) * .72;
+
+        var N = Math.max(14, Math.min(26, Math.round(boyU / 18))), boy = boyU / N, kutu = document.createElement('div'), serit = [];
+        kutu.className = 'lamba';
+        var kopya = p.el.cloneNode(true);
+        kopya.classList.add('aktif');
+        kopya.removeAttribute('role'); kopya.setAttribute('aria-hidden', 'true');
+        kopya.style.cssText = 'position:absolute;left:0;top:0;width:' + a.width + 'px;height:' + a.height + 'px;visibility:visible';
+        for (var i = 0; i < N; i++) {
+            var d = document.createElement('div'), k = i ? kopya.cloneNode(true) : kopya, bas = yon > 0 ? i * boy : boyU - (i + 1) * boy;
+            d.className = 'serit';
+            d.style.cssText = yatay ? 'width:' + (boy + .6) + 'px;height:' + a.height + 'px' : 'width:' + a.width + 'px;height:' + (boy + .6) + 'px';
+            var ic = document.createElement('div');
+            ic.style.cssText = 'position:absolute;width:' + a.width + 'px;height:' + a.height + 'px;' + (yatay ? 'left:' : 'top:') + -bas + 'px';
+            ic.appendChild(k); d.appendChild(ic); kutu.appendChild(d); serit.push(d);
+        }
+        document.body.appendChild(kutu);
+        p.el.style.visibility = 'hidden';
+
+        function ciz(t) {   // t: 0 pencere, 1 klasörün içinde
+            var f1 = yumusak(t / .55), f2 = yumusak((t - .22) / .78), uf = U0 + (Ut - U0) * f2, un = U1 + (Ut - U1) * f1;
+            function kenar(u) { return yumusak((u - U0) / (Ut - U0 || 1)) * f1; }
+            // Yamuk: şeridin iki ucu farklı ende olabilir, komşu şeritler tam birleşir
+            function uc(u) { var k = kenar(u); return [c0 + (h0 - c0) * k, (enC + (hEn - enC) * k) / enC]; }
+            for (var i = 0; i < N; i++) {
+                var u = uf + (un - uf) * i / N, v = uf + (un - uf) * (i + 1) / N;
+                var x0 = yon > 0 ? u : -v, x1 = yon > 0 ? v : -u, A = uc(yon > 0 ? u : v), B = uc(yon > 0 ? v : u);
+                if (x1 - x0 < .05) x1 = x0 + .05;
+                var o = A[1] / B[1], g = (o - 1) / boy, a11 = (x1 * o - x0) / boy, e = (B[0] * o - A[0]) / boy;
+                serit[i].style.transform = 'matrix3d(' + (yatay
+                    ? [a11, e, 0, g, 0, A[1], 0, 0, 0, 0, 1, 0, x0, A[0], 0, 1]
+                    : [A[1], 0, 0, 0, e, a11, 0, g, 0, 0, 1, 0, A[0], x0, 0, 1]).map(function (n) { return n.toFixed(6); }).join() + ')';
+            }
+            kutu.style.opacity = t > .86 ? (1 - t) / .14 : 1;
+        }
+        var sure = geri ? 430 : 520, bas0 = 0, bitti = false;
+        function son() {
+            if (bitti) return;
+            bitti = true;
+            kutu.remove();
+            p.el.style.visibility = '';
+            if (bitince) bitince();
+        }
+        ciz(geri ? 0 : 1);
+        requestAnimationFrame(function kare(z) {
+            if (bitti) return;
+            bas0 = bas0 || z;
+            var t = Math.min(1, (z - bas0) / sure);
+            ciz(geri ? t : 1 - t);
+            if (t < 1) requestAnimationFrame(kare); else son();
+        });
+        setTimeout(son, sure + 350);   // sekme arkada kalırsa takılmasın
+    }
+    function oynat(p, hedef, geri, bitince) { (p.u.klasorMu ? lamba : ucur)(p, hedef, geri, bitince); }
+    // Penceresi görünürken klasörün kapağı açık durur
+    function kapak(p, acik) { if (p.u.klasorMu) p.u.simge.classList.toggle('acik', acik); }
 
     function kaydir(p, eski) {
         // Boyut değişimini eski yerinden yeni yerine akıtır
@@ -211,7 +290,8 @@
         boyutlama(p);
 
         one(p, true);
-        ucur(p, kaynak && kaynak.isConnected ? kaynak : kaynagi(u));
+        kapak(p, true);
+        oynat(p, u.klasorMu ? u.simge.querySelector('.karo') : kaynak && kaynak.isConnected ? kaynak : kaynagi(u));
         return p;
     }
 
@@ -244,7 +324,8 @@
         p.gorev.classList.remove('aktif');
         p.gorev.classList.add('kucuk');
         p.el.style.pointerEvents = 'none';
-        ucur(p, p.gorev, true, function () { if (p.kucuk) p.el.hidden = true; });
+        kapak(p, false);
+        oynat(p, p.gorev, true, function () { if (p.kucuk) p.el.hidden = true; });
         sonrakine();
     }
 
@@ -254,8 +335,9 @@
         p.el.style.pointerEvents = '';
         p.gorev.classList.remove('kucuk');
         durdur(p, false);
+        kapak(p, true);
         one(p, true);
-        ucur(p, p.gorev);
+        oynat(p, p.gorev);
     }
 
     function kapat(p) {
@@ -265,7 +347,7 @@
         p.el.style.pointerEvents = 'none';
         p.gorev.remove();
         durdur(p, true);
-        ucur(p, kaynagi(p.u), true, function () { p.el.remove(); });
+        oynat(p, p.u.klasorMu ? p.u.simge.querySelector('.karo') : kaynagi(p.u), true, function () { p.el.remove(); kapak(p, pencereler.some(function (x) { return x.u === p.u && !x.kucuk; })); });
         sonrakine();
     }
 
@@ -345,7 +427,13 @@
             s.zIndex = enUst;
         }, function (oldu) {
             onizleme.classList.remove('acik');
-            if (oldu && hedef) { p.kutu.t = Math.max(p.kutu.t, 10); yasla(p, hedef); }
+            if (oldu && hedef) {
+                // Eski boyuna dönünce sürüklemenin başladığı yere, ekranın içine gelsin
+                var o = olcu();
+                p.kutu.x = sinirla(bas.x, 10, Math.max(10, o.g - p.kutu.g - 10));
+                p.kutu.t = sinirla(bas.t, 10, Math.max(10, o.y - p.kutu.y - 10));
+                yasla(p, hedef);
+            }
             hedef = '';
             one(p, true);
         });
@@ -369,42 +457,27 @@
         });
     }
 
-    /* ---------- Simgeler: tıkla aç, sürükleyip taşı ---------- */
-    var YER = 'ademos-yer', yerler = {};
-    try { yerler = JSON.parse(localStorage.getItem(YER)) || {}; } catch (e) { yerler = {}; }
-    function simgeYerlestir() {
-        masada.forEach(function (u) {
-            var y = yerler[u.id], s = u.simge;
-            s.style.translate = '';
-            if (!y || DAR.matches) return;
-            // Ekran küçüldüyse simge dışarıda kalmasın
-            var r = s.getBoundingClientRect(), o = olcu();
-            s.style.translate = sinirla(y[0], -r.left, o.g - r.right) + 'px ' + sinirla(y[1], -r.top, o.y - r.bottom) + 'px';
-        });
-    }
+    /* ---------- Simgeler: yerleri sabit, tıkla aç ---------- */
+    try { localStorage.removeItem('ademos-yer'); } catch (e) { /* eski sürümün sakladığı yerler */ }
     masada.forEach(function (u) {
-        var s = u.simge, bas, tasindi = false;
-        surukle(s, function () {
-            bas = yerler[u.id] || [0, 0];
-            tasindi = true;
-            s.classList.add('tasiniyor');
-        }, function (dx, dy) {
-            s.style.translate = (bas[0] + dx) + 'px ' + (bas[1] + dy) + 'px';
-            yerler[u.id] = [bas[0] + dx, bas[1] + dy];
-        }, function (oldu) {
-            s.classList.remove('tasiniyor');
-            if (!oldu) return;
-            simgeYerlestir();
-            try { localStorage.setItem(YER, JSON.stringify(yerler)); } catch (e) { /* kaydedilemedi */ }
-            setTimeout(function () { tasindi = false; });
-        });
-        s.addEventListener('click', function (e) {
+        egil(u.simge);
+        u.simge.addEventListener('click', function (e) {
             if (e.ctrlKey || e.metaKey || e.shiftKey) return;
             e.preventDefault();
-            if (tasindi) { tasindi = false; return; }
-            ac(u.id, s.querySelector('.karo'));
+            ac(u.id, u.simge.querySelector('.karo'));
         });
     });
+    // Fare simgenin üstündeyken simge ona doğru hafifçe eğilir, katmanları ayrılır
+    function egil(s) {
+        if (AZ.matches) return;
+        s.addEventListener('pointermove', function (e) {
+            if (e.pointerType !== 'mouse') return;
+            var r = s.getBoundingClientRect();
+            s.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(2));
+            s.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(2));
+        });
+        s.addEventListener('pointerleave', function () { s.style.removeProperty('--mx'); s.style.removeProperty('--my'); });
+    }
 
     /* ---------- Başlat menüsü ---------- */
     var gruplar = {}, menude = [];
@@ -491,13 +564,6 @@
         if (!b) return;
         menuKapat();
         if (b.dataset.is === 'kucult') pencereler.slice().forEach(kucult);
-        if (b.dataset.is === 'duzenle') {
-            masada.forEach(function (u) { u.simge.style.transition = 'translate .4s ' + EGRI; });
-            yerler = {};
-            simgeYerlestir();
-            setTimeout(function () { masada.forEach(function (u) { u.simge.style.transition = ''; }); }, 450);
-            try { localStorage.removeItem(YER); } catch (e2) { /* zaten yok */ }
-        }
     });
 
     /* ---------- Saat ---------- */
@@ -550,7 +616,6 @@
                 }
                 yerlestir(p);
             });
-            simgeYerlestir();
             SAHNE.olc();
             sahneDurumu();
         }, 120);
@@ -568,7 +633,6 @@
     history.replaceState({ pencere: false }, '', location.pathname + location.search);
     var istek = new URLSearchParams(location.search).get('ac');
     adres(null);
-    simgeYerlestir();
     sahneDurumu();
     if (istek && uyg[istek]) ac(istek);
 })();

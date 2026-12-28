@@ -12,14 +12,14 @@
     <meta property="og:title" content="Flagle | Adem Uçar">
     <meta property="og:description" content="Bayrağın parçalarını aç, ülkeyi tahmin et. Tarayıcıda oynanan bayrak tahmin oyunu.">
     <meta property="og:url" content="https://www.ademucar.com.tr/neonflagle">
-    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=1">
+    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=2">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#0a0b0d" />
     <link rel="stylesheet" href="style.css?v=13">
@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="oyun.css?v=1">
+    <link rel="stylesheet" href="oyun.css?v=2">
     <style>
         .pencerede .oyun .flag-container { --r: 1.5; position: relative; width: min(100%, 350px, calc(35vh * var(--r))); aspect-ratio: var(--r); overflow: hidden; border-radius: 12px !important; box-shadow: 0 0 0 2px rgba(255, 255, 255, .80); }
         .flag-bg, .flag-grid { position: absolute; inset: 0; } .flag-bg { background-size: 100% 100%; }
@@ -56,7 +56,7 @@
         /* Yatay telefon: bayrak solda, tahminler sağda */
         @media (max-height: 400px) and (min-width: 540px) {
             .pencerede .oyun .game-wrapper { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-auto-rows: min-content; align-content: start; justify-items: center; gap: 8px 20px; }
-            .oyun .game-wrapper > * { grid-column: 2; } .pencerede .oyun .flag-container { grid-column: 1; grid-row: 1 / span 6; align-self: start; width: min(100%, calc((100vh - 24px) * var(--r))); }
+            .oyun .game-wrapper > * { grid-column: 2; } .pencerede .oyun .flag-container { grid-column: 1; grid-row: 1 / span 6; align-self: start; width: min(100%, calc((100vh - 34px) * var(--r))); }
             .pencerede .oyun .autocomplete-list { max-height: 132px; } .pencerede .oyun .result-row { min-height: 32px; }
         }
         @media (max-height: 610px) { .pencerede .oyun .result-row.bos { display: none; } }

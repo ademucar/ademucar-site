@@ -11,7 +11,7 @@ var SAHNE = (function () {
     var UZAK = 4.1;                       // kameranın halka merkezine uzaklığı (yarıçap = 1)
     var kap, tuval, gl, W = 1, H = 1, F = 1, egim = .33, kay = 0;
     var projeler = [], n = 0, adim = 1, yari = .3, boy = .37, on = -1, secince, acinca;
-    var aci = 0, hedef = 0, suru = 0, gecen = 0, kare = 0, once = 0, etkin = false, durdu = false, bekle = false, sayac = 0;
+    var aci = 0, hedef = 0, suru = 0, gecen = 0, kare = 0, once = 0, etkin = false, durdu = false, bekle = false, sayac = 0, akis = 3.2;   // akis: halkanın dönüş çabukluğu
     var bak = { x: 0, y: 0, hx: 0, hy: 0 }, ustunde = -1, kalkis = [], dugme = [];
     var kartP, zeminP, yuzeyP, yaziP, telP, tozP, kartV, kareV, yuzeyV, yaziV, telV, telB, tozV, yaziD, sembolD, yuzeyN = 0, yaziN = 0, TOZ = 0, giris = 0;
 
@@ -275,7 +275,7 @@ var SAHNE = (function () {
 
     function arkaCiz() {
         // Halkanın dönüşü ve fare bakışı çevirir; her şey uzaklığına göre farklı kayar
-        var yan = .42 * Math.sin(gecen * .012 - aci * .2) + bak.x * .7, dik = bak.y * .6, k = .82, gx = W > H ? k : Math.max(.5, k * W / H), gy = gx * H / W;
+        var yan = .10 * Math.sin(gecen * .01 - aci * .2) + bak.x * .7, dik = bak.y * .6, k = .82, gx = W > H ? k : Math.max(.5, k * W / H), gy = gx * H / W;
         function hazirla(p, d) {
             gl.useProgram(p.q); gl.bindVertexArray(d);
             gl.uniform4f(p.v, yan, dik, gx, gy); gl.uniform1f(p.g, giris);
@@ -358,6 +358,7 @@ var SAHNE = (function () {
     function fark(a) { return mod(a + Math.PI, Math.PI * 2) - Math.PI; }
 
     /* ---------- Ölçü: halka eldeki alana göre büyür ---------- */
+    var ON = .80;                         // halkanın öne yatışı; küçüldükçe ön kartlar yükselir
     var kalite = 1, sureT = 0, sureN = 0;
     function olc() {
         if (!gl) return;
@@ -370,8 +371,12 @@ var SAHNE = (function () {
         var ustte = (s + boy / 2 * c) / b, altta = (s + boy / 2 * c) / a;      // F = 1 iken yükseklikler
         F = DAR.matches ? W * .68 * a / (2 * Math.sin(yari)) : W * .445 * Math.sqrt(UZAK * UZAK - 1);
         F = Math.min(F, Y * (DAR.matches ? 1 : .86) / (ustte + altta));
-        kay = (ust + ustte * F + (Y - (ustte + altta) * F) * .34);               // merkezin üstten uzaklığı
+        kay = (ust + ustte * F + (Y - (ustte + altta) * F) * (DAR.matches ? .50 : .34));               // merkezin üstten uzaklığı
         kay = 1 - kay * 2 / H;
+        // Ön kartlar yukarı kalkar, arkadakiler yerinde kalır: halka öne doğru daha az yatar
+        var e1 = egim * ON;
+        kay += 2 / H * F * (s / b - Math.sin(e1) / (UZAK + Math.cos(e1)));
+        egim = e1;
         if (!kare) ciz();
     }
     function kamera(P) {
@@ -438,11 +443,11 @@ var SAHNE = (function () {
         if (ara < 200) { sureT += ara; sureN++; }
         if (sureN === 45) { if (sureT / 45 > (DAR.matches ? 48 : 28) && kalite > .6) { kalite *= .78; olc(); } sureT = sureN = 0; }
         once = t;
-        gecen += dt;
-        giris = Math.min(1, giris + dt * 1.1);
-        if (!suru) aci += (hedef - aci) * (1 - Math.exp(-dt * 3.2));
-        bak.x += (bak.hx - bak.x) * (1 - Math.exp(-dt * 3));
-        bak.y += (bak.hy - bak.y) * (1 - Math.exp(-dt * 3));
+        gecen += dt * .35;                                        // arka plan ağır akar
+        giris = Math.min(1, giris + Math.min(.5, ara / 1000) * 1.1);   // gerçek süreyle: yavaş cihaz karanlıkta beklemesin
+        if (!suru) aci += (hedef - aci) * (1 - Math.exp(-dt * akis));
+        bak.x += (bak.hx - bak.x) * (1 - Math.exp(-dt * 1.8));
+        bak.y += (bak.hy - bak.y) * (1 - Math.exp(-dt * 1.8));
         for (var i = 0; i < n; i++) kalkis[i] += ((i === ustunde ? 1 : 0) - kalkis[i]) * (1 - Math.exp(-dt * 9));
         ondeki();
         ciz();
@@ -456,7 +461,7 @@ var SAHNE = (function () {
         secince(projeler[on]);
     }
     function hemen() { if (AZ || !etkin) { aci = hedef; ondeki(); ciz(); } }
-    function git(kac) { hedef = (Math.round(hedef / adim) - kac) * adim; sayac = 0; hemen(); }
+    function git(kac) { hedef = (Math.round(hedef / adim) - kac) * adim; sayac = 0; akis = 3.2; hemen(); }
     function sira(i) { var f = mod(i - mod(Math.round(-hedef / adim), n), n); git(f > n / 2 ? f - n : f); }
 
     /* ---------- Fare, dokunma, klavye ---------- */
@@ -464,7 +469,7 @@ var SAHNE = (function () {
         var x0, xs, hiz, son, tasindi, konum = function (e) { var r = kap.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
         kap.addEventListener('pointerdown', function (e) {
             if (e.button) return;
-            x0 = xs = e.clientX; hiz = 0; son = e.timeStamp; tasindi = false;
+            x0 = xs = e.clientX; akis = 3.2; hiz = 0; son = e.timeStamp; tasindi = false;
         });
         addEventListener('pointermove', function (e) {
             if (x0 === undefined) return;
@@ -504,7 +509,7 @@ var SAHNE = (function () {
             ustunde = altinda(k[0], k[1]);
             kap.style.cursor = ustunde >= 0 ? 'pointer' : '';
             bekle = ustunde >= 0;
-            if (!AZ) { bak.hx = -(k[0] / W - .5) * .11; bak.hy = (k[1] / H - .5) * .07; }
+            if (!AZ) { bak.hx = -(k[0] / W - .5) * .035; bak.hy = (k[1] / H - .5) * .02; }
         });
         kap.addEventListener('pointerleave', function () { ustunde = -1; bekle = false; bak.hx = bak.hy = 0; });
         var birikim = 0, sonTeker = 0;
@@ -524,10 +529,10 @@ var SAHNE = (function () {
             sira(i);
             dugme[i].focus({ preventScroll: true });
         });
-        // Kimse dokunmuyorsa birkaç saniyede bir sıradaki proje öne gelir
+        // Kimse dokunmuyorsa arada bir, ağır ağır sıradaki proje öne gelir
         if (!AZ) setInterval(function () {
             if (!etkin || bekle || durdu || document.hidden || x0 !== undefined || kap.querySelector(':focus-visible')) { sayac = 0; return; }
-            if (++sayac >= 6) git(1);
+            if (++sayac >= 14) { git(1); akis = 1.1; }
         }, 1000);
     }
 

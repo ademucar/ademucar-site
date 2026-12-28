@@ -93,4 +93,11 @@
     .oyun.tuval .perde h2 { font-size: 1.45rem; }
     .oyun.tuval .perde p { font-size: .84rem; line-height: 1.35; }
 }
+/* En kısa yatay telefonlar (tarayıcı çubuğu açıkken) */
+@media (max-height: 275px) and (min-width: 540px) {
+    .oyun.tuval .skor { gap: 3px; }
+    .oyun.tuval .skor > div { padding: 2px 8px; }
+    .oyun.tuval .ses { height: 30px; }
+    .oyun.tuval .sonraki canvas { height: 24px; margin: 0 auto; }
+}
 @media (prefers-reduced-motion: reduce) { .oyun * { animation: none !important; } }

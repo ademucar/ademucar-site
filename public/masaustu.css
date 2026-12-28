@@ -35,33 +35,64 @@ body.masaustu :focus-visible { outline: 2px solid var(--vurgu); outline-offset: 
 .sahne:has(:focus-visible) { outline: 2px solid var(--vurgu); outline-offset: -3px; }
 .gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; padding: 0; }
 
-.kunye { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); }
+.kunye { position: absolute; left: 50%; bottom: max(20px, 11vh); transform: translateX(-50%); }
 .kunye[hidden] { display: none; }
 .kunye.degisiyor .kunye-bag { opacity: 0; }
 .kunye-bag { display: flex; justify-content: center; gap: 8px; transition: opacity .16s; }
-/* ---------- Masaüstü simgeleri ---------- */
-.simgeler { position: absolute; top: 20px; left: 14px; display: flex; flex-direction: column; gap: 4px; }
+/* ---------- Masaüstü simgeleri (çizimler simge.js'te) ---------- */
+.simgeler { --s: 58px; position: absolute; top: 22px; left: 14px; display: flex; flex-direction: column; gap: 6px; }
 .simge {
-    width: 88px;
-    padding: 11px 4px 9px;
+    width: 92px;
+    padding: 7px 4px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     color: var(--murekkep);
     text-decoration: none;
     text-align: center;
     font-size: .8rem;
     font-weight: 500;
     line-height: 1.25;
+    border-radius: 12px;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
-    transition: background .18s;
+    -webkit-user-drag: none;
 }
-.karo { font-size: 1.6rem; }
-.simge:hover, .simge:focus-visible { background: rgba(var(--murekkep-rgb), .09); }
 body.masaustu .simge:focus-visible { outline-offset: -2px; }
-.simge.tasiniyor { z-index: 3; cursor: grabbing; background: rgba(var(--murekkep-rgb), .14); }
+.karo { display: block; width: var(--s); height: var(--s); }
+.simge-ciz { display: block; width: 100%; height: 100%; overflow: visible; font-family: var(--yazi); }
+.karo .simge-ciz { transform: perspective(260px) rotateX(calc(var(--my, 0) * -7deg)) rotateY(calc(var(--mx, 0) * 7deg)); transition: transform .3s var(--akis); }
+.simge:is(:hover, :focus-visible) .simge-ciz { transform: perspective(260px) rotateX(calc(var(--my, 0) * -7deg)) rotateY(calc(var(--mx, 0) * 7deg)) scale(1.06); transition-duration: .16s; }
+.simge:active .simge-ciz { transform: scale(.95); }
+
+/* Katmanlar ve üstüne gelince oynayan parçalar: tek ve kısa bir hareket, sürekli dönen bir şey yok */
+.simge-ciz :is(.k1, .k2, [class^="o-"]) { transform-box: view-box; transition: transform .38s var(--akis); }
+.karo .k1 { transform: translate(calc(var(--mx, 0) * .9px), calc(var(--my, 0) * .9px)); }
+.karo .k2 { transform: translate(calc(var(--mx, 0) * 1.9px), calc(var(--my, 0) * 1.9px)); }
+.o-kapak { transform-origin: 32px 56px; }
+.o-salla { transform-origin: 32px -4px; }
+.o-cevir, .o-dus { transform-origin: 32px 32px; }
+.o-don { transform-origin: 32px 35px; }
+.o-kanat { transform-origin: 27px 28px; }
+.simge:is(:hover, :focus-visible, .acik) .o-kapak { transform: skewX(-9deg) scaleY(.80); }
+.simge:is(:hover, :focus-visible, .acik) .o-c1 { transform: translate(-1px, -4px) rotate(-3deg); }
+.simge:is(:hover, :focus-visible, .acik) .o-c2 { transform: translate(1px, -5px) rotate(3deg); }
+.simge:is(:hover, :focus-visible) .o-salla { transform: rotate(4deg); }
+.simge:is(:hover, :focus-visible) .o-kalk { transform: translateY(-2.5px); }
+.simge:is(:hover, :focus-visible) .o-sol { transform: translateX(-1.5px); }
+.simge:is(:hover, :focus-visible) .o-sag { transform: translateX(1.5px); }
+.simge:is(:hover, :focus-visible) .o-ab { transform: translateY(1px); }
+.simge:is(:hover, :focus-visible) .o-mektup { transform: translateY(-7px); }
+.simge:is(:hover, :focus-visible) .o-cevir { transform: rotate(180deg); }
+.simge:is(:hover, :focus-visible) .o-don { transform: rotate(135deg); }
+.simge:is(:hover, :focus-visible) .o-ucus { transform: translate(3px, -2px) rotate(-5deg); }
+.simge:is(:hover, :focus-visible) .o-kanat { transform: scaleY(.55); }
+.simge:is(:hover, :focus-visible) .o-dus { transform: translateY(8px); }
+
+/* Klasör açılışındaki şeritler (masaustu.js, lamba) */
+.lamba { position: fixed; inset: 0; z-index: 18; pointer-events: none; overflow: hidden; }
+.serit { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; will-change: transform; }
 
 /* ---------- Pencereler ---------- */
 #pencereler { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
@@ -94,6 +125,7 @@ body.masaustu .simge:focus-visible { outline-offset: -2px; }
     touch-action: none;
     transition: color .2s;
 }
+.pencere-baslik > svg { flex: none; width: 19px; height: 19px; }
 .pencere-baslik:active { cursor: grabbing; }
 .pencere.aktif .pencere-baslik { color: var(--murekkep); }
 .pencere-baslik .yazi { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -129,7 +161,7 @@ body.masaustu .pencere-tuslar button:focus-visible { outline-offset: -4px; }
 #onizleme.acik { opacity: 1; }
 
 /* ---------- Pencere içerikleri ---------- */
-.klasor-ic { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; padding: 16px; justify-items: center; }
+.klasor-ic { --s: 64px; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 14px 6px; padding: 22px 16px; justify-items: center; }
 .klasor-ic .simge { width: 100%; max-width: 116px; }
 
 .proje-ic { padding-bottom: 26px; user-select: text; -webkit-user-select: text; }
@@ -171,6 +203,8 @@ body.masaustu .pencere-tuslar button:focus-visible { outline-offset: -4px; }
     transition: background .18s, color .18s;
     container-type: inline-size;
 }
+.gorev > svg { flex: none; width: 22px; height: 22px; }
+.gorev > svg.ik { width: 18px; height: 18px; }
 .gorev span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @container (max-width: 64px) { .gorev span { display: none; } }
 .gorev::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; background: var(--murekkep-silik); transition: background .2s, transform .3s var(--akis); transform: scaleX(.35); }
@@ -213,6 +247,7 @@ body.masaustu #ara:focus { outline: none; border-color: var(--vurgu); }
 .baslat-gruplar a { display: flex; align-items: center; gap: 11px; min-height: 36px; padding: 5px 8px; font-size: .9rem; font-weight: 500; line-height: 1.25; color: var(--murekkep); text-decoration: none; }
 .baslat-gruplar a:hover, .baslat-gruplar a:focus-visible, .baslat-gruplar a.secili { background: var(--secili); }
 body.masaustu .baslat-gruplar a:focus-visible { outline-offset: -2px; }
+.baslat-gruplar a > svg { flex: none; width: 24px; height: 24px; }
 #sonucYok { padding: 18px 8px 6px; font-size: .92rem; color: var(--murekkep-orta); }
 .baslat-sosyal { display: none; }
 
@@ -234,8 +269,9 @@ body.masaustu .baslat-gruplar a:focus-visible { outline-offset: -2px; }
     .kunye { bottom: 12px; }
 
     .simgeler { position: static; flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 10px 8px 16px; border-top: 1px solid var(--cizgi); }
-    .simge { width: auto; padding: 11px 0 9px; font-size: .76rem; }
-    .klasor-ic { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .simgeler { --s: 46px; }
+    .simge { width: auto; padding: 7px 0; font-size: .76rem; }
+    .klasor-ic { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 4px; }
 
     #pencereler { position: fixed; inset: 0 0 var(--cubuk); }
     .pencere { inset: 0 !important; width: 100% !important; height: 100% !important; border-width: 0; }
@@ -278,17 +314,16 @@ body.masaustu .baslat-gruplar a:focus-visible { outline-offset: -2px; }
 
 /* Alçak ekran */
 @media (orientation: landscape) and (max-height: 460px), (min-width: 761px) and (max-height: 640px) {
-    .simgeler { top: 10px; gap: 0; }
-    .simge { padding: 7px 4px; gap: 5px; }
-    .karo { font-size: 1.35rem; }
+    .simgeler { --s: 48px; top: 10px; gap: 0; }
+    .simge { padding: 5px 4px; gap: 4px; }
     .kunye { bottom: 10px; }
     .sahne { --alt: 60px; }
 }
 
 @media (orientation: landscape) and (max-height: 460px) {
-    .simgeler { top: 6px; }
-    .simge { padding: 4px 4px; gap: 3px; }
-    .karo { font-size: 1.2rem; }
+    .simgeler { --s: 31px; top: 5px; }
+    .simge { padding: 3px 4px; gap: 2px; font-size: .74rem; }
+    .klasor-ic { --s: 54px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

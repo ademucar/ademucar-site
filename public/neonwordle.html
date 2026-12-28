@@ -12,21 +12,21 @@
     <meta property="og:title" content="Wordle | Adem Uçar">
     <meta property="og:description" content="Gizli Türkçe kelimeyi altı denemede bul. 4, 5 ve 6 harfli seçenekleriyle tarayıcıda oynanan Türkçe Wordle.">
     <meta property="og:url" content="https://www.ademucar.com.tr/neonwordle">
-    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=1">
+    <meta property="og:image" content="https://www.ademucar.com.tr/gorsel/paylasim.jpg?v=2">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#0a0b0d" />
     <link rel="stylesheet" href="style.css?v=13">
     <script src="pencere.js?v=1"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="oyun.css?v=1">
+    <link rel="stylesheet" href="oyun.css?v=2">
     <style>
         .oyun { --pay: 272px; }
         #score-panel { display: none; }
@@ -78,6 +78,7 @@
             .oyun :is(#score-panel, #keyboard, #answer-reveal, #action-buttons) { grid-column: 2; justify-self: center; }
         }
         @media (max-height: 560px) { .oyun { --pay: 218px; } .pencerede .oyun .key { height: 38px; } #keyboard { gap: 4px; } .pencerede #start-screen { gap: 13px; } }
+        @media (max-height: 400px) and (min-width: 540px) { .pencerede #start-screen { gap: 9px; } .pencerede .oyun .harfler i { width: 40px; font-size: 1.4rem; } .pencerede .oyun .difficulty-btn { padding: 9px 6px 8px; gap: 2px; } .difficulty-btn em { margin-bottom: 3px; } }
     </style>
 </head>
 <body class="oyun" style="--o: 70, 216, 134">
