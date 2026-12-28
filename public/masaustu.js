@@ -236,9 +236,9 @@
 
     /* ---------- Pencere ---------- */
     var CIZIM = {
-        kucult: '<svg viewBox="0 0 12 12"><path d="M2.5 6h7"/></svg>',
-        buyut: '<svg viewBox="0 0 12 12"><path d="M3 7.5V9h1.5M9 4.5V3H7.5M3 9l2.5-2.5M9 3 6.5 5.5"/></svg>',
-        kapat: '<svg viewBox="0 0 12 12"><path d="M3.3 3.3l5.4 5.4M8.7 3.3l-5.4 5.4"/></svg>'
+        kucult: '<svg viewBox="0 0 12 12"><path d="M1.5 6.5h9"/></svg>',
+        buyut: '<svg class="b" viewBox="0 0 12 12"><path d="M1.5 1.5h9v9h-9z"/></svg><svg class="e" viewBox="0 0 12 12"><path d="M1.5 3.5h7v7h-7zM3.5 3.5v-2h7v7h-2"/></svg>',
+        kapat: '<svg viewBox="0 0 12 12"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg>'
     };
 
     function ac(id, kaynak) {
@@ -253,11 +253,11 @@
         el.setAttribute('role', 'dialog');
         el.setAttribute('aria-label', u.ad);
         el.innerHTML =
-            '<div class="pencere-baslik"><div class="pencere-tuslar">' +
-            '<button type="button" class="kapat" aria-label="Kapat" title="Kapat">' + CIZIM.kapat + '</button>' +
+            '<div class="pencere-baslik">' + ik(u.ikon) + '<span class="yazi"></span><div class="pencere-tuslar">' +
             '<button type="button" class="kucult" aria-label="Küçült" title="Küçült">' + CIZIM.kucult + '</button>' +
             '<button type="button" class="buyut" aria-label="Ekranı kapla" title="Ekranı kapla">' + CIZIM.buyut + '</button>' +
-            '</div>' + ik(u.ikon) + '<span class="yazi"></span></div><div class="pencere-govde"></div>' +
+            '<button type="button" class="kapat" aria-label="Kapat" title="Kapat">' + CIZIM.kapat + '</button>' +
+            '</div></div><div class="pencere-govde"></div>' +
             ['k', 'g', 'b', 'd', 'kb', 'kd', 'gb', 'gd'].map(function (y) { return '<div class="tutamac" data-y="' + y + '"></div>'; }).join('');
         el.querySelector('.yazi').textContent = u.ad;
 
@@ -291,7 +291,7 @@
         // Dock'ta yeri olan uygulama kendi simgesini kullanır, ötekiler ayracın sağına eklenir
         p.gorev = u.dok || gorevler.appendChild(dokKur(u));
         p.gorev.classList.add('var');
-        if (!u.dok && !AZ.matches && p.gorev.animate) p.gorev.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: EGRI });
+        if (!u.dok) dokGenislik(p.gorev, true);
         p.kaynak = kaynak;
 
         el.querySelector('.kucult').addEventListener('click', function () { kucult(p); });
@@ -355,7 +355,7 @@
         pencereler.splice(pencereler.indexOf(p), 1);
         p.el.classList.remove('aktif');
         p.el.style.pointerEvents = 'none';
-        if (p.u.dok) p.gorev.classList.remove('var', 'aktif'); else p.gorev.remove();
+        if (p.u.dok) p.gorev.classList.remove('var', 'aktif'); else dokGenislik(p.gorev, false);
         durdur(p, true);
         oynat(p, donus(p), true, function () { p.el.remove(); kapak(p, pencereler.some(function (x) { return x.u === p.u && !x.kucuk; })); });
         sonrakine();
@@ -487,7 +487,8 @@
         b.setAttribute('aria-label', u.ad);
         b.innerHTML = '<span class="dok-ic">' + ik(u.ikon) + '</span><span class="dok-ad" aria-hidden="true"></span>';
         b.lastChild.textContent = u.ad;
-        b.addEventListener('click', function () {
+        b.addEventListener('click', function (e) {
+            if (e.detail > 1) return;                             // çift tıklama açıp hemen küçültmesin
             menuKapat();
             var p = pencereler.find(function (x) { return x.u === u; });
             if (!p) ac(u.id, b.firstChild); else if (p.kucuk) goster(p); else if (aktif() === p) kucult(p); else one(p, true);
@@ -495,15 +496,27 @@
         return b;
     }
     masada.forEach(function (u) { u.dok = $('sabit').appendChild(dokKur(u)); });
-    // Fareye yakın simgeler büyür
-    dock.addEventListener('pointermove', function (e) {
-        if (e.pointerType !== 'mouse' || AZ.matches || DAR.matches) return;
-        dock.querySelectorAll('.dok').forEach(function (b) {
-            var r = b.getBoundingClientRect(), f = Math.min(1, Math.abs(e.clientX - r.left - r.width / 2) / 118);
-            b.style.setProperty('--b', (1 + .44 * Math.pow(Math.cos(f * Math.PI / 2), 2)).toFixed(3));
-        });
+    // Sonradan eklenen simge yerini yavaşça açar, kapanınca yavaşça bırakır
+    function dokGenislik(b, gelsin) {
+        if (AZ.matches || DAR.matches || !b.animate) { if (!gelsin) b.remove(); return; }
+        var dar = { width: 0, minWidth: 0, opacity: 0 }, tam = { width: b.offsetWidth + 'px', minWidth: b.offsetWidth + 'px', opacity: 1 };
+        if (!gelsin) b.disabled = true;
+        b.animate(gelsin ? [dar, tam] : [tam, dar], { duration: 300, easing: EGRI, fill: gelsin ? 'none' : 'forwards' });
+        if (!gelsin) setTimeout(function () { b.remove(); }, 300);
+    }
+    // Üstüne gelinen simgenin arkasındaki ışık bir simgeden ötekine kayar. Simgelerin yeri hiç oynamaz.
+    var isik = dock.querySelector('.dok-isik');
+    dock.addEventListener('pointerover', function (e) {
+        var b = e.pointerType === 'mouse' && e.target.closest('.dok');
+        if (!b || b.disabled) return;
+        if (!isik.classList.contains('acik')) { isik.style.transition = 'none'; }
+        isik.style.width = b.offsetWidth + 'px';
+        isik.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+        isik.offsetWidth;                                         // ilk gelişte kaymadan, yerinde belirsin
+        isik.style.transition = '';
+        isik.classList.add('acik');
     });
-    dock.addEventListener('pointerleave', function () { dock.querySelectorAll('.dok').forEach(function (b) { b.style.removeProperty('--b'); }); });
+    dock.addEventListener('pointerleave', function () { isik.classList.remove('acik'); });
 
     // Fare simgenin üstündeyken simge ona doğru hafifçe eğilir, katmanları ayrılır
     function egil(s) {

@@ -1,9 +1,9 @@
 /* Ana ekrandaki üç boyutlu sahne (WebGL2, kütüphanesiz).
    - Projeler, silindir yüzeyine sarılmış kıvrık kartlar hâlinde bir halkada döner.
      Kartlar projeler.html'den okunur; oraya eklenen proje burada da çıkar.
-   - Arka plan matematik ve bilgisayar: altta durgun bir düzlem (halkayla
-     dönen açıölçer ve gül eğrisi, çevresinde devre yolları), havada formüller
-     ve kod satırları, solda dört boyutlu küp, sağda sinir ağı. Halka dönünce hepsi kayar.
+   - Arka plan matematik ve bilgisayar: yerde devre yolları, halkanın
+     altında onunla dönen açıölçer, havada formüller
+     ve kod satırları, sol altta dört boyutlu küp, sağ altta sinir ağı. Halka dönünce hepsi kayar.
    Sürükle, tekerleği çevir, ok tuşlarını kullan. Öndeki karta tıklamak projeyi açar. */
 var SAHNE = (function () {
     var AZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,7 +15,7 @@ var SAHNE = (function () {
     var projeler = [], n = 0, adim = 1, yari = .3, boy = .37, on = -1, secince, acinca;
     var aci = 0, hedef = 0, suru = 0, gecen = 0, kare = 0, once = 0, etkin = false, durdu = false, bekle = false, sayac = 0, akis = 3.2;   // akis: halkanın dönüş çabukluğu
     var bak = { x: 0, y: 0, hx: 0, hy: 0 }, ustunde = -1, kalkis = [], dugme = [];
-    var kartP, zeminP, yuzeyP, yaziP, telP, tozP, kartV, kareV, yuzeyV, yaziV, telV, telB, tozV, yaziD, sembolD, yaziN = 0, TOZ = 0, giris = 0;
+    var kartP, altlikP, aciD, zeminP, yuzeyP, yaziP, telP, tozP, kartV, kareV, yuzeyV, yaziV, telV, telB, tozV, yaziD, sembolD, yaziN = 0, TOZ = 0, giris = 0;
 
     /* ---------- Gölgelendiriciler ---------- */
     var BAS = '#version 300 es\nprecision highp float;';
@@ -25,7 +25,7 @@ var SAHNE = (function () {
         'float w=k.z-q.z;return vec4(q.x*k.x,q.y*k.y+k.w*w,0.,w);}';
     var KART_T = BAS + KAMERA + 'layout(location=0) in vec2 a;uniform float o,h,b,r;out vec2 u;out float t;' +
         'void main(){t=o+a.x*h;u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=izle(vec3(sin(t)*r,a.y*b,cos(t)*r));}';
-    var KART_F = BAS + 'in vec2 u;in float t;out vec4 c;uniform sampler2D m;uniform float g,v,f,z;' +
+    var KART_F = BAS + 'in vec2 u;in float t;out vec4 c;uniform sampler2D m;uniform float g,v,f;' +
         'void main(){float n=cos(t);vec2 q=n<0.?vec2(1.-u.x,u.y):u;' +          // arkadaki kart içten görünür, yazısı düz kalır
         'vec2 d=abs(u-.5)*vec2(1.6,1.)-vec2(.8,.5)+.05;float s=length(max(d,0.))+min(max(d.x,d.y),0.)-.05;' +
         'float w=fwidth(s),a=1.-smoothstep(-w,w,s);' +
@@ -43,29 +43,38 @@ var SAHNE = (function () {
         'float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}' +
         'void main(){float y=u.y-tan(.2-v.y)/v.w;vec3 x=vec3(.0020,.0035,.0110)+vec3(.009,.045,.185)*exp(-abs(y)*(y>0.?3.6:4.6))*(1.-.45*u.x*u.x)+vec3(.05,.16,.40)*exp(-abs(y)*16.)*exp(-u.x*u.x*2.4)*.55;' +
         'c=vec4(max(sqrt(x)*g*1.02+(h(gl_FragCoord.xy)-.5)/255.,0.),1.);}';
-    // Yer düzlemi hiç inip kalkmaz. Ortada halkayla birlikte dönen açıölçer ve r = cos 2θ gülü,
-    // çevresinde devre yolları; yollarda ara sıra bir sinyal ilerler.
+    // Yer düzlemi hiç inip kalkmaz: devre yolları, yollarda ara sıra bir sinyal ilerler
     var YUZEY_T = BAS + BAK + 'layout(location=0) in vec2 a;out vec2 q;out float z;' +
         'void main(){float d=1.6+a.y*50.;vec3 p=vec3((a.x-.5)*(26.+d*1.9),-2.7,-d);q=p.xz;z=d;gl_Position=bak(p);}';
-    var YUZEY_F = BAS + 'in vec2 q;in float z;out vec4 c;uniform float g,t,don;' +
+    var YUZEY_F = BAS + 'in vec2 q;in float z;out vec4 c;uniform float g,t;' +
         'float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}' +
         'float yol(vec2 f,vec2 a,vec2 b,vec2 e){f-=a;b-=a;return length((f-b*clamp(dot(f,b)/dot(b,b),0.,1.))/e);}' +   // parçaya piksel uzaklığı
         'float iz(float d,float k){return 1.-smoothstep(k,k+1.,abs(d));}' +
-        'void main(){vec2 w=fwidth(q)+1e-4,m=q+vec2(0.,9.5);float r=length(m),s=smoothstep(.85,.22,max(w.x,w.y));' +
-        'vec2 p=q/1.3,C=floor(p),f=fract(p)-.5,e=w/1.3,S=vec2(.5,0.),O=vec2(0.);' +
+        'void main(){vec2 w=fwidth(q)+1e-4,m=q+vec2(0.,9.5);float s=smoothstep(.85,.22,max(w.x,w.y));' +
+        'vec2 p=q/.92,C=floor(p),f=fract(p)-.5,e=w/.92,S=vec2(.5,0.),O=vec2(0.);' +
         'bool R=h(C)>.44,L=h(C-vec2(1.,0.))>.44,U=h(C+91.7)>.44,D=h(C+91.7-vec2(0.,1.))>.44;int k=int(R)+int(L)+int(U)+int(D);float y=99.;' +
         'if(k==2&&R!=L)y=yol(f,R?S:-S,U?S.yx:-S.yx,e);else{if(R)y=min(y,yol(f,O,S,e));if(L)y=min(y,yol(f,O,-S,e));if(U)y=min(y,yol(f,O,S.yx,e));if(D)y=min(y,yol(f,O,-S.yx,e));}' +
-        'float v=iz(y,.35)*s,n=k==1||k>2?iz((length(f)-.11)/max(e.x,e.y),.6)*s:0.,dis=smoothstep(5.7,6.6,r);' +
+        'float v=iz(y,.35)*s,n=k==1||k>2?iz((length(f)-.11)/max(e.x,e.y),.6)*s:0.;' +
         'float a=pow(.5+.5*cos((abs(m.x)+abs(m.y))*.40-t*1.1+3.*sin(q.x*.13+cos(q.y*.19))),46.);' +
-        'vec3 x=(vec3(.05,.20,.70)*.95*v+vec3(.30,.70,1.)*v*a*.85+vec3(.10,.40,.92)*.55*n)*dis;' +
-        // açıölçer: iki çember, 15 derecede bir uzun, 5 derecede bir kısa çizgi
-        'vec2 b=m/r;float wr=length(w*b),wt=length(w*b.yx)/r,T=atan(m.y,m.x)+don;' +
-        'float o=max(iz((r-5.3)/wr,.5),iz((r-4.6)/wr,.2)*.6),A=.2617994,B=A/3.;' +
-        'o=max(o,iz((abs(fract(T/A-.5)-.5)*A)/wt,.4)*step(4.6,r)*step(r,5.3));o=max(o,iz((abs(fract(T/B-.5)-.5)*B)/wt,.1)*step(5.02,r)*step(r,5.3)*.7);' +
-        'float G=4.3*abs(cos(2.*T)),dG=8.6*sin(2.*T)/max(r,.3),gul=iz((r-G)/(length(vec2(1.,dG))*mix(wr,max(w.x,w.y),.35)),.05)*step(r,4.45);' +
-        'float ek=min(abs(sin(T)),abs(cos(T)))*r;o=max(o,iz(ek/max(wt*r,1e-4),.1)*step(r,4.6)*.45);' +
-        'x+=vec3(.12,.42,1.)*o*.62+vec3(1.,.50,.20)*gul*.50;' +
-        'c=vec4(x*exp(-z*.045)*smoothstep(1.6,4.,z)*g*1.25,0.);}';
+        'vec3 x=(vec3(.05,.20,.70)*.95*v+vec3(.30,.70,1.)*v*a*.85+vec3(.10,.40,.92)*.55*n);' +
+        'c=vec4(x*exp(-z*.045)*smoothstep(3.,13.,z)*g*1.25,0.);}';
+    // Halkanın altlığı. Kartlarla aynı kamerayla çizilir, o yüzden çemberi tam kartların altına oturur ve
+    // onlarla döner: her kartın altında kendi yayı, kart aralarında açı değeri (radyan), dışta açıölçer.
+    var ALTLIK_T = BAS + KAMERA + 'layout(location=0) in vec2 a;uniform float j;out vec2 q;void main(){q=a*1.75;gl_Position=izle(vec3(q.x,-j,q.y));}';
+    var ALTLIK_F = BAS + 'in vec2 q;out vec4 c;uniform sampler2D m;uniform vec4 p;uniform float g,t;' +      // p: dönüş, kart adımı, kart yarı açısı, kart sayısı
+        'float iz(float d,float k){return 1.-smoothstep(k,k+1.,abs(d));}' +
+        'void main(){float r=max(length(q),1e-3),A=p.y;vec2 b=q/r,d=vec2(-b.y,b.x),X=dFdx(q),Y=dFdy(q);' +
+        'float R=abs(dot(X,b))+abs(dot(Y,b))+1e-5,W=(abs(dot(X,d))+abs(dot(Y,d)))/r+1e-5,T=atan(q.x,q.y),f=T-p.x,on=max(b.y,0.);' +
+        'float K=abs(fract(f/A+.5)-.5)*A,B=abs(fract(f/A)-.5)*A,S=A/12.,C=abs(fract(f/S+.5)-.5)*S;' +            // kart ortasına, kart arasına, ince çizgiye uzaklık
+        'float y=1.-smoothstep(p.z-W,p.z+W,K),o=mix(.34,1.,pow(on,7.)),arka=mix(.45,1.,smoothstep(-.6,.5,b.y));' +
+        'vec3 x=vec3(.30,.58,1.)*y*o*(iz((r-1.)/R,.6)+.34*exp(-pow((r-1.)/.045,2.)));' +
+        'float e=iz((r-1.25)/R,.35)*.75+iz((r-.86)/R,.05)*.35;' +
+        'e=max(e,iz(C/W,.05)*step(1.225,r)*step(r,1.25)*.55);e=max(e,iz(B/W,.35)*step(1.19,r)*step(r,1.25));' +
+        'float n=T-t*.42;n=atan(sin(n),cos(n));e+=iz((r-1.25)/R,.8)*exp(-n*n*60.)*1.3;' +
+        'x+=vec3(.16,.42,1.)*e*arka*.80;' +
+        'vec2 u=vec2((fract(f/A)-.5)*A*r/.20+.5,(r-1.055)/.115);' +
+        'if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.)x+=vec3(.62,.76,1.)*texture(m,vec2((mod(floor(f/A),p.w)+u.x)/p.w,u.y)).r*.62*arka*mix(.35,1.,on);' +
+        'float a=.90*(1.-smoothstep(1.25,1.56,r));c=vec4((vec3(.012,.022,.066)*a+x)*g,a*g);}';
     // Adın ve simge sütununun arkasında formüller söner. o: simge x, ad x, ad y, dar ekran; l: tuval
     var ORT = 'uniform vec4 o;uniform vec2 l;float ort(){vec2 s=gl_FragCoord.xy/l;float a=o.w>0.?smoothstep(o.z-.02,o.z+.03,s.y):max(smoothstep(o.x+.03,o.x,s.x)*step(.4,s.y),smoothstep(o.y-.04,o.y,s.x)*smoothstep(o.z-.05,o.z,s.y));return 1.-.9*a;}';
     // Formül ve kod levhaları
@@ -73,7 +82,9 @@ var SAHNE = (function () {
         'void main(){vec3 p=a.xyz;u=b.xy;' +
         'vec3 r=b.z<.5?vec3(.90,.95,1.):b.z<1.5?vec3(.45,.74,1.):b.z<2.5?vec3(1.,.58,.30):vec3(.36,.94,.72);gl_Position=bak(p);' +
         'k=r*a.w*(.86+.14*sin(t*.6+b.w*40.));}';
-    var YAZI_F = BAS + 'in vec2 u;in vec3 k;out vec4 c;uniform sampler2D m;uniform float g;' + ORT + 'void main(){c=vec4(k*texture(m,u).r*g*ort(),0.);}';
+    // Halkanın ekrandaki alanı (h: merkez ve yarı boylar): yazılar kartların içinden görünmesin diye burada söner
+    var HALKA = 'uniform vec4 h;float acik(vec2 s){vec2 e=(s-h.xy)/h.zw;e*=e;return smoothstep(.96,1.16,pow(dot(e*e,vec2(1.)),.25));}';
+    var YAZI_F = BAS + 'in vec2 u;in vec3 k;out vec4 c;uniform sampler2D m;uniform float g;' + ORT + HALKA + 'void main(){c=vec4(k*texture(m,u).r*g*ort()*acik(gl_FragCoord.xy/l),0.);}';
     // Kalınlığı piksel olan çizgiler (4B küp, sinir ağı)
     var TEL_T = BAS + BAK + 'layout(location=0) in vec4 a;layout(location=1) in vec4 b;uniform vec3 e;out vec4 k;' +   // a: uç, ışık; b: öteki uç, yan; e: ekran, kalınlık
         'void main(){vec4 p=bak(a.xyz),q=bak(b.xyz);vec2 d=normalize((q.xy/q.w-p.xy/p.w)*e.xy+1e-5);float s=sign(b.w);p.xy+=vec2(-d.y,d.x)*s*e.z/e.xy*p.w;' +
@@ -81,11 +92,11 @@ var SAHNE = (function () {
     var TEL_F = BAS + 'in vec4 k;out vec4 c;uniform float g;' + ORT + 'void main(){float a=1.-abs(k.a);c=vec4(k.rgb*(smoothstep(.0,.75,a)*a*1.5)*g*ort(),0.);}';
     // Süzülen semboller; aralarında küçük ışık noktaları
     var SEMBOL = ['0', '1', '\u03c0', '\u2211', '\u222b', '\u221a', '\u221e', '\u03bb', '{ }', '</>', '\u2202', '\u03b8', '\u0394', '\u03c6', 'e', 'i', '\u2260', '\u2248', '\u2208', '\u2200', '01', 'f(x)', 'x\u00b2', '#', '\u2207', '\u03b1', '10', '=>', '\u2264', '%', '&&', '[ ]'];
-    var TOZ_T = BAS + 'layout(location=0) in vec4 a;uniform vec4 b;uniform vec3 s;out vec4 k;flat out int j;' +   // s: boy, ışık, zaman
+    var TOZ_T = BAS + HALKA + 'layout(location=0) in vec4 a;uniform vec4 b;uniform vec3 s;out vec4 k;flat out int j;' +   // s: boy, ışık, zaman
         'void main(){vec3 p=vec3(a.xy*13.,-mod(a.z*18.-s.z*.055,18.)-.8);float z=-p.z;' +
         'p.x+=sin(b.x)*z*1.35;p.y-=b.y*z*1.35;' +
         'float f=a.w,q=pow(f,26.);gl_Position=vec4(p.xy/b.zw,0.,z);bool g=fract(f*53.)<.14;j=g?int(fract(f*977.)*32.):-1;' +
-        'float y=smoothstep(.8,2.6,z)*smoothstep(18.8,13.,z);gl_PointSize=s.x*(g?clamp(170./z,13.,60.):.9+.6*f+16.*q+1./z);' +
+        'float y=smoothstep(.8,2.6,z)*smoothstep(18.8,13.,z);if(g)y*=acik(gl_Position.xy/z*.5+.5);gl_PointSize=s.x*(g?clamp(170./z,13.,60.):.9+.6*f+16.*q+1./z);' +
         'float t=.82+.18*sin(s.z*(1.+3.*fract(f*37.))+f*200.);' +
         'float o=fract(f*91.);vec3 r=o<.12?vec3(1.,.50,.26):o<.62?vec3(.48,.74,1.):vec3(.86,.94,1.);k=vec4(r*(g?.50:.26+.9*q+.6*f*f*f)*y*t*s.y,q);}';
     var TOZ_F = BAS + 'in vec4 k;flat in int j;out vec4 c;uniform sampler2D m;void main(){vec2 v=gl_PointCoord;' +
@@ -248,17 +259,17 @@ var SAHNE = (function () {
 
     /* 4B küp (32 kenar) ve sinir ağı (4-6-6-3 düğüm: 78 bağ, 19 düğüm). Uçlar her karede hesaplanır. */
     var KATMAN = [4, 6, 6, 3], TEL_SAYI = 32 + 78 + 19;
-    function teller(gx, gy) {
-        var v = [], dar = DAR.matches;
+    function teller(gx, gy, yan) {
+        var v = [], dar = DAR.matches, yatay = YATAY.matches && !dar;
         function tel(a, b, ia, ib, r) {
             [[a, b, 1, ia], [b, a, -1, ib], [b, a, 1, ib], [a, b, 1, ia], [b, a, 1, ib], [a, b, -1, ia]].forEach(function (k) {
                 v.push(k[0][0], k[0][1], k[0][2], k[3], k[1][0], k[1][1], k[1][2], k[2] * (1 + r));
             });
         }
         // Ekrandaki yeri: x, y ekran oranı (-1..1), z uzaklık
-        function yer(x, y, z) { return [x * gx * z, (y - .2 / gy) * gy * z, -z]; }
+        function yer(x, y, z) { return [x * gx * z - yan * .75 * (z + 1.6), (y - .2 / gy) * gy * z, -z]; }
 
-        var m = yer(dar ? -.55 : -.69, dar ? .30 : .74, 8), R = dar ? .5 : .62, p = [], a = gecen * .28 + .6, b = gecen * .19 + .4, i, j;
+        var m = yer(dar ? -.58 : yatay ? -.60 : -.82, dar ? -.90 : yatay ? -.50 : -.66, 8), R = dar ? .36 : yatay ? .30 : .54, p = [], a = gecen * .28 + .6, b = gecen * .19 + .4, i, j;
         for (i = 0; i < 16; i++) {
             var x = i & 1 ? 1 : -1, y = i & 2 ? 1 : -1, z = i & 4 ? 1 : -1, w = i & 8 ? 1 : -1, q;
             q = x * Math.cos(a) - w * Math.sin(a); w = x * Math.sin(a) + w * Math.cos(a); x = q;
@@ -268,7 +279,7 @@ var SAHNE = (function () {
         }
         for (i = 0; i < 16; i++) for (j = 0; j < 4; j++) if (!(i & 1 << j)) tel(p[i], p[i | 1 << j], p[i][3], p[i | 1 << j][3], j === 3 ? 1 : 0);
 
-        var o = yer(dar ? .60 : .87, dar ? -.66 : -.02, 8.5), s = dar ? .42 : .60, dug = KATMAN.map(function (n, k) {
+        var o = yer(dar ? .58 : yatay ? .66 : .82, dar ? -.90 : yatay ? -.50 : -.66, 8.5), s = dar ? .42 : yatay ? .32 : .56, dug = KATMAN.map(function (n, k) {
             return Array.from({ length: n }, function (_, i) { return [o[0] + (k - 1.5) * 1.0 * s, o[1] + (i - (n - 1) / 2) * .52 * s, o[2] + Math.sin(k * 1.3 + i) * .25]; });
         });
         // Sinyal katmandan katmana ilerler
@@ -294,18 +305,20 @@ var SAHNE = (function () {
             gl.uniform4f(p.v, yan, dik, gx, gy); gl.uniform1f(p.g, giris);
             if (p.t) gl.uniform1f(p.t, gecen);
             if (p.o) { gl.uniform4f(p.o, YATAY.matches ? 112 / W : -1, 1 - 330 / W, 1 - (DAR.matches ? 92 : 118) / H, DAR.matches ? 1 : 0); gl.uniform2f(p.l, tuval.width, tuval.height); }
+            if (p.h) gl.uniform4fv(p.h, halka);
         }
         hazirla(zeminP, kareV); gl.disable(gl.BLEND); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.enable(gl.BLEND);
-        hazirla(yuzeyP, yuzeyV); gl.uniform1f(yuzeyP.don, aci); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        hazirla(yuzeyP, yuzeyV); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        if (n) altlik();
         hazirla(telP, telV);
         gl.uniform3f(telP.e, W, H, 2);
-        gl.bindBuffer(gl.ARRAY_BUFFER, telB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, teller(gx, gy));
+        gl.bindBuffer(gl.ARRAY_BUFFER, telB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, teller(gx, gy, yan));
         gl.drawArrays(gl.TRIANGLES, 0, (TEL_SAYI - 19) * 6);
         gl.uniform3f(telP.e, W, H, 6);                          // düğümler: kısa ve kalın
         gl.drawArrays(gl.TRIANGLES, (TEL_SAYI - 19) * 6, 19 * 6);
         hazirla(yaziP, yaziV); gl.bindTexture(gl.TEXTURE_2D, yaziD); gl.drawArrays(gl.TRIANGLES, 0, yaziN);
         gl.useProgram(tozP.q); gl.bindVertexArray(tozV);
-        gl.uniform4f(tozP.b, yan, dik, gx, gy);
+        gl.uniform4f(tozP.b, yan, dik, gx, gy); gl.uniform4fv(tozP.h, halka);
         gl.bindTexture(gl.TEXTURE_2D, sembolD);
         gl.uniform3f(tozP.s, tuval.width / W, giris, gecen);
         gl.drawArrays(gl.POINTS, 0, TOZ);
@@ -372,7 +385,7 @@ var SAHNE = (function () {
 
     /* ---------- Ölçü: halka eldeki alana göre büyür ---------- */
     var ON = .77;                         // halkanın öne yatışı; küçüldükçe ön kartlar yükselir
-    var kalite = 1, sureT = 0, sureN = 0;
+    var kalite = 1, sureT = 0, sureN = 0, halka = [.5, .5, .001, .001];
     function olc() {
         if (!gl) return;
         var k = Math.min(DAR.matches ? 2 : 1.75, devicePixelRatio || 1) * kalite;
@@ -390,6 +403,8 @@ var SAHNE = (function () {
         var e1 = egim * ON;
         kay += 2 / H * F * (s / b - Math.sin(e1) / (UZAK + Math.cos(e1)));
         egim = e1;
+        var tepe = izdusum(Math.PI, boy / 2)[1], dip = izdusum(0, -boy / 2 - BOSLUK, 1.25)[1];
+        halka = n ? [.5, 1 - (tepe + dip) / 2 / H, F * 1.16 / Math.sqrt(UZAK * UZAK - 1) / W, (dip - tepe) / 2 / H] : [.5, .5, .001, .001];
         if (!kare) ciz();
     }
     function kamera(P) {
@@ -397,8 +412,8 @@ var SAHNE = (function () {
         if (P.e) gl.uniform2f(P.e, egim + bak.y, bak.x);
     }
     // Noktanın ekrandaki yeri (fare kartın üstünde mi diye bakmak için)
-    function izdusum(t, y) {
-        var X = Math.sin(t), Z = Math.cos(t), c = Math.cos(bak.x), s = Math.sin(bak.x), x = c * X + s * Z, z = -s * X + c * Z;
+    function izdusum(t, y, r) {
+        var X = Math.sin(t) * (r || 1), Z = Math.cos(t) * (r || 1), c = Math.cos(bak.x), s = Math.sin(bak.x), x = c * X + s * Z, z = -s * X + c * Z;
         c = Math.cos(egim + bak.y); s = Math.sin(egim + bak.y);
         var q = c * y - s * z, w = UZAK - (s * y + c * z);
         return [W / 2 + x * F / w, H / 2 * (1 - kay) - q * F / w];
@@ -419,6 +434,34 @@ var SAHNE = (function () {
     }
 
     /* ---------- Çizim ---------- */
+    var BOSLUK = .055;                    // kartların altı ile altlık arası
+    // Kart aralarının açısı: sadeleşmiş kesirle, radyan
+    function aciDoku() {
+        var s = document.createElement('canvas'), x = s.getContext('2d'), en = Math.min(256, Math.floor(4096 / n));
+        s.width = en * n; s.height = 96;
+        x.fillStyle = '#000'; x.fillRect(0, 0, s.width, 96);
+        x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '500 66px ' + YAZI;
+        function obeb(a, b) { return b ? obeb(b, a % b) : a; }
+        for (var i = 0; i < n; i++) {
+            var p = 2 * i + 1, eksi = p > n, o, q;
+            if (eksi) p = 2 * n - p;
+            o = obeb(p, n); q = n / o; p /= o;
+            x.fillText((eksi ? '−' : '') + (p === 1 ? '' : p) + 'π' + (q === 1 ? '' : '/' + q), en * (i + .5), 52, en - 16);
+        }
+        aciD = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, aciD);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, s);
+        dokuAyar();
+    }
+    function altlik() {
+        gl.useProgram(altlikP.q); gl.bindVertexArray(kareV);
+        kamera(altlikP);
+        gl.uniform1f(altlikP.j, boy / 2 + BOSLUK);
+        gl.uniform4f(altlikP.p, aci, adim, yari, n);
+        gl.uniform1f(altlikP.g, giris); gl.uniform1f(altlikP.t, gecen);
+        gl.bindTexture(gl.TEXTURE_2D, aciD);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
     function kartlar(onde) {
         gl.useProgram(kartP.q);
         gl.bindVertexArray(kartV);
@@ -444,8 +487,9 @@ var SAHNE = (function () {
         gl.viewport(0, 0, tuval.width, tuval.height);
         gl.clear(gl.COLOR_BUFFER_BIT);
         arkaCiz();
-        if (n) kartlar(false);
-        if (n) kartlar(true);
+        if (!n) return;
+        kartlar(false);
+        kartlar(true);
     }
 
     function dongu(t) {
@@ -534,13 +578,15 @@ var SAHNE = (function () {
             birikim += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
             if (Math.abs(birikim) >= 60) { git(birikim > 0 ? 1 : -1); birikim = 0; }
         }, { passive: false });
-        kap.addEventListener('keydown', function (e) {
-            var y = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-            if (!y) return;
+        // Ok tuşları: odak halkadayken ya da hiçbir yerde değilken (açık pencere yoksa)
+        document.addEventListener('keydown', function (e) {
+            var y = { ArrowRight: 1, ArrowLeft: -1 }[e.key], icte = kap.contains(e.target);
+            if (!y || e.ctrlKey || e.altKey || e.metaKey) return;
+            if (!icte && (e.target !== document.body || !etkin || document.querySelector('.pencere.aktif'))) return;
             e.preventDefault();
             var i = mod(mod(Math.round(-hedef / adim), n) + y, n);
             sira(i);
-            dugme[i].focus({ preventScroll: true });
+            if (icte) dugme[i].focus({ preventScroll: true });
         });
         // Kimse dokunmuyorsa arada bir, ağır ağır sıradaki proje öne gelir
         if (!AZ) setInterval(function () {
@@ -558,7 +604,7 @@ var SAHNE = (function () {
             kap.appendChild(tuval);
             gl = tuval.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
             if (!gl) return false;
-            kartP = program(KART_T, KART_F);
+            kartP = program(KART_T, KART_F); altlikP = program(ALTLIK_T, ALTLIK_F);
             var s = [];
             for (var i = 0; i <= 32; i++) s.push(i / 16 - 1, -1, i / 16 - 1, 1);
             kartV = dizi(new Float32Array(s), 2)[0];
@@ -580,6 +626,7 @@ var SAHNE = (function () {
             adim = Math.PI * 2 / n;
             yari = adim / 2 * .945;                                // kalan pay kartlar arası boşluk
             boy = 2 * yari / 1.6;
+            aciDoku();
             projeler.forEach(function (pr, i) {
                 kalkis[i] = 0;
                 doku(pr);
